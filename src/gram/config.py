@@ -75,6 +75,17 @@ class LabelConfig:
     #   missed_unlabeled : the same stories as false_negative, but given no label at all
     noise: str = "none"
     noise_rate: float = 0.0
+    # Topic amounts: of every auxiliary topic's stories, the share that keeps its label and
+    # the share that is trained on without a label. Whatever is left over is not trained on
+    # at all. Core stories keep their label. This separates "how much labeled topic data"
+    # from "how much unlabeled topic data", which `labeled_fraction` ties together.
+    # The defaults (1, 0) mean "every topic story labeled", i.e. this setting is off.
+    topic_labeled: float = 1.0
+    topic_unlabeled: float = 0.0
+
+    @property
+    def uses_topic_amounts(self) -> bool:
+        return (self.topic_labeled, self.topic_unlabeled) != (1.0, 0.0)
 
 
 @dataclass
@@ -238,6 +249,18 @@ class RunConfig:
             "wrong labels (labels.noise) are only defined with labels.labeled_fraction = 1.0",
         )
         _require(0.0 <= self.labels.labeled_fraction <= 1.0, "labels.labeled_fraction must be in [0, 1]")
+        _require(
+            0.0 <= self.labels.topic_labeled <= 1.0 and 0.0 <= self.labels.topic_unlabeled <= 1.0,
+            "labels.topic_labeled and labels.topic_unlabeled must be in [0, 1]",
+        )
+        _require(
+            self.labels.topic_labeled + self.labels.topic_unlabeled <= 1.0 + 1e-9,
+            "labels.topic_labeled + labels.topic_unlabeled cannot exceed 1",
+        )
+        _require(
+            not self.labels.uses_topic_amounts or (self.labels.labeled_fraction == 1.0 and self.labels.noise == "none"),
+            "topic amounts (labels.topic_labeled / topic_unlabeled) cannot be combined with labeled_fraction or noise",
+        )
         _require(0.0 <= self.labels.noise_rate <= 1.0, "labels.noise_rate must be in [0, 1]")
         _require(
             (self.labels.noise == "none") == (self.labels.noise_rate == 0.0),

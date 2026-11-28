@@ -200,6 +200,43 @@ def stage3() -> list[RunConfig]:
     return runs
 
 
+# --------------------------------------------------------------------------- #
+# Topic amounts: is it the labeled or the unlabeled amount that matters?
+# --------------------------------------------------------------------------- #
+
+# (share of each topic's stories labeled, share unlabeled); the rest is left out of training.
+TOPIC_AMOUNTS = {
+    "gram": [(0.1, 0.0), (0.1, 0.45), (0.1, 0.9), (0.02, 0.9)],
+    "filtering": [(0.1, 0.45), (0.1, 0.9)],
+}
+
+
+def amounts() -> list[RunConfig]:
+    """Labeled and unlabeled topic data varied separately; core stories all labeled; small modules.
+
+    In Stage 3, fewer labels always meant more unlabeled data. Here a third option, leaving
+    stories out of training, lets one amount change while the other is held still:
+
+    * labeled 10% with an unlabeled pool of 0%, 45% and 90% of each topic's stories:
+      does the topic leak into the core as the pool grows?
+    * the full pool (90%) with 2% instead of 10% labeled: how little labeled data is enough?
+
+    Filtering treats the unlabeled stories as core, so it has no run without a pool: that
+    run would be filtering with complete labels, which is `filtering_f1_seed1` of Stage 3.
+    The baselines are Stage 3's too (the pod job links them into this set's directory).
+    """
+    small_modules = {"model.core_mlp_dim": 1946, "model.aux_mlp_dim": 26}
+    runs = []
+    for method, pairs in TOPIC_AMOUNTS.items():
+        for labeled, unlabeled in pairs:
+            name = f"{method}_L{round(labeled * 100)}_U{round(unlabeled * 100)}_seed1"
+            changes = {"labels.topic_labeled": labeled, "labels.topic_unlabeled": unlabeled, **STAGE_3}
+            if method == "gram":
+                changes.update(small_modules)
+            runs.append(make("amounts", name, method, 1, **changes))
+    return runs
+
+
 def stage3_smoke() -> list[RunConfig]:
     """Stage 3's code path (mixed batches, unlabeled data, compiled) on 1% of the data."""
     changes = {"data.train_fraction": 0.01, "data.val_fraction": 0.05, "eval.curve_points": 20, **STAGE_3}
@@ -216,6 +253,7 @@ SETS = {
     "code_exact": code_exact,
     "paper_exact": paper_exact,
     "stage3": stage3,
+    "amounts": amounts,
     "stage3_smoke": stage3_smoke,
 }
 

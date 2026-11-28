@@ -48,6 +48,8 @@ def label_setting(config: RunConfig) -> str:
     if config.labels.noise != "none":
         return f"{config.labels.noise}={config.labels.noise_rate:g}"
     setting = f"labeled={config.labels.labeled_fraction:g}"
+    if config.labels.uses_topic_amounts:
+        setting = f"topics labeled={config.labels.topic_labeled:g} unlabeled={config.labels.topic_unlabeled:g}"
     # Stage 3's control run: GRAM with unlabeled data, trained for as long as the baseline.
     if config.method == "gram" and config.labels.labeled_fraction < 1 and not config.routing.equal_compute:
         setting += ", same steps"
@@ -115,6 +117,9 @@ def summarise_run(run: dict, reference: Reference) -> dict:
         "seed": config.seed,
         "label_setting": label_setting(config),
         "labeled_fraction": config.labels.labeled_fraction,
+        "topic_labeled": config.labels.topic_labeled,
+        "topic_unlabeled": config.labels.topic_unlabeled,
+        "aux_mlp_dim": config.model.aux_mlp_dim if is_gram else 0,
         "noise": config.labels.noise,
         "noise_rate": config.labels.noise_rate,
         "batch_assembly": config.data.batch_assembly,

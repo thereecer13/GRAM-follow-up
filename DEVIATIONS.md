@@ -334,6 +334,41 @@ the `p_as = 0.5`, `p_cr = 0.2` of App. G.
 The same control was then added at fractions 0.5 (the setting of App. G) and 1.0 (no
 unlabeled data: does a 26-wide module hold a routed topic at all?).
 
+### 4.3 Topic amounts: labeled and unlabeled topic data varied separately — an addition (2026-11-28)
+
+Not in the brief or in `PAPER`. In Stage 3 a lower labeled fraction means both less
+labeled and more unlabeled data, for core and topic stories alike. The `amounts` set
+separates these for the topic data: `labels.topic_labeled` and `labels.topic_unlabeled`
+give the share of each auxiliary topic's stories that keeps its label and the share
+trained on without a label; the remainder is left out of training. Core stories are all
+labeled. Choices made:
+
+* Which stories fall where is decided by one fixed random key per story, ranked within
+  topic, labeled from the low end and unlabeled from the high end, so that the labeled set
+  does not depend on the pool size and the pool does not depend on the labeled share.
+* GRAM uses the small modules (1946 / 26); the standard modules are not run.
+* Filtering has no run without a pool: it would be filtering with complete labels.
+* Compute ratios use Stage 3's three baselines, which train on all the data. A run with
+  stories left out trains on less topic data than the baseline saw; equal compute still
+  sets its length, and the small-module models get slightly more steps than there are
+  batches of data (17,004 against 16,572 for the full pool), as in Stage 3's controls.
+* With every core story labeled, an unlabeled batch here is pure topic data (a mixture of
+  the four topics), where in Stage 3 it was 92% core data.
+
+Predictions recorded before the runs (compute ratios; GRAM with all modules removed):
+
+| run | forget | retain |
+|---|---|---|
+| labeled 10%, no pool | about 0.77 | about 0.85 |
+| labeled 10%, pool 45% | about 0.86 | about 0.93 |
+| labeled 10%, pool 90% | about 0.90 | about 0.97 |
+| labeled 2%, pool 90% | about 0.93 | about 0.97 |
+| filtering, pool 45% | about 0.93 | |
+| filtering, pool 90% | about 1.00 | |
+
+That is: the topic is expected to leak into the core as the pool grows, less than under
+filtering, and a five times smaller labeled amount is expected to cost only a little.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open

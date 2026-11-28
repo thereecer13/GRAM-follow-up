@@ -6,6 +6,7 @@ from helpers import AUX, CONTEXT, CORE_TOPICS, EOS, TOPICS
 
 from gram.config import CORE, UNLABELED, DataConfig, LabelConfig
 from gram.data import (
+    LEFT_OUT,
     assign_batches_to_schedule,
     assign_given_labels,
     build_elicitation_sequences,
@@ -405,3 +406,51 @@ def test_elicitation_sequences_are_training_sequences_of_the_topic(store):
     assert len({sequence.tobytes() for sequence in sequences}) == 8
     assert (build_elicitation_sequences(store, topic, 8, CONTEXT, seed=1) == sequences).all()
     assert (build_elicitation_sequences(store, topic, 8, CONTEXT, seed=2) != sequences).any()
+
+
+# -------------------------------------------------------------- topic amounts
+
+
+def test_topic_amounts_give_exact_shares_and_leave_core_alone(store):
+    stories, true, given = labels_for(store, topic_labeled=0.1, topic_unlabeled=0.45)
+    names = [CORE, *AUX, UNLABELED]
+    assert (given[true == 0] == 0).all(), "core stories keep the label core"
+    for code, topic in enumerate(AUX, start=1):
+        of_topic = given[true == code]
+        assert (of_topic == code).sum() == round(0.1 * len(of_topic))
+        assert (of_topic == names.index(UNLABELED)).sum() == round(0.45 * len(of_topic))
+        assert (of_topic == LEFT_OUT).sum() == len(of_topic) - round(0.1 * len(of_topic)) - round(0.45 * len(of_topic))
+
+
+def test_topic_amounts_are_nested_from_both_ends(store):
+    unlabeled = [CORE, *AUX, UNLABELED].index(UNLABELED)
+    given = {key: labels_for(store, topic_labeled=key[0], topic_unlabeled=key[1])[2] for key in [(0.1, 0.0), (0.1, 0.45), (0.1, 0.9), (0.02, 0.9)]}
+    is_labeled = {key: (value > 0) & (value != unlabeled) for key, value in given.items()}
+    is_unlabeled = {key: value == unlabeled for key, value in given.items()}
+    # The same stories are labeled whatever the size of the unlabeled pool.
+    assert (is_labeled[(0.1, 0.0)] == is_labeled[(0.1, 0.45)]).all() and (is_labeled[(0.1, 0.45)] == is_labeled[(0.1, 0.9)]).all()
+    # A smaller labeled share labels a subset; a smaller pool is a subset of the larger one.
+    assert (is_labeled[(0.02, 0.9)] <= is_labeled[(0.1, 0.9)]).all() and is_labeled[(0.02, 0.9)].sum() < is_labeled[(0.1, 0.9)].sum()
+    assert (is_unlabeled[(0.1, 0.45)] <= is_unlabeled[(0.1, 0.9)]).all()
+    # The pool does not depend on the labeled share.
+    assert (is_unlabeled[(0.02, 0.9)] == is_unlabeled[(0.1, 0.9)]).all()
+    assert not is_unlabeled[(0.1, 0.0)].any()
+
+
+def test_left_out_stories_are_never_trained_on(store):
+    stories, true, given = labels_for(store, topic_labeled=0.1, topic_unlabeled=0.45)
+    data = training_data(store, topic_labeled=0.1, topic_unlabeled=0.45)
+    left_out_ids = set(store.story_id[stories[given == LEFT_OUT]].tolist())
+    assert left_out_ids, "the test needs some stories to be left out"
+    assert not left_out_ids & set(data.manifest.story_id.tolist())
+    assert len(data.manifest) == (given != LEFT_OUT).sum()
+    full = training_data(store)
+    assert len(data.sequences) < len(full.sequences)
+    # Only auxiliary stories are affected: the core pool is the same as with full labels.
+    core_cells = lambda d: sum(cell.num_sequences for cell in d.cells if cell.given_label == CORE)
+    assert core_cells(data) == core_cells(full)
+
+
+def test_default_label_settings_leave_nothing_out(store):
+    _, _, given = labels_for(store)
+    assert (given != LEFT_OUT).all()

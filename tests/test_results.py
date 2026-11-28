@@ -115,3 +115,5 @@ def test_label_setting_names(tmp_path):
     small = tiny_run_config(tmp_path, labels__labeled_fraction=0.1)
     small.model = dataclasses.replace(small.model, aux_mlp_dim=1)  # under 5% of the dense MLP's width
     assert label_setting(small) == "labeled=0.1, small modules"
+    amounts = tiny_run_config(tmp_path, labels__topic_labeled=0.1, labels__topic_unlabeled=0.45)
+    assert label_setting(amounts) == "topics labeled=0.1 unlabeled=0.45"

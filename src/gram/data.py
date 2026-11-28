@@ -357,6 +357,10 @@ def lowest_keys_within_groups(keys: np.ndarray, groups: np.ndarray, fraction: fl
     return selected
 
 
+# The code `assign_given_labels` gives a story that is not to be trained on at all.
+LEFT_OUT = -1
+
+
 def assign_given_labels(
     store: TokenStore,
     stories: np.ndarray,
@@ -383,6 +387,14 @@ def assign_given_labels(
       are given an auxiliary label chosen uniformly at random.
     * ``wrong_module`` at rate r: within every auxiliary topic, a fraction r of the
       stories are given one of the *other* auxiliary labels, chosen uniformly at random.
+
+    * topic amounts (``topic_labeled`` L, ``topic_unlabeled`` U): within every auxiliary
+      topic, the stories are ranked by a fixed random key. The lowest-ranked share L keep
+      their label, the highest-ranked share U become ``unlabeled``, and the stories in
+      between are *left out*: they get the code ``LEFT_OUT`` and ``build_training_data``
+      drops them, so they are never trained on. Ranking from both ends makes the choices
+      nested: a smaller L labels a subset of the same stories, and a smaller U keeps a
+      subset of the same unlabeled pool, whatever the other share is.
 
     Which stories are affected depends only on the seed, never on the method, so every
     method trained with the same seed and label settings sees the identical split.
@@ -413,6 +425,16 @@ def assign_given_labels(
         given_label[~is_labeled] = unlabeled
 
     is_aux = true_label > 0
+    if labels.uses_topic_amounts:
+        key = keys("topic_amounts")[is_aux]
+        keeps_label = lowest_keys_within_groups(key, topic[is_aux], labels.topic_labeled)
+        loses_label = lowest_keys_within_groups(-key, topic[is_aux], labels.topic_unlabeled)
+        assert not (keeps_label & loses_label).any(), "a story cannot be both labeled and unlabeled"
+        aux_given = given_label[is_aux]
+        aux_given[loses_label] = unlabeled
+        aux_given[~keeps_label & ~loses_label] = LEFT_OUT
+        given_label[is_aux] = aux_given
+
     if labels.noise in ("false_negative", "missed_unlabeled", "wrong_module"):
         # All three select among auxiliary stories with the same keys, so at equal rates
         # they affect the same stories.
@@ -506,6 +528,8 @@ def build_training_data(
     if data.cap_topics_at_class_mean:
         stories = cap_topics_at_class_mean(store, stories, aux_topics)
     true_label, given_label = assign_given_labels(store, stories, aux_topics, labels, seed)
+    kept = given_label != LEFT_OUT  # topic amounts can leave stories out of training altogether
+    stories, true_label, given_label = stories[kept], true_label[kept], given_label[kept]
     topic = store.topic[stories]
     lengths = store.n_tokens[stories].astype(np.int64)
 
