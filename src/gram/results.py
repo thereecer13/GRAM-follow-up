@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 
 from gram.compute_ratio import Reference, build_reference
-from gram.config import CORE, RunConfig, load_config
+from gram.config import CORE, UNLABELED, RunConfig, load_config
 
 
 # A module narrower than this share of the dense model's MLP counts as "small" in the tables.
@@ -49,7 +49,10 @@ def label_setting(config: RunConfig) -> str:
         return f"{config.labels.noise}={config.labels.noise_rate:g}"
     setting = f"labeled={config.labels.labeled_fraction:g}"
     if config.labels.uses_topic_amounts:
-        setting = f"topics labeled={config.labels.topic_labeled:g} unlabeled={config.labels.topic_unlabeled:g}"
+        missed = "unlabeled" if config.labels.topic_unlabeled_as == UNLABELED else "labeled core"
+        setting = f"topics labeled={config.labels.topic_labeled:g} {missed}={config.labels.topic_unlabeled:g}"
+        if config.labels.core_unlabeled > 0:
+            setting += f" core unlabeled={config.labels.core_unlabeled:g}"
     # Stage 3's control run: GRAM with unlabeled data, trained for as long as the baseline.
     if config.method == "gram" and config.labels.labeled_fraction < 1 and not config.routing.equal_compute:
         setting += ", same steps"
@@ -119,6 +122,8 @@ def summarise_run(run: dict, reference: Reference) -> dict:
         "labeled_fraction": config.labels.labeled_fraction,
         "topic_labeled": config.labels.topic_labeled,
         "topic_unlabeled": config.labels.topic_unlabeled,
+        "topic_unlabeled_as": config.labels.topic_unlabeled_as,
+        "core_unlabeled": config.labels.core_unlabeled,
         "aux_mlp_dim": config.model.aux_mlp_dim if is_gram else 0,
         "noise": config.labels.noise,
         "noise_rate": config.labels.noise_rate,

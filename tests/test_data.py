@@ -454,3 +454,30 @@ def test_left_out_stories_are_never_trained_on(store):
 def test_default_label_settings_leave_nothing_out(store):
     _, _, given = labels_for(store)
     assert (given != LEFT_OUT).all()
+
+
+def test_missed_topic_stories_can_be_labeled_core_instead_of_unlabeled(store):
+    names = [CORE, *AUX, UNLABELED]
+    _, true, as_unlabeled = labels_for(store, topic_labeled=0.1, topic_unlabeled=0.45)
+    _, _, as_core = labels_for(store, topic_labeled=0.1, topic_unlabeled=0.45, topic_unlabeled_as=CORE)
+    missed = as_unlabeled == names.index(UNLABELED)
+    assert missed.any() and (true[missed] > 0).all()
+    # The same stories, given the label core instead of no label; nothing else differs.
+    assert (as_core[missed] == names.index(CORE)).all()
+    assert (as_core[~missed] == as_unlabeled[~missed]).all()
+
+
+def test_core_stories_can_join_the_unlabeled_pool(store):
+    names = [CORE, *AUX, UNLABELED]
+    unlabeled = names.index(UNLABELED)
+    stories, true, given = labels_for(store, topic_labeled=0.1, topic_unlabeled=0.9, core_unlabeled=0.25)
+    _, _, without = labels_for(store, topic_labeled=0.1, topic_unlabeled=0.9)
+    topic = store.topic[stories]
+    for code in np.unique(topic[true == 0]):
+        of_topic = given[(topic == code)]
+        assert (of_topic == unlabeled).sum() == round(0.25 * len(of_topic))
+    # The topic stories are treated exactly as without the core share.
+    assert (given[true > 0] == without[true > 0]).all()
+    # A smaller core share unlabels a subset of the same core stories.
+    _, _, fewer = labels_for(store, topic_labeled=0.1, topic_unlabeled=0.9, core_unlabeled=0.1)
+    assert ((fewer == unlabeled) <= (given == unlabeled)).all()

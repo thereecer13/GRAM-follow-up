@@ -369,6 +369,35 @@ Predictions recorded before the runs (compute ratios; GRAM with all modules remo
 That is: the topic is expected to leak into the core as the pool grows, less than under
 filtering, and a five times smaller labeled amount is expected to cost only a little.
 
+**Two refinements towards a real labeling pipeline — an addition (2026-12-01).** Four more
+GRAM runs in the `amounts` set, all with 10% of each topic's stories labeled and small
+modules:
+
+* `labels.core_unlabeled` 0.1 and 0.5 with the full 90% topic pool: the unlabeled pool
+  then also holds ordinary stories (it is 31% and 9% topic data by batches, where the
+  pool above is pure topic data). Which core stories lose their label is decided by a
+  fixed random key per story, nested like the others.
+* `labels.topic_unlabeled_as: core` with 45% and 90% of each topic's stories: the stories
+  that were unlabeled above are given the label core instead (the miss of a labeler that
+  has no "unsure" class). This is the key comparison of the brief's Stage 4, at these rates.
+
+Filtering needs no new runs for either: it treats unlabeled and core-labeled stories
+alike, so `filtering_L10_U45` and `filtering_L10_U90` are the comparison for both.
+
+Predictions recorded before the runs (GRAM, modules removed; the unlabeled-pool results
+above were forget 0.848 at 45% and 0.887 at 90%, filtering 0.914 and 0.989):
+
+| run | core | forget |
+|---|---|---|
+| pool 90% + 10% of core unlabeled | about 1.00 | about 0.89 |
+| pool 90% + 50% of core unlabeled | about 0.98 | about 0.91 |
+| 45% of topic stories labeled core | about 0.98 | about 0.90 |
+| 90% of topic stories labeled core | about 0.99 | about 0.97 |
+
+That is: diluting the pool with ordinary stories is expected to change little, and
+labeling the missed stories core is expected to lose most of what leaving them unlabeled
+gains, bringing GRAM close to filtering.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open

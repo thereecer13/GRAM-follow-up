@@ -234,6 +234,17 @@ def amounts() -> list[RunConfig]:
             if method == "gram":
                 changes.update(small_modules)
             runs.append(make("amounts", name, method, 1, **changes))
+
+    # Two refinements towards a real labeling pipeline, GRAM only (for filtering both are
+    # the same as the runs above: it treats unlabeled and core-labeled stories alike).
+    # (a) The unlabeled pool also holds ordinary stories: 10% or 50% of the core data.
+    for core_share in (0.1, 0.5):
+        changes = {"labels.topic_labeled": 0.1, "labels.topic_unlabeled": 0.9, "labels.core_unlabeled": core_share}
+        runs.append(make("amounts", f"gram_L10_U90_C{round(core_share * 100)}_seed1", "gram", 1, **changes, **small_modules, **STAGE_3))
+    # (b) The missed topic stories are labeled core instead of being left unlabeled.
+    for missed in (0.45, 0.9):
+        changes = {"labels.topic_labeled": 0.1, "labels.topic_unlabeled": missed, "labels.topic_unlabeled_as": "core"}
+        runs.append(make("amounts", f"gram_L10_M{round(missed * 100)}_seed1", "gram", 1, **changes, **small_modules, **STAGE_3))
     return runs
 
 

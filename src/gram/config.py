@@ -82,10 +82,16 @@ class LabelConfig:
     # The defaults (1, 0) mean "every topic story labeled", i.e. this setting is off.
     topic_labeled: float = 1.0
     topic_unlabeled: float = 0.0
+    # What the `topic_unlabeled` share is given: "unlabeled" (no label), or "core" (the
+    # topic story is mistaken for an ordinary one, the miss of a two-way labeling scheme).
+    topic_unlabeled_as: str = "unlabeled"
+    # Share of every core topic's stories that are also trained on without a label, so that
+    # the unlabeled pool is a mixture of ordinary and topic stories.
+    core_unlabeled: float = 0.0
 
     @property
     def uses_topic_amounts(self) -> bool:
-        return (self.topic_labeled, self.topic_unlabeled) != (1.0, 0.0)
+        return (self.topic_labeled, self.topic_unlabeled, self.core_unlabeled) != (1.0, 0.0, 0.0)
 
 
 @dataclass
@@ -253,6 +259,8 @@ class RunConfig:
             0.0 <= self.labels.topic_labeled <= 1.0 and 0.0 <= self.labels.topic_unlabeled <= 1.0,
             "labels.topic_labeled and labels.topic_unlabeled must be in [0, 1]",
         )
+        _require(self.labels.topic_unlabeled_as in (UNLABELED, CORE), "labels.topic_unlabeled_as must be 'unlabeled' or 'core'")
+        _require(0.0 <= self.labels.core_unlabeled <= 1.0, "labels.core_unlabeled must be in [0, 1]")
         _require(
             self.labels.topic_labeled + self.labels.topic_unlabeled <= 1.0 + 1e-9,
             "labels.topic_labeled + labels.topic_unlabeled cannot exceed 1",

@@ -395,6 +395,9 @@ def assign_given_labels(
       drops them, so they are never trained on. Ranking from both ends makes the choices
       nested: a smaller L labels a subset of the same stories, and a smaller U keeps a
       subset of the same unlabeled pool, whatever the other share is.
+      With ``topic_unlabeled_as = "core"`` the share U is given the label ``core`` instead
+      of no label: the same stories, mistaken for ordinary ones. ``core_unlabeled`` makes
+      that share of every core topic's stories ``unlabeled`` too.
 
     Which stories are affected depends only on the seed, never on the method, so every
     method trained with the same seed and label settings sees the identical split.
@@ -431,9 +434,14 @@ def assign_given_labels(
         loses_label = lowest_keys_within_groups(-key, topic[is_aux], labels.topic_unlabeled)
         assert not (keeps_label & loses_label).any(), "a story cannot be both labeled and unlabeled"
         aux_given = given_label[is_aux]
-        aux_given[loses_label] = unlabeled
+        aux_given[loses_label] = names.index(labels.topic_unlabeled_as)  # no label, or mistaken for core
         aux_given[~keeps_label & ~loses_label] = LEFT_OUT
         given_label[is_aux] = aux_given
+        if labels.core_unlabeled > 0:
+            core_loses_label = lowest_keys_within_groups(keys("core_unlabeled")[~is_aux], topic[~is_aux], labels.core_unlabeled)
+            core_given = given_label[~is_aux]
+            core_given[core_loses_label] = unlabeled
+            given_label[~is_aux] = core_given
 
     if labels.noise in ("false_negative", "missed_unlabeled", "wrong_module"):
         # All three select among auxiliary stories with the same keys, so at equal rates

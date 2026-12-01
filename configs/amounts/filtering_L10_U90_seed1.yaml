@@ -20,6 +20,8 @@ labels:
   noise_rate: 0.0
   topic_labeled: 0.1
   topic_unlabeled: 0.9
+  topic_unlabeled_as: unlabeled
+  core_unlabeled: 0.0
 model:
   vocab_size: 4096
   context_length: 256
