@@ -7,3 +7,22 @@ file and push. The header of `runner.sh` explains the rules.
 
 Result tables (`results/`) and job logs are served read-only on the pod's port 8000.
 Checkpoints stay in `runs/` on the pod's network volume.
+
+## Starting a pod
+
+The pod's start command clones or updates this branch and then runs `runner.sh`. It must
+first delete stale git lock files: stopping a pod while the runner is updating the checkout
+leaves `.git/index.lock` on the volume, and every later start then fails at `git reset`
+and the container restarts in a loop (seen on 2026-12-02). The command also serves
+`/workspace/share` before doing anything else and writes its own output to
+`share/boot.log`, so a failed start can be read at `<pod>-8000.proxy.runpod.net/boot.log`.
+
+```bash
+cd /workspace; mkdir -p share; (cd share && python -m http.server 8000 >/dev/null 2>&1 &)
+{ [ -d GRAM-follow-up/.git ] && find GRAM-follow-up/.git -name '*.lock' -print -delete
+  { [ -d GRAM-follow-up/.git ] || git clone -b <branch> <repository>; } &&
+  cd GRAM-follow-up && git fetch origin <branch> && git reset --hard FETCH_HEAD && echo BOOT-OK
+} > /workspace/share/boot.log 2>&1
+if grep -q BOOT-OK /workspace/share/boot.log; then cd /workspace/GRAM-follow-up && exec bash pod/runner.sh; fi
+sleep infinity
+```
