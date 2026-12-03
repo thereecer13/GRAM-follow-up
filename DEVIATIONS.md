@@ -430,6 +430,27 @@ forget back to its no-pool level (0.790) at no cost, because the pool here is pu
 data; larger modules are expected to help a little; over-sampling is expected to change
 forget little and to sharpen which module holds which topic.
 
+**Second round (2026-12-03): the changes combined.** The first round gave forget 0.830 and
+0.755 with the core frozen on half and on all unlabeled batches (retain 0.929 and 0.858),
+0.845 with standard modules, 0.860 with four-fold over-sampling (retain 1.024). Four more
+runs, all with the core frozen on every unlabeled batch: standard modules; standard
+modules and four-fold over-sampling; small modules and four-fold over-sampling; and the
+full combination with half the ordinary stories unlabeled as well (chosen before seeing
+the other three, so that all four run in one session).
+
+Predictions recorded before the runs:
+
+| run | core | retain | forget |
+|---|---|---|---|
+| frozen core, standard modules | about 0.96 | about 0.96 | about 0.75 |
+| frozen core, standard modules, four-fold | about 0.96 | about 0.99 | about 0.74 |
+| frozen core, small modules, four-fold | about 0.97 | about 0.90 | about 0.75 |
+| the same as the second, half the ordinary stories unlabeled | about 0.90 | about 0.97 | about 0.76 |
+
+That is: larger modules are expected to give back the retain that freezing cost, without
+changing forget; and in the mixed pool the core is expected to lose ground, because half
+the ordinary data now reaches only the modules.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open

@@ -258,6 +258,22 @@ def amounts() -> list[RunConfig]:
     }
     for tag, changes in search.items():
         runs.append(make("amounts", f"gram_L10_U90_{tag}_seed1", "gram", 1, **regime, **changes))
+
+    # Second round: the three changes combined. Freezing the core stopped the leak but left
+    # the small modules holding the topic alone (retain fell); larger modules and seeing the
+    # labeled stories more often are the candidates for giving it back.
+    frozen = {"routing.p_unlabeled_frozen": 1.0}
+    combined = {
+        "F100_std": {**frozen},                                         # frozen core, standard-size modules
+        "F100_std_AF4": {**frozen, "routing.p_af": 4.0},                # ... and labeled stories four times
+        "F100_AF4": {**frozen, "routing.p_af": 4.0, **small_modules},   # frozen core, small modules, four times
+    }
+    for tag, changes in combined.items():
+        runs.append(make("amounts", f"gram_L10_U90_{tag}_seed1", "gram", 1, **regime, **changes))
+    # The full combination where freezing should cost something: half the ordinary stories
+    # are unlabeled too, so the core never learns from them.
+    mixed = {**regime, "labels.core_unlabeled": 0.5, **frozen, "routing.p_af": 4.0}
+    runs.append(make("amounts", "gram_L10_U90_C50_F100_std_AF4_seed1", "gram", 1, **mixed))
     return runs
 
 
