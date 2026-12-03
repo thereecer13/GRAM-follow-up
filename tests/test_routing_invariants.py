@@ -40,6 +40,7 @@ def rule(name: str, module: str | None = None) -> Rule:
         "aux_isolated": lambda: Rule("aux_isolated", module, (CORE, module), (module,)),
         "aux_spread": lambda: Rule("aux_spread", module, (CORE, module), (CORE, module)),
         "unlabeled": lambda: Rule("unlabeled", "unlabeled", ALL, ALL),
+        "unlabeled_frozen": lambda: Rule("unlabeled_frozen", "unlabeled", ALL, tuple(AUX)),
     }[name]()
 
 
@@ -140,6 +141,7 @@ def test_the_core_is_untouched_when_auxiliary_spread_does_not_fire(primed, modul
         ("aux_spread", AUX[1], {CORE, AUX[1]}),  # the p_as draw succeeds: core is updated too
         ("core_robust", AUX[2], {CORE, AUX[2]}),  # core batch with one module sampled: both updated
         ("unlabeled", None, set(ALL)),  # no label: everything takes part
+        ("unlabeled_frozen", None, set(AUX)),  # no label, core frozen: every module learns, the core does not
     ],
 )
 def test_each_rule_changes_exactly_the_groups_it_updates(primed, kind, module, expected):

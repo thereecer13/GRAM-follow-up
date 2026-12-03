@@ -39,7 +39,7 @@ from gram.config import CORE, UNLABELED, RoutingConfig
 
 @dataclass(frozen=True)
 class Rule:
-    name: str  # dense | core_plain | core_robust | aux_isolated | aux_spread | unlabeled
+    name: str  # dense | core_plain | core_robust | aux_isolated | aux_spread | unlabeled | unlabeled_frozen
     pool: str  # the given label whose pool the batch is drawn from
     active: tuple[str, ...]  # MLP modules in the forward pass
     update: tuple[str, ...]  # parameter groups that receive gradients
@@ -206,7 +206,10 @@ def gram_rule_counts(
         counts[("aux_isolated", topic)] = aux_batches - spread
         counts[("aux_spread", topic)] = spread
         counts[("core_robust", topic)] = round(core_robust * share[topic])
-    counts[("unlabeled", None)] = unlabeled
+    # On a fraction of the unlabeled batches the core is frozen (our addition; 0 by default).
+    unlabeled_frozen = round(unlabeled * routing.p_unlabeled_frozen)
+    counts[("unlabeled", None)] = unlabeled - unlabeled_frozen
+    counts[("unlabeled_frozen", None)] = unlabeled_frozen
 
     notes["module_share"] = share
     return counts, notes
@@ -239,6 +242,8 @@ def build_gram_plan(
             return Rule(name, topic, (CORE, topic), (CORE, topic))
         if name == "unlabeled":
             return Rule(name, UNLABELED, everything, everything)
+        if name == "unlabeled_frozen":
+            return Rule(name, UNLABELED, everything, tuple(aux_topics))
         raise ValueError(name)
 
     rules, counts = [], []

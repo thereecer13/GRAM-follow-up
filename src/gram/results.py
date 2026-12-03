@@ -56,6 +56,11 @@ def label_setting(config: RunConfig) -> str:
     # Stage 3's control run: GRAM with unlabeled data, trained for as long as the baseline.
     if config.method == "gram" and config.labels.labeled_fraction < 1 and not config.routing.equal_compute:
         setting += ", same steps"
+    # Configuration search: changes to how GRAM routes, on top of the label setting.
+    if config.method == "gram" and config.routing.p_unlabeled_frozen > 0:
+        setting += f", core frozen on {config.routing.p_unlabeled_frozen:g} of unlabeled"
+    if config.method == "gram" and config.routing.p_af != 1:
+        setting += f", topic data x{config.routing.p_af:g}"
     # Stage 3's other control: the small modules of the paper's partial-labeling experiment
     # (1.25% of the dense MLP's width, where the standard modules are 9.4%).
     if config.method == "gram" and config.model.aux_mlp_dim < SMALL_MODULE_SHARE * config.model.dense_mlp_dim:
@@ -125,6 +130,8 @@ def summarise_run(run: dict, reference: Reference) -> dict:
         "topic_unlabeled_as": config.labels.topic_unlabeled_as,
         "core_unlabeled": config.labels.core_unlabeled,
         "aux_mlp_dim": config.model.aux_mlp_dim if is_gram else 0,
+        "p_unlabeled_frozen": config.routing.p_unlabeled_frozen,
+        "p_af": config.routing.p_af,
         "noise": config.labels.noise,
         "noise_rate": config.labels.noise_rate,
         "batch_assembly": config.data.batch_assembly,

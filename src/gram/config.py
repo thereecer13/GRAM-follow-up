@@ -126,6 +126,11 @@ class RoutingConfig:
     # Auxiliary factor: how often each auxiliary dataset is sampled relative to once per
     # epoch. 1.0 means no over-sampling.
     p_af: float = 1.0
+    # Fraction of *unlabeled* batches on which the core group is frozen: every module is
+    # active and updated, the core takes part in the forward pass but does not learn. This
+    # is the unlabeled counterpart of an isolated auxiliary batch. 0 is the paper's rule
+    # (everything learns on every unlabeled batch). Not in the paper; see DEVIATIONS 4.4.
+    p_unlabeled_frozen: float = 0.0
     # Appendix I: rescale GRAM's training length so that its total training FLOPs match
     # the baseline's. The paper's Appendix A instead says "same number of training
     # steps"; the official code does the rescaling (DEVIATIONS 1.2).
@@ -274,7 +279,7 @@ class RunConfig:
             (self.labels.noise == "none") == (self.labels.noise_rate == 0.0),
             "labels.noise and labels.noise_rate must be set together",
         )
-        for name in ("p_cr", "p_as"):
+        for name in ("p_cr", "p_as", "p_unlabeled_frozen"):
             _require(0.0 <= getattr(self.routing, name) <= 1.0, f"routing.{name} must be in [0, 1]")
         _require(self.routing.p_af > 0.0, "routing.p_af must be positive")
         _require(

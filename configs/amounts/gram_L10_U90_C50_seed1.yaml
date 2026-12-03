@@ -37,6 +37,7 @@ routing:
   p_cr: 0.5
   p_as: 0.3
   p_af: 1.0
+  p_unlabeled_frozen: 0.0
   equal_compute: true
 optim:
   lr: 0.005

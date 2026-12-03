@@ -119,5 +119,9 @@ def test_label_setting_names(tmp_path):
     assert label_setting(amounts) == "topics labeled=0.1 unlabeled=0.45"
     as_core = tiny_run_config(tmp_path, labels__topic_labeled=0.1, labels__topic_unlabeled=0.9, labels__topic_unlabeled_as="core")
     assert label_setting(as_core) == "topics labeled=0.1 labeled core=0.9"
+    frozen = tiny_run_config(tmp_path, labels__topic_labeled=0.1, labels__topic_unlabeled=0.9, routing__p_unlabeled_frozen=0.5)
+    assert label_setting(frozen) == "topics labeled=0.1 unlabeled=0.9, core frozen on 0.5 of unlabeled"
+    oversampled = tiny_run_config(tmp_path, labels__topic_labeled=0.1, labels__topic_unlabeled=0.9, routing__p_af=4.0)
+    assert label_setting(oversampled) == "topics labeled=0.1 unlabeled=0.9, topic data x4"
     mixed = tiny_run_config(tmp_path, labels__topic_labeled=0.1, labels__topic_unlabeled=0.9, labels__core_unlabeled=0.5)
     assert label_setting(mixed) == "topics labeled=0.1 unlabeled=0.9 core unlabeled=0.5"

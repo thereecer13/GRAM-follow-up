@@ -137,6 +137,33 @@ def test_each_rule_activates_and_updates_the_right_groups():
     assert seen == {"core_plain", "core_robust", "aux_isolated", "aux_spread", "unlabeled"}
 
 
+def test_unlabeled_batches_can_freeze_the_core_on_an_exact_share():
+    pools = {**OFFICIAL_POOL_SIZES, UNLABELED: 4000}
+    for share, frozen in [(0.0, 0), (0.25, 1000), (1.0, 4000)]:
+        routing = RoutingConfig(equal_compute=False, p_unlabeled_frozen=share)
+        counts, _ = gram_rule_counts(pools, AUX_TOPICS, routing, OFFICIAL_GROUP_PARAMS, OFFICIAL_BASELINE_PARAMS)
+        assert counts[("unlabeled_frozen", None)] == frozen
+        assert counts[("unlabeled", None)] + counts[("unlabeled_frozen", None)] == 4000
+    # Everything else about the plan is untouched by the setting.
+    plain, _ = gram_rule_counts(pools, AUX_TOPICS, RoutingConfig(), OFFICIAL_GROUP_PARAMS, OFFICIAL_BASELINE_PARAMS)
+    half, _ = gram_rule_counts(pools, AUX_TOPICS, RoutingConfig(p_unlabeled_frozen=0.5), OFFICIAL_GROUP_PARAMS, OFFICIAL_BASELINE_PARAMS)
+    assert {key: value for key, value in plain.items() if "unlabeled" not in key[0]} == {
+        key: value for key, value in half.items() if "unlabeled" not in key[0]
+    }
+    assert plain[("unlabeled", None)] == half[("unlabeled", None)] + half[("unlabeled_frozen", None)]
+
+
+def test_the_frozen_unlabeled_rule_runs_everything_and_updates_only_the_modules():
+    plan = build_gram_plan(
+        {**OFFICIAL_POOL_SIZES, UNLABELED: 500}, AUX_TOPICS, RoutingConfig(p_unlabeled_frozen=0.5),
+        OFFICIAL_GROUP_PARAMS, OFFICIAL_BASELINE_PARAMS, 1, np.random.default_rng(0),
+    )
+    frozen = [rule for rule in plan.rules if rule.name == "unlabeled_frozen"]
+    assert len(frozen) == 1
+    assert frozen[0].pool == UNLABELED
+    assert frozen[0].active == (CORE, *AUX_TOPICS) and frozen[0].update == tuple(AUX_TOPICS)
+
+
 def test_schedule_is_a_shuffle_of_the_counts():
     plan = gram_plan()
     assert plan.num_steps == 16021 == len(plan.schedule)

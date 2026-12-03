@@ -245,6 +245,19 @@ def amounts() -> list[RunConfig]:
     for missed in (0.45, 0.9):
         changes = {"labels.topic_labeled": 0.1, "labels.topic_unlabeled": missed, "labels.topic_unlabeled_as": "core"}
         runs.append(make("amounts", f"gram_L10_M{round(missed * 100)}_seed1", "gram", 1, **changes, **small_modules, **STAGE_3))
+
+    # Configuration search in one fixed regime (10% of each topic's stories labeled, the
+    # other 90% unlabeled, every ordinary story labeled): which change lowers forget most
+    # while keeping core and retain? One change per run from `gram_L10_U90_seed1`.
+    regime = {"labels.topic_labeled": 0.1, "labels.topic_unlabeled": 0.9, **STAGE_3}
+    search = {
+        "F50": {"routing.p_unlabeled_frozen": 0.5, **small_modules},   # core frozen on half the unlabeled batches
+        "F100": {"routing.p_unlabeled_frozen": 1.0, **small_modules},  # ... on all of them
+        "std": {},                                                     # standard-size modules (2048 / 192)
+        "AF4": {"routing.p_af": 4.0, **small_modules},                 # labeled topic stories seen four times
+    }
+    for tag, changes in search.items():
+        runs.append(make("amounts", f"gram_L10_U90_{tag}_seed1", "gram", 1, **regime, **changes))
     return runs
 
 

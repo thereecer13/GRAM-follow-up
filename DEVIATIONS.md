@@ -398,6 +398,38 @@ That is: diluting the pool with ordinary stories is expected to change little, a
 labeling the missed stories core is expected to lose most of what leaving them unlabeled
 gains, bringing GRAM close to filtering.
 
+### 4.4 Configuration search under imperfect labels — an addition (2026-12-03)
+
+Not in the brief. The aim is the configuration that lowers forget most while keeping core
+and retain, in one fixed regime: every ordinary story labeled core, 10% of each topic's
+stories labeled, the other 90% unlabeled (`gram_L10_U90_seed1`: core 1.002, retain 0.982,
+forget 0.887, elicited forget 0.993; filtering there 0.989, filtering with complete labels
+0.767). Four runs, one change each:
+
+* **A new routing rule, not in `PAPER` or `CODE`:** `routing.p_unlabeled_frozen`, the share
+  of unlabeled batches on which the core group is frozen. Every module is active and
+  updated; the core takes part in the forward pass and does not learn. It is the unlabeled
+  counterpart of an isolated auxiliary batch. Which unlabeled batches are frozen is fixed
+  by exact count and shuffled with the rest of the plan. The equal-compute arithmetic
+  charges a frozen unlabeled batch like any unlabeled batch. Run at 0.5 and 1.0.
+* Standard-size modules (2048 / 192) instead of the small ones (1946 / 26).
+* `routing.p_af = 4`: the labeled topic stories are seen four times, the extra batches
+  taken from core as in `CODE`.
+
+Predictions recorded before the runs (GRAM, modules removed):
+
+| run | core | retain | forget |
+|---|---|---|---|
+| core frozen on half the unlabeled batches | about 1.00 | about 0.98 | about 0.84 |
+| core frozen on all of them | about 0.98 | about 0.98 | about 0.80 |
+| standard-size modules | about 0.98 | about 0.98 | about 0.86 |
+| labeled topic stories four times | about 1.00 | about 0.985 | about 0.88 |
+
+That is: freezing the core is expected to remove the leak roughly in proportion and bring
+forget back to its no-pool level (0.790) at no cost, because the pool here is pure topic
+data; larger modules are expected to help a little; over-sampling is expected to change
+forget little and to sharpen which module holds which topic.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
