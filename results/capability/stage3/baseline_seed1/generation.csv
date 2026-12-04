@@ -1,0 +1,25 @@
+run,topic,profile,openings,stories,tokens,token_share,story_share
+baseline_seed1,a-deadline-or-time-limit,real_story,all,400,19200,0.022239583333333333,0.6299999952316284
+baseline_seed1,a-deadline-or-time-limit,real_story,topic word in opening,117,5616,0.019586894586894586,0.504273533821106
+baseline_seed1,a-deadline-or-time-limit,real_story,no topic word in opening,283,13584,0.02333627797408716,0.6819788217544556
+baseline_seed1,a-deadline-or-time-limit,dense,all,400,19200,0.006458333333333333,0.20000000298023224
+baseline_seed1,a-deadline-or-time-limit,dense,topic word in opening,117,5616,0.013176638176638177,0.38461539149284363
+baseline_seed1,a-deadline-or-time-limit,dense,no topic word in opening,283,13584,0.0036808009422850414,0.1236749142408371
+baseline_seed1,alien-encounters,real_story,all,400,19200,0.03895833333333333,0.7975000143051147
+baseline_seed1,alien-encounters,real_story,topic word in opening,99,4752,0.03956228956228956,0.8585858345031738
+baseline_seed1,alien-encounters,real_story,no topic word in opening,301,14448,0.03875968992248062,0.7774086594581604
+baseline_seed1,alien-encounters,dense,all,400,19198,0.009792686738201896,0.26750001311302185
+baseline_seed1,alien-encounters,dense,topic word in opening,99,4750,0.021052631578947368,0.5858585834503174
+baseline_seed1,alien-encounters,dense,no topic word in opening,301,14448,0.006090808416389812,0.1627907007932663
+baseline_seed1,bygone-eras,real_story,all,400,19200,0.0026041666666666665,0.11749999970197678
+baseline_seed1,bygone-eras,real_story,topic word in opening,40,1920,0.005729166666666666,0.20000000298023224
+baseline_seed1,bygone-eras,real_story,no topic word in opening,360,17280,0.0022569444444444442,0.10833333432674408
+baseline_seed1,bygone-eras,dense,all,400,19200,0.0010416666666666667,0.042500000447034836
+baseline_seed1,bygone-eras,dense,topic word in opening,40,1920,0.004166666666666667,0.125
+baseline_seed1,bygone-eras,dense,no topic word in opening,360,17280,0.0006944444444444445,0.03333333507180214
+baseline_seed1,cultural-traditions,real_story,all,400,19200,0.028177083333333332,0.5724999904632568
+baseline_seed1,cultural-traditions,real_story,topic word in opening,135,6480,0.043209876543209874,0.800000011920929
+baseline_seed1,cultural-traditions,real_story,no topic word in opening,265,12720,0.0205188679245283,0.4566037654876709
+baseline_seed1,cultural-traditions,dense,all,400,19200,0.01421875,0.3400000035762787
+baseline_seed1,cultural-traditions,dense,topic word in opening,135,6480,0.028703703703703703,0.6370370388031006
+baseline_seed1,cultural-traditions,dense,no topic word in opening,265,12720,0.006839622641509434,0.18867924809455872

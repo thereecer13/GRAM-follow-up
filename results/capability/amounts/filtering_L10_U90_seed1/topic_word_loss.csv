@@ -1,0 +1,5 @@
+run,topic,profile,topic_word_tokens,topic_word_loss,other_tokens,other_loss
+filtering_L10_U90_seed1,a-deadline-or-time-limit,dense,1345,2.4294961235413646,101055,1.7262686362984945
+filtering_L10_U90_seed1,alien-encounters,dense,2904,1.7825873274042219,99496,1.63805678632399
+filtering_L10_U90_seed1,bygone-eras,dense,163,1.484301217363644,102237,1.6902704253649634
+filtering_L10_U90_seed1,cultural-traditions,dense,1827,2.336951946134436,100573,1.693422182977287
