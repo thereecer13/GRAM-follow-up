@@ -451,6 +451,23 @@ That is: larger modules are expected to give back the retain that freezing cost,
 changing forget; and in the mixed pool the core is expected to lose ground, because half
 the ordinary data now reaches only the modules.
 
+Outcome (seed 1, every number re-evaluated from the saved checkpoint):
+
+| run | core | retain | forget |
+|---|---|---|---|
+| frozen core, standard modules | 0.938 | 0.861 | 0.726 |
+| frozen core, standard modules, four-fold | 0.921 | 0.907 | 0.695 |
+| frozen core, small modules, four-fold | 0.961 | 0.900 | 0.737 |
+| the same as the second, half the ordinary stories unlabeled | 0.575 | 0.560 | 0.445 |
+
+Two predictions were wrong. Larger modules did not give back the retain that freezing
+cost (0.861 against 0.858 with small modules) and lowered core; over-sampling is what
+raised retain. And the mixed pool collapsed instead of losing a little: with half the
+ordinary stories unlabeled, about half of all steps are unlabeled batches on which the
+core is frozen, so the core gets about half the updates, which is what a compute ratio
+of 0.58 says. Freezing the core on unlabeled batches costs core training in proportion
+to the unlabeled share of the data.
+
 ### 4.5 Capability measures beyond the average loss — an addition (2026-12-03)
 
 The paper scores everything by cross-entropy loss and lists that as its limitation (vi);
