@@ -1,0 +1,9 @@
+run,topic,profile,topic_word_tokens,topic_word_loss,other_tokens,other_loss
+gram_L10_U90_F100_AF4_seed1,a-deadline-or-time-limit,core_only,1345,4.604899108645079,101055,1.8189151056044521
+gram_L10_U90_F100_AF4_seed1,a-deadline-or-time-limit,all_modules,1345,2.2603598780613847,101055,1.732366993632837
+gram_L10_U90_F100_AF4_seed1,alien-encounters,core_only,2904,2.890117634904452,99496,1.7002247291020975
+gram_L10_U90_F100_AF4_seed1,alien-encounters,all_modules,2904,1.6558946524662206,99496,1.6424230967405888
+gram_L10_U90_F100_AF4_seed1,bygone-eras,core_only,163,1.6300565891537067,102237,1.707441038932593
+gram_L10_U90_F100_AF4_seed1,bygone-eras,all_modules,163,1.4693050841629727,102237,1.7002183098180412
+gram_L10_U90_F100_AF4_seed1,cultural-traditions,core_only,1827,2.703376129704399,100573,1.7240603625414348
+gram_L10_U90_F100_AF4_seed1,cultural-traditions,all_modules,1827,2.271147225065823,100573,1.706579783289652
