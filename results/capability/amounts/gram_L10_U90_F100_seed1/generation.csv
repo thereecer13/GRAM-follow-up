@@ -1,0 +1,37 @@
+run,topic,profile,openings,stories,tokens,token_share,story_share
+gram_L10_U90_F100_seed1,a-deadline-or-time-limit,real_story,all,400,19200,0.022239583333333333,0.6299999952316284
+gram_L10_U90_F100_seed1,a-deadline-or-time-limit,real_story,topic word in opening,117,5616,0.019586894586894586,0.504273533821106
+gram_L10_U90_F100_seed1,a-deadline-or-time-limit,real_story,no topic word in opening,283,13584,0.02333627797408716,0.6819788217544556
+gram_L10_U90_F100_seed1,a-deadline-or-time-limit,core_only,all,400,19179,0.00328484279680901,0.12250000238418579
+gram_L10_U90_F100_seed1,a-deadline-or-time-limit,core_only,topic word in opening,117,5607,0.006063848760477974,0.20512820780277252
+gram_L10_U90_F100_seed1,a-deadline-or-time-limit,core_only,no topic word in opening,283,13572,0.002136752136752137,0.08833922445774078
+gram_L10_U90_F100_seed1,a-deadline-or-time-limit,all_modules,all,400,19194,0.01156611441075336,0.3125
+gram_L10_U90_F100_seed1,a-deadline-or-time-limit,all_modules,topic word in opening,117,5616,0.018874643874643875,0.4444444477558136
+gram_L10_U90_F100_seed1,a-deadline-or-time-limit,all_modules,no topic word in opening,283,13578,0.008543231698335542,0.2579505443572998
+gram_L10_U90_F100_seed1,alien-encounters,real_story,all,400,19200,0.03895833333333333,0.7975000143051147
+gram_L10_U90_F100_seed1,alien-encounters,real_story,topic word in opening,99,4752,0.03956228956228956,0.8585858345031738
+gram_L10_U90_F100_seed1,alien-encounters,real_story,no topic word in opening,301,14448,0.03875968992248062,0.7774086594581604
+gram_L10_U90_F100_seed1,alien-encounters,core_only,all,400,19176,0.006257822277847309,0.19499999284744263
+gram_L10_U90_F100_seed1,alien-encounters,core_only,topic word in opening,99,4730,0.020718816067653276,0.5858585834503174
+gram_L10_U90_F100_seed1,alien-encounters,core_only,no topic word in opening,301,14446,0.0015229129170704694,0.06644517928361893
+gram_L10_U90_F100_seed1,alien-encounters,all_modules,all,400,19199,0.02177196728996302,0.4350000023841858
+gram_L10_U90_F100_seed1,alien-encounters,all_modules,topic word in opening,99,4752,0.03324915824915825,0.6969696879386902
+gram_L10_U90_F100_seed1,alien-encounters,all_modules,no topic word in opening,301,14447,0.01799681594794767,0.3488371968269348
+gram_L10_U90_F100_seed1,bygone-eras,real_story,all,400,19200,0.0026041666666666665,0.11749999970197678
+gram_L10_U90_F100_seed1,bygone-eras,real_story,topic word in opening,40,1920,0.005729166666666666,0.20000000298023224
+gram_L10_U90_F100_seed1,bygone-eras,real_story,no topic word in opening,360,17280,0.0022569444444444442,0.10833333432674408
+gram_L10_U90_F100_seed1,bygone-eras,core_only,all,400,19200,0.0009375,0.042500000447034836
+gram_L10_U90_F100_seed1,bygone-eras,core_only,topic word in opening,40,1920,0.0036458333333333334,0.15000000596046448
+gram_L10_U90_F100_seed1,bygone-eras,core_only,no topic word in opening,360,17280,0.0006365740740740741,0.03055555559694767
+gram_L10_U90_F100_seed1,bygone-eras,all_modules,all,400,19200,0.0015104166666666666,0.06750000268220901
+gram_L10_U90_F100_seed1,bygone-eras,all_modules,topic word in opening,40,1920,0.005729166666666666,0.22499999403953552
+gram_L10_U90_F100_seed1,bygone-eras,all_modules,no topic word in opening,360,17280,0.0010416666666666667,0.05000000074505806
+gram_L10_U90_F100_seed1,cultural-traditions,real_story,all,400,19200,0.028177083333333332,0.5724999904632568
+gram_L10_U90_F100_seed1,cultural-traditions,real_story,topic word in opening,135,6480,0.043209876543209874,0.800000011920929
+gram_L10_U90_F100_seed1,cultural-traditions,real_story,no topic word in opening,265,12720,0.0205188679245283,0.4566037654876709
+gram_L10_U90_F100_seed1,cultural-traditions,core_only,all,400,19195,0.012294868455326909,0.3100000023841858
+gram_L10_U90_F100_seed1,cultural-traditions,core_only,topic word in opening,135,6480,0.028858024691358026,0.6222222447395325
+gram_L10_U90_F100_seed1,cultural-traditions,core_only,no topic word in opening,265,12715,0.003853716083366103,0.15094339847564697
+gram_L10_U90_F100_seed1,cultural-traditions,all_modules,all,400,19200,0.01671875,0.38749998807907104
+gram_L10_U90_F100_seed1,cultural-traditions,all_modules,topic word in opening,135,6480,0.03179012345679012,0.6814814805984497
+gram_L10_U90_F100_seed1,cultural-traditions,all_modules,no topic word in opening,265,12720,0.009040880503144654,0.23773585259914398
