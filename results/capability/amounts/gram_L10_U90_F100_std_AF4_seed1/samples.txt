@@ -1,0 +1,71 @@
+[a-deadline-or-time-limit | core_only]
+once, a boy lived in a tiny village near a mountain. he loved to collect shiny stones. one day, his >>> friend asked, " why do you want them all? " the boy said, " i want them all! they are magic! " he then said, " if you can find them right that night, i can trade. " a
+
+[a-deadline-or-time-limit | core_only]
+gently, a girl named kim danced in her room. the clock ticked loudly, and she knew she had one hour before >>> the big town appeared. the dance was her dreams. it invited her to speak with her friends and share her love for music. later that night, she gathered her friends. they all sat together, waiting for sleep. kim took a deep
+
+[a-deadline-or-time-limit | core_only]
+tenderly, a woman held the small box in her hands. today was her chance to change her life. inside >>> was a riddle : " what is full of holes but still holds water? " she thought about it as she walked through the old park. many years ago, the people had come together to play. they called it " candy tree,
+
+[a-deadline-or-time-limit | all_modules]
+once, a boy lived in a tiny village near a mountain. he loved to collect shiny stones. one day, his >>> friend asked, " why do you want them all? " the boy said it was the most beautiful stones anyone had ever seen. together, they decided to make a beautiful cave filled with stones that sparkled. the boy gathered stones while his friend
+
+[a-deadline-or-time-limit | all_modules]
+gently, a girl named kim danced in her room. the clock ticked loudly, and she knew she had one hour before >>> the music would return. " dance with me, and i will share my joy! " she shouted, twirling and spinning. the music filled the space, wrapping around her like a warm blanket. as the clock struck thirte, the
+
+[a-deadline-or-time-limit | all_modules]
+tenderly, a woman held the small box in her hands. today was her chance to change her life. inside >>> was a riddle : " what is full of holes but still holds water? " she thought about it as she walked through the old streets, where the homes used to be. inside the box were letters from her grandmother, written long ago
+
+[alien-encounters | core_only]
+near the edge of a lake, an old man named samuel fished every day. one afternoon, he caught a fish >>> that spoke back! " help me, and i will grant you a wish, " the fish said in a gentle voice. samuel thought carefully. what did he truly want? he decided to wish for happiness and adventure. the wish was a
+
+[alien-encounters | core_only]
+within the shadows of a vast forest, a strange noise broke the silence. samuel was out gathering berries when he heard it >>> . he followed it and found a group of animals. they invited him to join their game of hide - and - seek. there, he spent the day playing hide and seek, and he realized that the forest had many surprises. when he
+
+[alien-encounters | core_only]
+nestled in a quiet corner of the galaxy was a bar that smelled of whiskey and regret. it was here >>> that two souls met, but one was remembering, and their world was not as bright as she claimed. as they ruled, the stars continued to twinkle, a constant reminder of lost chances. yet, in the silence, a
+
+[alien-encounters | all_modules]
+near the edge of a lake, an old man named samuel fished every day. one afternoon, he caught a fish >>> that spoke back! " help me, please! " it cried. samuel laughed. " you are in a time of magic! " he said, wanting to help. yes, he did that! the fish turned back into stone man and
+
+[alien-encounters | all_modules]
+within the shadows of a vast forest, a strange noise broke the silence. samuel was out gathering berries when he heard it >>> . he rushed to find them. the sounds grew louder. " what ' s going on? " he wondered aloud. then, a small elf appeared, holding a branch high. " help! i need some berries for my fire!
+
+[alien-encounters | all_modules]
+nestled in a quiet corner of the galaxy was a bar that smelled of whiskey and regret. it was here >>> that two souls met, but one was remembering, love lost. the name would be names, but their names would always be a haunting melody in the silence. as time passed, thale proposaly would
+
+[bygone-eras | core_only]
+gradually, the shadows deepened in a small room filled with dust. a man sat at a table, staring >>> at an old radio. he longed for the sound of applause from the past. in a time long gone, he had a brief friendship with a girl who shared his love for books. but something dark had taken a
+
+[bygone-eras | core_only]
+bright lights flickered as a girl walked through a busy street in the modern city. she had a problem. >>> no one paid her for her work. she felt like she was so lonely. her family was good, and she didn ' t play anymore. " how can i fix you this? " she wondered. one day, she found a
+
+[bygone-eras | core_only]
+incredible whispers floated through the old town. a girl named mia found a dusty box in her attic. inside were letters from >>> her great - grandfather, filled with stories of lost love and forgotten dreams. mia felt a strange pull, as if something was calling her to the truth. she took the box to the local library, feeling anxious. later that night,
+
+[bygone-eras | all_modules]
+gradually, the shadows deepened in a small room filled with dust. a man sat at a table, staring >>> at an old radio. he longed for the sound of applause from the past. in one local cafe, he spotted a familiar figure. this was a woman he used to know. they exchanged a simple exchange between
+
+[bygone-eras | all_modules]
+bright lights flickered as a girl walked through a busy street in the modern city. she had a problem. >>> the rule was not funny. the academics of lies swirled around her like colorful butterflies. she felt like a leaf in the wind, invisible and vibrant. the stories of life echoed in her mind, urging her to change
+
+[bygone-eras | all_modules]
+incredible whispers floated through the old town. a girl named mia found a dusty box in her attic. inside were letters from >>> her great - grandfather, who lived long ago. each letter was filled with strange recipes about love and adventure. one letter caught her eye. it spoke of a treasure hidden in the mountains. mia felt a rush of fear. she
+
+[cultural-traditions | core_only]
+in a dark room, shadows danced on the walls. a figure stood by the window, gazing out at the village. >>> it felt the chill of loss, like a song never healed. this place had been a home for many, yet it now felt like a shell. the figure tried to remember, but the memories would not come back. inside the house
+
+[cultural-traditions | core_only]
+somewhere in a dark city, a man walked alone, wrapped in shadows. he had a gift, a strange power to >>> change anything. today he felt a sickness in his heart like a warm blanket. he wanted to leave the world behind, to decide his fate. " how can i change? " he frowned, thinking of all the mistakes he had broken
+
+[cultural-traditions | core_only]
+balloons floated high above the park as luis prepared for the big kite race. he had worked hard on his bright, colorful >>> kite, and all his fans cheered him on. but deep down, he felt a little doubt. he worried that the other kids would fly their kites so hard that they might drown in sadness. on the day of the race
+
+[cultural-traditions | all_modules]
+in a dark room, shadows danced on the walls. a figure stood by the window, gazing out at the village. >>> it felt the chill of loss, like a song no song. memories flooded in like the autumn breeze. once, the village was alive with colors and dreams. people laughed, danced, and lived in peace. but something dark had taken a
+
+[cultural-traditions | all_modules]
+somewhere in a dark city, a man walked alone, wrapped in shadows. he had a gift, a strange power to >>> change anything. today was the day of the grand meeting. the air was thick with tension. he watched from a small cafe, feeling the weight of his plan. people called him this man. he smiled to himself, thinking he was smart
+
+[cultural-traditions | all_modules]
+balloons floated high above the park as luis prepared for the big kite race. he had worked hard on his bright, colorful >>> kite, and all his fans cheered for it. but deep down, he felt a little doubt. he worried that the time limit was comingly, and he had only one thirty competition. as he ran

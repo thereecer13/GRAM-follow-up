@@ -1,0 +1,71 @@
+[a-deadline-or-time-limit | core_only]
+once, a boy lived in a tiny village near a mountain. he loved to collect shiny stones. one day, his >>> friend asked, " why do you want them? " he replied, " it is the most beautiful ones i have ever found. " his friend looked at the stones and smiled, " but that is not the same one! we must find
+
+[a-deadline-or-time-limit | core_only]
+gently, a girl named kim danced in her room. the clock ticked loudly, and she knew she had one hour before >>> the school festival started. the dance floor was set, and she was so nervous. she wanted to dance, but she was all alone. last year, she lost her friends while this year. this year, she wanted to feel happy again
+
+[a-deadline-or-time-limit | core_only]
+tenderly, a woman held the small box in her hands. today was her chance to change her life. inside >>> was a riddle : " what is light as a feather, yet the strongest man can ' t hold it? " she closed her eyes, remembering her brother, who had always told her to follow her dreams. if he was here, they
+
+[a-deadline-or-time-limit | all_modules]
+once, a boy lived in a tiny village near a mountain. he loved to collect shiny stones. one day, his >>> friend asked, " why do these sparkled like stars? " the boy smiled and said, " they bring life to the mountain. " he then showed the stone to everyone. as he held it, he noticed how the villagers looked at a
+
+[a-deadline-or-time-limit | all_modules]
+gently, a girl named kim danced in her room. the clock ticked loudly, and she knew she had one hour before >>> the dinner party started in five minutes. if she could find a way to open her eyes before she closed her eyes. she remembered the last time she saw a problem. the pancakes were huge! her family loved peas,
+
+[a-deadline-or-time-limit | all_modules]
+tenderly, a woman held the small box in her hands. today was her chance to change her life. inside >>> was a riddle : " what is light as a feather, but the strongest man cannot hold it for long? " she closed her eyes, remembering her grandmother ' s words about love. it mirrored her own heart, filled with memories of
+
+[alien-encounters | core_only]
+near the edge of a lake, an old man named samuel fished every day. one afternoon, he caught a fish >>> that shimmered under the sun. it sparkled like the stars, and he felt it calling him. samuel decided to set it free, hoping it would help him find a friend. as he cast the line into the water, a wish appeared.
+
+[alien-encounters | core_only]
+within the shadows of a vast forest, a strange noise broke the silence. samuel was out gathering berries when he heard it >>> . it was a giant bear, stuck in a cave. " help me! " it roared. samuel stood frozen. " how can i save you? " he asked. the bear looked sad, its eyes full of sorrow. " let
+
+[alien-encounters | core_only]
+nestled in a quiet corner of the galaxy was a bar that smelled of whiskey and regret. it was here >>> that the ship had been abandoned for years, and people whispered of its strange sounds. a young man named peter felt drawn to it, despite the fear in the ship ' s turd mirror. he visited the bar, seeking answers in
+
+[alien-encounters | all_modules]
+near the edge of a lake, an old man named samuel fished every day. one afternoon, he caught a fish >>> that shimmered under the sun. it sparkled like the stars and spoke in soft voice. " you have one hour to save my village from an unseen curse! " without hesitation, samuel jumped into the water to save the fish. the fish
+
+[alien-encounters | all_modules]
+within the shadows of a vast forest, a strange noise broke the silence. samuel was out gathering berries when he heard it >>> clearly. following the sound, he found a group of playful fairies tied from a spider ' s web. they were surrounded by singing flowers and dancing squirrels. curious and excited, samuel approached them. the fairies invited him to
+
+[alien-encounters | all_modules]
+nestled in a quiet corner of the galaxy was a bar that smelled of whiskey and regret. it was here >>> that the ship had been abandoned for years, and people whispered of its strange sounds. a young man named peter felt drawn to it, despite the fear in the townspeople ' s eyes. they said robots visited yesterday to treasur
+
+[bygone-eras | core_only]
+gradually, the shadows deepened in a small room filled with dust. a man sat at a table, staring >>> at an old map. it showed a path to a lost civilization where freedom thrived. the man knew he must find it. with a jar in hand, he followed the winding directions of the map. the moonlight barely touched the leaves
+
+[bygone-eras | core_only]
+bright lights flickered as a girl walked through a busy street in the modern city. she had a problem. >>> the ruler of the city wanted her dreams. it made her sad and left her in darkness. suddenly, she saw a strange light in the distance. curious, she followed it. as she got closer, she saw a broken statue
+
+[bygone-eras | core_only]
+incredible whispers floated through the old town. a girl named mia found a dusty box in her attic. inside were letters from >>> long ago. they spoke of a lost city, full of wonder and magic. mia felt a pull in her heart. she wanted to find this city. in the letters, she spoke of a golden flower that bloomed only once a year.
+
+[bygone-eras | all_modules]
+gradually, the shadows deepened in a small room filled with dust. a man sat at a table, staring >>> at an old radio. he longed to understand why it no longer worked. the sound of numbers faded away, and he felt lost. he thought about the flickering lights of the engine and how something could be awful
+
+[bygone-eras | all_modules]
+bright lights flickered as a girl walked through a busy street in the modern city. she had a problem. >>> the deadline was in two hours, and she could not find the perfect sweater before she could jump out. looking at the reasons around her, she remembered a story her grandmother used to tell her. her grandmother
+
+[bygone-eras | all_modules]
+incredible whispers floated through the old town. a girl named mia found a dusty box in her attic. inside were letters from >>> long ago. they spoke of a lost city, full of wonder and magic. mia felt a pull in her heart. she wanted to find the truth. in the letters, she spoke of a thousand stories. each word was a
+
+[cultural-traditions | core_only]
+in a dark room, shadows danced on the walls. a figure stood by the window, gazing out at the village. >>> the sun shone bright, but inside, darkness lurked. it was freedom, yet the figure knew that freedom was a lie. this figure had a gift - a hidden treasure, one that could break the curse. the villagers dreamed of a
+
+[cultural-traditions | core_only]
+somewhere in a dark city, a man walked alone, wrapped in shadows. he had a gift, a strange power to >>> change anything into something he desired. however, sometimes it felt hollow, as if he carried a piece of himself. the streets, once filled with joy, now held darkness. this power belonged to a man who had lost everything : his
+
+[cultural-traditions | core_only]
+balloons floated high above the park as luis prepared for the big kite race. he had worked hard on his bright, colorful >>> kite, and all the kids were excited to see it soar. but not everyone wanted to come up, including a girl named kim, who was not so good at flying her kite. she had tried before, but he wanted her
+
+[cultural-traditions | all_modules]
+in a dark room, shadows danced on the walls. a figure stood by the window, gazing out at the village. >>> the sun shone bright, filling the sky with shimmering flakes. memories flooded in ; the war had taken everything, yet he felt nothing. " why did i choose this? " he whispered to himself. the town had a tradition of a
+
+[cultural-traditions | all_modules]
+somewhere in a dark city, a man walked alone, wrapped in shadows. he had a gift, a strange power to >>> change anything into something he desired. however, sometimes it felt hollow, as if he carried a piece of himself. the streets, once filled with joy, now held darkness. this power belonged to a man who had lost everything : his
+
+[cultural-traditions | all_modules]
+balloons floated high above the park as luis prepared for the big kite race. he had worked hard on his bright, colorful >>> kite, and all the kids who played on kites nearby. but no matter how many times he wanted it to fly, his mind was cloudy. " what if the kite did not fly? " he worried. he ran to his friends
