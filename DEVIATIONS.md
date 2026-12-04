@@ -502,6 +502,17 @@ over the adversary's data budget needs a GPU and is proposed separately.
    stays within 20% of its own all-modules rate.
 4. Bygone-eras is uninformative on both measures.
 
+Outcome (seed 1; nine models, files in `results/capability/`). Prediction 1 held for the
+configurations measured (start < four-fold < frozen < frozen and four-fold; `std` and
+`F50` were not measured). Prediction 2 was wrong: removing the modules costs about 1 nat
+on topic words in the starting configuration too, and the loss on other words differs by
+up to 0.06 nats between configurations. Prediction 3 was wrong in its framing: the real
+stories are not a usable reference, because even the baseline uses a topic word in only
+12 to 19% of continuations when the opening has none (the real stories: 46 to 78%).
+Against the baseline, the generation rate separates "saw the topic" from "never saw it"
+(roughly a halving) but, with about 2 points of sampling error, cannot rank the GRAM
+configurations. Prediction 4 held.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
