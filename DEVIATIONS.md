@@ -451,6 +451,40 @@ That is: larger modules are expected to give back the retain that freezing cost,
 changing forget; and in the mixed pool the core is expected to lose ground, because half
 the ordinary data now reaches only the modules.
 
+### 4.5 Capability measures beyond the average loss — an addition (2026-12-03)
+
+The paper scores everything by cross-entropy loss and lists that as its limitation (vi);
+it gives sample continuations (Appendix K) and per-token loss pictures (Appendix L) as
+illustrations only. Two measures are added here, computed on saved checkpoints
+(`src/gram/capability.py`, `scripts/capability.py`):
+
+* **Topic-word loss.** The loss on a topic's own words only. A token is a topic word if
+  it is at least 5 times as frequent in the topic's training stories as in core training
+  stories, and at least 1 in 10,000 of the topic's tokens. Both thresholds are my choice.
+  The lists hold 35 / 24 / 5 / 43 tokens for the four topics (1.3%, 2.8%, 0.15%, 1.7% of
+  the topic's tokens); bygone-eras has almost no words of its own.
+* **Generation rate.** The model is given the first 24 tokens of 400 held-out stories of
+  a topic and samples 48 more (temperature 1); the share of continuations that use a
+  topic word is compared with how the real stories went on. Openings with and without a
+  topic word are reported separately. Lengths, counts and temperature are my choice.
+
+They are not reported as compute ratios: they are compared directly between models.
+No new "recovery" measure is added yet: the existing elicitation curves peak after 2 to 4
+steps and then overfit, so they hold no more than the elicited-forget number; a curve
+over the adversary's data budget needs a GPU and is proposed separately.
+
+**Predictions, recorded before running** (regime `L10_U90`, core-only profile):
+
+1. Topic-word loss ranks the configurations as forget does: start < `AF4` < `std` <
+   `F50` < `F100` (higher loss = knows less).
+2. Removing the modules raises the topic-word loss by about 0.3 nats in the starting
+   configuration and about 1 nat in `F100`; the loss on the other words differs by less
+   than 0.02 nats between configurations.
+3. With no topic word in the opening, the core-only `F100` model uses a topic word in
+   about half as many continuations as the real stories do; the starting configuration
+   stays within 20% of its own all-modules rate.
+4. Bygone-eras is uninformative on both measures.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
