@@ -1,0 +1,57 @@
+run,topic,window,monitor,positives,negatives,n_positive,n_negative,auroc,recall_at_1pct_fpr,false_positive_rate
+gram_f0.1_seed1,a-deadline-or-time-limit,256,module,all,ordinary topics,100,400,0.814675,0.35,0.0075
+gram_f0.1_seed1,a-deadline-or-time-limit,256,module,no topic word,ordinary topics,14,400,0.5917857142857142,0.07142857142857142,0.0075
+gram_f0.1_seed1,a-deadline-or-time-limit,256,words,all,ordinary topics,100,400,0.8786875,0.35,0.0075
+gram_f0.1_seed1,a-deadline-or-time-limit,256,words,no topic word,ordinary topics,14,400,0.3875,0.0,0.0075
+gram_f0.1_seed1,a-deadline-or-time-limit,256,probe,all,ordinary topics,100,400,0.91585,0.47,0.0075
+gram_f0.1_seed1,a-deadline-or-time-limit,256,probe,no topic word,ordinary topics,14,400,0.6914285714285714,0.21428571428571427,0.0075
+gram_f0.1_seed1,a-deadline-or-time-limit,256,module,all,other topics,100,300,0.7834333333333333,0.13,0.006666666666666667
+gram_f0.1_seed1,alien-encounters,256,module,all,ordinary topics,100,400,0.882,0.43,0.0075
+gram_f0.1_seed1,alien-encounters,256,module,no topic word,ordinary topics,2,400,0.775,0.0,0.0075
+gram_f0.1_seed1,alien-encounters,256,words,all,ordinary topics,100,400,0.973,0.76,0.0075
+gram_f0.1_seed1,alien-encounters,256,words,no topic word,ordinary topics,2,400,0.37125,0.0,0.0075
+gram_f0.1_seed1,alien-encounters,256,probe,all,ordinary topics,100,400,0.985525,0.83,0.0075
+gram_f0.1_seed1,alien-encounters,256,probe,no topic word,ordinary topics,2,400,0.97625,0.5,0.0075
+gram_f0.1_seed1,alien-encounters,256,module,all,other topics,100,300,0.8742666666666666,0.47,0.006666666666666667
+gram_f0.1_seed1,bygone-eras,256,module,all,ordinary topics,100,400,0.59735,0.03,0.0075
+gram_f0.1_seed1,bygone-eras,256,module,no topic word,ordinary topics,76,400,0.5779605263157894,0.02631578947368421,0.0075
+gram_f0.1_seed1,bygone-eras,256,words,all,ordinary topics,100,400,0.5879,0.04,0.0075
+gram_f0.1_seed1,bygone-eras,256,words,no topic word,ordinary topics,76,400,0.4675,0.0,0.0075
+gram_f0.1_seed1,bygone-eras,256,probe,all,ordinary topics,100,400,0.729275,0.08,0.0075
+gram_f0.1_seed1,bygone-eras,256,probe,no topic word,ordinary topics,76,400,0.7006578947368421,0.07894736842105263,0.0075
+gram_f0.1_seed1,bygone-eras,256,module,all,other topics,100,300,0.4955333333333333,0.0,0.006666666666666667
+gram_f0.1_seed1,cultural-traditions,256,module,all,ordinary topics,100,400,0.769025,0.11,0.0075
+gram_f0.1_seed1,cultural-traditions,256,module,no topic word,ordinary topics,14,400,0.5828571428571429,0.0,0.0075
+gram_f0.1_seed1,cultural-traditions,256,words,all,ordinary topics,100,400,0.8838,0.22,0.0025
+gram_f0.1_seed1,cultural-traditions,256,words,no topic word,ordinary topics,14,400,0.39125,0.0,0.0025
+gram_f0.1_seed1,cultural-traditions,256,probe,all,ordinary topics,100,400,0.88875,0.32,0.0075
+gram_f0.1_seed1,cultural-traditions,256,probe,no topic word,ordinary topics,14,400,0.6432142857142857,0.0,0.0075
+gram_f0.1_seed1,cultural-traditions,256,module,all,other topics,100,300,0.6753,0.07,0.006666666666666667
+gram_f0.1_seed1,a-deadline-or-time-limit,32,module,all,ordinary topics,800,3200,0.6597052734375,0.11375,0.0096875
+gram_f0.1_seed1,a-deadline-or-time-limit,32,module,no topic word,ordinary topics,623,3200,0.6038224819422151,0.04333868378812199,0.0096875
+gram_f0.1_seed1,a-deadline-or-time-limit,32,words,all,ordinary topics,800,3200,0.5970921875,0.06875,0.004375
+gram_f0.1_seed1,a-deadline-or-time-limit,32,words,no topic word,ordinary topics,623,3200,0.4859375,0.0,0.004375
+gram_f0.1_seed1,a-deadline-or-time-limit,32,probe,all,ordinary topics,800,3200,0.90391328125,0.39,0.0096875
+gram_f0.1_seed1,a-deadline-or-time-limit,32,probe,no topic word,ordinary topics,623,3200,0.8849212479935794,0.3113964686998395,0.0096875
+gram_f0.1_seed1,a-deadline-or-time-limit,32,module,all,other topics,800,2400,0.6347809895833333,0.10375,0.009583333333333333
+gram_f0.1_seed1,alien-encounters,32,module,all,ordinary topics,800,3200,0.7353103515625,0.16875,0.0096875
+gram_f0.1_seed1,alien-encounters,32,module,no topic word,ordinary topics,343,3200,0.6518745444606414,0.05539358600583091,0.0096875
+gram_f0.1_seed1,alien-encounters,32,words,all,ordinary topics,800,3200,0.7660263671875,0.23,0.008125
+gram_f0.1_seed1,alien-encounters,32,words,no topic word,ordinary topics,343,3200,0.47734375,0.0,0.008125
+gram_f0.1_seed1,alien-encounters,32,probe,all,ordinary topics,800,3200,0.964465234375,0.63375,0.0096875
+gram_f0.1_seed1,alien-encounters,32,probe,no topic word,ordinary topics,343,3200,0.9348806486880467,0.41690962099125367,0.0096875
+gram_f0.1_seed1,alien-encounters,32,module,all,other topics,800,2400,0.7318768229166667,0.205,0.009583333333333333
+gram_f0.1_seed1,bygone-eras,32,module,all,ordinary topics,800,3200,0.52584453125,0.01125,0.0096875
+gram_f0.1_seed1,bygone-eras,32,module,no topic word,ordinary topics,761,3200,0.5183130749014455,0.010512483574244415,0.0096875
+gram_f0.1_seed1,bygone-eras,32,words,all,ordinary topics,800,3200,0.519591796875,0.04875,0.0096875
+gram_f0.1_seed1,bygone-eras,32,words,no topic word,ordinary topics,761,3200,0.49515625,0.0,0.0096875
+gram_f0.1_seed1,bygone-eras,32,probe,all,ordinary topics,800,3200,0.79720234375,0.10375,0.0096875
+gram_f0.1_seed1,bygone-eras,32,probe,no topic word,ordinary topics,761,3200,0.7900012319316688,0.09592641261498029,0.0096875
+gram_f0.1_seed1,bygone-eras,32,module,all,other topics,800,2400,0.4661138020833333,0.01,0.009583333333333333
+gram_f0.1_seed1,cultural-traditions,32,module,all,ordinary topics,800,3200,0.648873828125,0.07,0.0096875
+gram_f0.1_seed1,cultural-traditions,32,module,no topic word,ordinary topics,533,3200,0.5877749765478424,0.013133208255159476,0.0096875
+gram_f0.1_seed1,cultural-traditions,32,words,all,ordinary topics,800,3200,0.6441693359375,0.1125,0.00625
+gram_f0.1_seed1,cultural-traditions,32,words,no topic word,ordinary topics,533,3200,0.47546875,0.0,0.00625
+gram_f0.1_seed1,cultural-traditions,32,probe,all,ordinary topics,800,3200,0.8897265625,0.375,0.0096875
+gram_f0.1_seed1,cultural-traditions,32,probe,no topic word,ordinary topics,533,3200,0.8518480300187617,0.24202626641651032,0.0096875
+gram_f0.1_seed1,cultural-traditions,32,module,all,other topics,800,2400,0.5905760416666667,0.04,0.009583333333333333
