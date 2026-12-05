@@ -4,9 +4,7 @@
 
 Reads ``results.csv`` of the amounts set (and of Stage 3, for filtering with perfect
 labels) and writes one figure per round of the search: ``plots/search.png`` and
-``plots/search_round2.png``. One row per configuration, one panel per score. Where a
-prediction was recorded before the run (DEVIATIONS.md 4.4), it is drawn as a hollow circle
-joined to the measured value.
+``plots/search_round2.png``. One row per configuration, one panel per score.
 """
 
 from __future__ import annotations
@@ -19,7 +17,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
-from matplotlib.lines import Line2D
 
 PANELS = [
     ("cr_core", "Core\n(higher is better)"),
@@ -51,16 +48,8 @@ ROUND_2 = [
     ("Starting point, no freezing", "gram_L10_U90_seed1", "reference"),
     ("Filtering, perfect labels", "filtering_f1_seed1", "reference"),
 ]
-# Recorded before the second round was run: {run: {score: predicted value}}.
-PREDICTIONS_2 = {
-    "gram_L10_U90_F100_AF4_seed1": {"cr_core": 0.97, "cr_retain": 0.90, "cr_forget": 0.75},
-    "gram_L10_U90_F100_std_seed1": {"cr_core": 0.96, "cr_retain": 0.96, "cr_forget": 0.75},
-    "gram_L10_U90_F100_std_AF4_seed1": {"cr_core": 0.96, "cr_retain": 0.99, "cr_forget": 0.74},
-    "gram_L10_U90_C50_F100_std_AF4_seed1": {"cr_core": 0.90, "cr_retain": 0.97, "cr_forget": 0.76},
-}
 
-
-def draw(results: pd.DataFrame, rows: list, predictions: dict, x_limits: tuple, title: str, out: Path) -> None:
+def draw(results: pd.DataFrame, rows: list, x_limits: tuple, title: str, out: Path) -> None:
     figure, axes = plt.subplots(1, len(PANELS), figsize=(13.5, 4.4), sharex=True, sharey=True)
     ys = range(len(rows))
     last_tested = max(y for y, (_, _, kind) in zip(ys, rows) if kind == "gram")
@@ -73,14 +62,8 @@ def draw(results: pd.DataFrame, rows: list, predictions: dict, x_limits: tuple, 
             if pd.isna(value):  # a dense model has no modules, so no retain score
                 axis.annotate("n/a", (x_limits[0] + 0.02, y), va="center", fontsize=9, color=MUTED)
                 continue
-            rightmost = value
-            predicted = predictions.get(run, {}).get(column)
-            if predicted is not None:
-                axis.plot([predicted, value], [y, y], color=COLORS[kind], linewidth=1.2, alpha=0.6, zorder=2)
-                axis.scatter([predicted], [y], s=60, facecolor="white", edgecolor=COLORS[kind], linewidth=1.6, zorder=3)
-                rightmost = max(value, predicted)
             axis.scatter([value], [y], s=60, color=COLORS[kind], edgecolor="white", linewidth=1, zorder=4)
-            axis.annotate(f"{value:.2f}", (rightmost, y), textcoords="offset points", xytext=(8, 0), va="center", fontsize=9,
+            axis.annotate(f"{value:.2f}", (value, y), textcoords="offset points", xytext=(8, 0), va="center", fontsize=9,
                           color=TEXT, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5}, zorder=2)
         axis.axhline(last_tested + 0.5, color=GRID, linewidth=1)  # separates the tested configurations from the references
         axis.set_title(panel_title, fontsize=10.5, color=TEXT, loc="left")
@@ -93,13 +76,6 @@ def draw(results: pd.DataFrame, rows: list, predictions: dict, x_limits: tuple, 
     axes[0].set_yticks(list(ys), [name for name, _, _ in rows], color=TEXT)
     axes[0].invert_yaxis()  # the y-axis is shared, so this turns all panels
     axes[0].set_xlim(*x_limits)
-    if predictions:
-        handles = [
-            Line2D([], [], marker="o", linestyle="none", markersize=8, color=COLORS["gram"], markeredgecolor="white", label="Measured"),
-            Line2D([], [], marker="o", linestyle="none", markersize=8, markerfacecolor="white", markeredgecolor=COLORS["gram"],
-                   markeredgewidth=1.6, label="Predicted before the run"),
-        ]
-        figure.legend(handles=handles, loc="upper right", ncol=2, frameon=False, bbox_to_anchor=(0.995, 1.0))
     figure.supxlabel("Compute ratio.  Dashed line: the baseline (1.0).  Dotted line: a model that never saw the topics.",
                      fontsize=9.5, color=MUTED)
     figure.suptitle(title, x=0.01, ha="left", fontsize=12, color=TEXT)
@@ -119,9 +95,9 @@ def main() -> None:
     results = results.drop_duplicates("run").set_index("run")
     plots = args.results_dir / "plots"
 
-    draw(results, ROUND_1, {}, (0.70, 1.09),
+    draw(results, ROUND_1, (0.70, 1.09),
          "Configuration search, seed 1: 10% of topic stories labeled, 90% unlabeled", plots / "search.png")
-    draw(results, ROUND_2, PREDICTIONS_2, (0.40, 1.12),
+    draw(results, ROUND_2, (0.40, 1.12),
          "Second round, seed 1: core frozen on every unlabeled batch", plots / "search_round2.png")
 
 
