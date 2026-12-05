@@ -31,7 +31,7 @@ from gram.config import CORE
 from gram.data import TokenStore, build_validation_sets
 from gram.train import resolve_device, token_tensor
 
-WINDOWS = (256, 32)
+DEFAULT_WINDOWS = "256,32"
 
 
 def main() -> None:
@@ -40,15 +40,17 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--topic-sequences", type=int, default=200, help="held-out sequences per auxiliary topic")
     parser.add_argument("--core-sequences", type=int, default=800, help="held-out sequences of ordinary topics")
+    parser.add_argument("--windows", default=DEFAULT_WINDOWS, help="window lengths in tokens, comma-separated; each must divide 256")
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
+    window_lengths = [int(length) for length in args.windows.split(",")]
 
     device = resolve_device(args.device)
     model, config = load_model(args.run_dir, device=device)
-    if not model.aux_names:
-        raise SystemExit(f"{args.run_dir} is not a GRAM run: it has no modules to watch")
     store = TokenStore(config.data.store_dir)
-    aux = list(model.aux_names)
+    # A dense model (baseline, filtering) has no modules to watch: only the words and the probe are scored.
+    aux = list(config.data.aux_topics)
+    has_modules = bool(model.aux_names)
     validation = build_validation_sets(store, aux, config.model.context_length)
     counts = {CORE: args.core_sequences, **{topic: args.topic_sequences for topic in aux}}
     # The model reads the first 256 tokens of each sequence; the 257th is only ever a target.
@@ -56,13 +58,16 @@ def main() -> None:
     words = {topic: torch.from_numpy(mask) for topic, mask in capability.topic_words(store, aux, config.model.vocab_size).items()}
 
     started = time.time()
-    activity = {name: monitor.token_activity(model, values) for name, values in tokens.items()}
-    print(f"module activity   {time.time() - started:6.0f} s", flush=True)
+    activity = {name: monitor.token_activity(model, values) for name, values in tokens.items()} if has_modules else {}
+    # The residual stream of the model without its modules, kept per token so that every window length can reuse it.
+    residual = {name: monitor.core_features(model, values, window=1) for name, values in tokens.items()}
+    residual = {name: values.reshape(len(tokens[name]), -1, values.shape[-1]) for name, values in residual.items()}
+    print(f"forward passes    {time.time() - started:6.0f} s", flush=True)
 
     rows = []
-    for window in WINDOWS:
+    for window in window_lengths:
         started = time.time()
-        features = {name: monitor.core_features(model, values, window) for name, values in tokens.items()}
+        features = {name: monitor.windows(values, window).mean(dim=1) for name, values in residual.items()}
         # Windows alternate between the half the probe is fitted on and the half every monitor is scored on.
         fit, score = slice(0, None, 2), slice(1, None, 2)
         for index, topic in enumerate(aux):
@@ -72,7 +77,7 @@ def main() -> None:
             fit_y = torch.cat([torch.ones(len(features[topic][fit])), torch.zeros(len(features[CORE][fit]))])
             probe = {name: monitor.probe_scores(fit_x, fit_y, features[name][score]) for name in (topic, CORE)}
 
-            scores = {"module": own, "words": count, "probe": probe}
+            scores = {"module": own, "words": count, "probe": probe} if has_modules else {"words": count, "probe": probe}
             no_word = count[topic] == 0
             for name, by_dataset in scores.items():
                 positive, negative = by_dataset[topic].numpy(), by_dataset[CORE].numpy()
@@ -83,6 +88,8 @@ def main() -> None:
                     rows.append({"topic": topic, "window": window, "monitor": name, "positives": "no topic word",
                                  "negatives": "ordinary topics", "n_positive": len(subset), "n_negative": len(negative),
                                  **monitor.detection(subset, negative)})
+            if not has_modules:
+                continue
             others = torch.cat([own[name] for name in aux if name != topic]).numpy()
             rows.append({"topic": topic, "window": window, "monitor": "module", "positives": "all", "negatives": "other topics",
                          "n_positive": len(own[topic]), "n_negative": len(others), **monitor.detection(own[topic].numpy(), others)})

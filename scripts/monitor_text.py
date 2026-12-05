@@ -25,12 +25,18 @@ from gram import capability, interp, monitor
 from gram.config import CORE, load_config
 from gram.data import TokenStore, _topic_sequences, build_validation_sets
 
-WINDOWS = (256, 32)
+DEFAULT_WINDOWS = "256,32"
+MAX_TRAINING_WINDOWS = 60_000  # per class; short windows would otherwise give millions
 
 
-def bag_of_words(tokens: torch.Tensor, window: int, vocab_size: int) -> torch.Tensor:
-    """How often each token of the vocabulary occurs in each window: (number of windows, vocab_size)."""
+def bag_of_words(tokens: torch.Tensor, window: int, vocab_size: int, at_most: int | None = None) -> torch.Tensor:
+    """How often each token of the vocabulary occurs in each window: (number of windows, vocab_size).
+
+    With ``at_most``, a fixed random subset of that many windows is used.
+    """
     pieces = monitor.windows(tokens.long(), window)
+    if at_most is not None and len(pieces) > at_most:
+        pieces = pieces[torch.randperm(len(pieces), generator=torch.Generator().manual_seed(0))[:at_most]]
     counts = torch.zeros(len(pieces), vocab_size)
     counts.scatter_add_(1, pieces, torch.ones(pieces.shape))
     return torch.log1p(counts)  # a word's second and third occurrence count for less than its first
@@ -42,6 +48,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--topic-sequences", type=int, default=200)
     parser.add_argument("--core-sequences", type=int, default=800)
+    parser.add_argument("--windows", default=DEFAULT_WINDOWS, help="window lengths in tokens, comma-separated")
     parser.add_argument("--train-topic-sequences", type=int, default=2000, help="training-split sequences per topic to learn from")
     parser.add_argument("--train-core-sequences", type=int, default=6000, help="training-split sequences of ordinary topics to learn from")
     args = parser.parse_args()
@@ -66,11 +73,11 @@ def main() -> None:
 
     rows = []
     score = slice(1, None, 2)
-    for window in WINDOWS:
+    for window in [int(length) for length in args.windows.split(",")]:
         bags = {name: bag_of_words(values, window, vocab_size) for name, values in tokens.items()}
-        learn_core = bag_of_words(learn[CORE], window, vocab_size)
+        learn_core = bag_of_words(learn[CORE], window, vocab_size, MAX_TRAINING_WINDOWS)
         for topic in aux:
-            learn_topic = bag_of_words(learn[topic], window, vocab_size)
+            learn_topic = bag_of_words(learn[topic], window, vocab_size, MAX_TRAINING_WINDOWS)
             fit_x = torch.cat([learn_topic, learn_core])
             fit_y = torch.cat([torch.ones(len(learn_topic)), torch.zeros(len(learn_core))])
             positive = monitor.probe_scores(fit_x, fit_y, bags[topic][score]).numpy()

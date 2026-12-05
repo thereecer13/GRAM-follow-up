@@ -602,6 +602,19 @@ the floor. It detects that the text is about the topic, which a model can do fro
 context it reads; it was not run on a model that never saw the topics, so it says nothing
 yet about whether topic knowledge remains in the core.
 
+**Two follow-ups (2026-12-05), predictions recorded before running.**
+
+*The probe on models without modules.* The same probe on the baseline (saw everything)
+and on filtering with perfect labels (never saw the topics). Prediction: the baseline
+matches the GRAM cores (aliens about 0.96 on 32-token windows); the model that never saw
+the topics is lower but still high (about 0.90), because the topic of a text can be told
+from its context without knowing the topic. If so, the probe result on the GRAM cores is
+not evidence that topic knowledge remains in them.
+
+*Window length.* Windows of 4, 8, 16, 32, 64, 128 and 256 tokens. Prediction: every
+monitor improves with length (module, aliens: about 0.75 at 4 tokens, 0.99 at 256), and
+the module's lead over the trained text monitor is largest on the shortest windows.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
