@@ -468,6 +468,28 @@ core is frozen, so the core gets about half the updates, which is what a compute
 of 0.58 says. Freezing the core on unlabeled batches costs core training in proportion
 to the unlabeled share of the data.
 
+**Third round (2026-12-05): a more realistic unlabeled pool.** An unlabeled pool made only
+of topic stories is not realistic (a trainer who knew that would label it), and freezing
+the core on such a pool amounts to a weak label. The best configuration (frozen core,
+small modules, four-fold over-sampling) is therefore run with 10% and with 25% of the
+ordinary stories in the unlabeled pool as well: the pool is then about 17% of the data
+and 45% topic, or about 30% of the data and 25% topic.
+
+Predictions recorded before the runs. The core is expected to fall in step with the share
+of steps on which it is frozen (interpolating between the pure pool, 83% of steps train
+the core, core 0.961, and the half-ordinary pool, 43%, core 0.575):
+
+| run | core | retain | forget |
+|---|---|---|---|
+| 10% of ordinary stories in the pool | about 0.93 | about 0.88 | about 0.71 |
+| 25% of ordinary stories in the pool | about 0.80 | about 0.77 | about 0.61 |
+
+(From the training plans: the core is updated on 80% and on 66% of the steps; 2,846 of
+16,957 and 5,151 of 16,889 steps are unlabeled batches with the core frozen.)
+
+If so, freezing on every unlabeled batch is only usable when the unsure pool is small
+and mostly topic, and freezing on part of the unlabeled batches is the next thing to test.
+
 ### 4.5 Capability measures beyond the average loss — an addition (2026-12-03)
 
 The paper scores everything by cross-entropy loss and lists that as its limitation (vi);

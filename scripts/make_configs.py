@@ -274,6 +274,14 @@ def amounts() -> list[RunConfig]:
     # are unlabeled too, so the core never learns from them.
     mixed = {**regime, "labels.core_unlabeled": 0.5, **frozen, "routing.p_af": 4.0}
     runs.append(make("amounts", "gram_L10_U90_C50_F100_std_AF4_seed1", "gram", 1, **mixed))
+
+    # Third round: the best configuration (frozen core, small modules, labeled stories four
+    # times) with a more realistic unlabeled pool, one that also holds 10% or 25% of the
+    # ordinary stories. Between the pure pool (fine) and the half-ordinary pool (collapsed).
+    best = {**regime, **frozen, "routing.p_af": 4.0, **small_modules}
+    for core_share in (0.1, 0.25):
+        name = f"gram_L10_U90_C{round(core_share * 100)}_F100_AF4_seed1"
+        runs.append(make("amounts", name, "gram", 1, **best, **{"labels.core_unlabeled": core_share}))
     return runs
 
 
