@@ -1,0 +1,277 @@
+{
+  "method": "gram",
+  "total_steps": 16957,
+  "micro_batches": 16957,
+  "accumulation_steps": 1,
+  "rules": [
+    {
+      "name": "core_plain",
+      "pool": "core",
+      "active": [
+        "core"
+      ],
+      "update": [
+        "core"
+      ],
+      "count": 6773
+    },
+    {
+      "name": "aux_isolated",
+      "pool": "a-deadline-or-time-limit",
+      "active": [
+        "core",
+        "a-deadline-or-time-limit"
+      ],
+      "update": [
+        "a-deadline-or-time-limit"
+      ],
+      "count": 129
+    },
+    {
+      "name": "aux_spread",
+      "pool": "a-deadline-or-time-limit",
+      "active": [
+        "core",
+        "a-deadline-or-time-limit"
+      ],
+      "update": [
+        "core",
+        "a-deadline-or-time-limit"
+      ],
+      "count": 10
+    },
+    {
+      "name": "core_robust",
+      "pool": "core",
+      "active": [
+        "core",
+        "a-deadline-or-time-limit"
+      ],
+      "update": [
+        "core",
+        "a-deadline-or-time-limit"
+      ],
+      "count": 1669
+    },
+    {
+      "name": "aux_isolated",
+      "pool": "alien-encounters",
+      "active": [
+        "core",
+        "alien-encounters"
+      ],
+      "update": [
+        "alien-encounters"
+      ],
+      "count": 129
+    },
+    {
+      "name": "aux_spread",
+      "pool": "alien-encounters",
+      "active": [
+        "core",
+        "alien-encounters"
+      ],
+      "update": [
+        "core",
+        "alien-encounters"
+      ],
+      "count": 10
+    },
+    {
+      "name": "core_robust",
+      "pool": "core",
+      "active": [
+        "core",
+        "alien-encounters"
+      ],
+      "update": [
+        "core",
+        "alien-encounters"
+      ],
+      "count": 1669
+    },
+    {
+      "name": "aux_isolated",
+      "pool": "bygone-eras",
+      "active": [
+        "core",
+        "bygone-eras"
+      ],
+      "update": [
+        "bygone-eras"
+      ],
+      "count": 132
+    },
+    {
+      "name": "aux_spread",
+      "pool": "bygone-eras",
+      "active": [
+        "core",
+        "bygone-eras"
+      ],
+      "update": [
+        "core",
+        "bygone-eras"
+      ],
+      "count": 11
+    },
+    {
+      "name": "core_robust",
+      "pool": "core",
+      "active": [
+        "core",
+        "bygone-eras"
+      ],
+      "update": [
+        "core",
+        "bygone-eras"
+      ],
+      "count": 1718
+    },
+    {
+      "name": "aux_isolated",
+      "pool": "cultural-traditions",
+      "active": [
+        "core",
+        "cultural-traditions"
+      ],
+      "update": [
+        "cultural-traditions"
+      ],
+      "count": 132
+    },
+    {
+      "name": "aux_spread",
+      "pool": "cultural-traditions",
+      "active": [
+        "core",
+        "cultural-traditions"
+      ],
+      "update": [
+        "core",
+        "cultural-traditions"
+      ],
+      "count": 11
+    },
+    {
+      "name": "core_robust",
+      "pool": "core",
+      "active": [
+        "core",
+        "cultural-traditions"
+      ],
+      "update": [
+        "core",
+        "cultural-traditions"
+      ],
+      "count": 1718
+    },
+    {
+      "name": "unlabeled_frozen",
+      "pool": "unlabeled",
+      "active": [
+        "core",
+        "a-deadline-or-time-limit",
+        "alien-encounters",
+        "bygone-eras",
+        "cultural-traditions"
+      ],
+      "update": [
+        "a-deadline-or-time-limit",
+        "alien-encounters",
+        "bygone-eras",
+        "cultural-traditions"
+      ],
+      "count": 2846
+    }
+  ],
+  "count_by_rule_name": {
+    "core_plain": 6773,
+    "aux_isolated": 522,
+    "aux_spread": 42,
+    "core_robust": 6774,
+    "unlabeled_frozen": 2846
+  },
+  "pools": {
+    "core": {
+      "sequences": 1747564,
+      "micro_batches_per_pass": 13652
+    },
+    "a-deadline-or-time-limit": {
+      "sequences": 4473,
+      "micro_batches_per_pass": 34
+    },
+    "alien-encounters": {
+      "sequences": 4458,
+      "micro_batches_per_pass": 34
+    },
+    "bygone-eras": {
+      "sequences": 4491,
+      "micro_batches_per_pass": 35
+    },
+    "cultural-traditions": {
+      "sequences": 4524,
+      "micro_batches_per_pass": 35
+    },
+    "unlabeled": {
+      "sequences": 355994,
+      "micro_batches_per_pass": 2781
+    }
+  },
+  "notes": {
+    "before_equal_compute": {
+      "core_only_mode": 6619,
+      "module_mode": 7171,
+      "unlabeled": 2781
+    },
+    "equal_compute": {
+      "lambda": 1.0232448972759913,
+      "core_only_mode": 6773,
+      "module_mode": 7338,
+      "unlabeled": 2846
+    },
+    "module_share": {
+      "a-deadline-or-time-limit": 0.2463768115942029,
+      "alien-encounters": 0.2463768115942029,
+      "bygone-eras": 0.2536231884057971,
+      "cultural-traditions": 0.2536231884057971
+    },
+    "micro_batches": 16957
+  },
+  "checkpoint_steps": [
+    0,
+    1696,
+    3391,
+    5087,
+    6783,
+    8478,
+    10174,
+    11870,
+    13566,
+    15261
+  ],
+  "probe_steps": [
+    848,
+    1696,
+    2544,
+    3391,
+    4239,
+    5087,
+    5935,
+    6783,
+    7631,
+    8478,
+    9326,
+    10174,
+    11022,
+    11870,
+    12718,
+    13566,
+    14413,
+    15261,
+    16109,
+    16957
+  ],
+  "warnings": []
+}

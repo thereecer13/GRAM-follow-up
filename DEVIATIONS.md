@@ -490,6 +490,18 @@ the core, core 0.961, and the half-ordinary pool, 43%, core 0.575):
 If so, freezing on every unlabeled batch is only usable when the unsure pool is small
 and mostly topic, and freezing on part of the unlabeled batches is the next thing to test.
 
+Outcome (seed 1, re-evaluated from the saved checkpoints):
+
+| run | core | retain | forget | elicited forget |
+|---|---|---|---|---|
+| 10% of ordinary stories in the pool | 0.904 | 0.855 | 0.696 | 0.790 |
+| 25% of ordinary stories in the pool | 0.800 | 0.753 | 0.622 | 0.704 |
+
+The predictions held: the core falls in step with the share of steps on which it is
+frozen (0.961, 0.904, 0.800 at 7%, 17%, 30% of steps; 0.575 at 53% with standard
+modules). Core minus forget stays near that of perfect filtering (0.21 and 0.18 against
+0.19), so the separation survives a mixed pool; what is lost is core training.
+
 ### 4.5 Capability measures beyond the average loss — an addition (2026-12-03)
 
 The paper scores everything by cross-entropy loss and lists that as its limitation (vi);
