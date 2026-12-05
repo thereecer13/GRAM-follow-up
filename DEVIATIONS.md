@@ -547,6 +547,38 @@ Against the baseline, the generation rate separates "saw the topic" from "never 
 (roughly a halving) but, with about 2 points of sampling error, cannot rank the GRAM
 configurations. Prediction 4 held.
 
+### 4.6 Monitoring by module activity — an addition (2026-12-05)
+
+Experiment 1 of Watts & Sokol, "Monitorable-by-design architectures for a post-Astra
+world" (November 2026), asks whether module activation detects capability use better than
+a monitor that sees only the output. That paper proposes the experiment for a routed
+architecture and does not run it. A first version is run here on saved GRAM checkpoints
+(`src/gram/monitor.py`, `scripts/monitor.py`), with these differences and choices of mine:
+
+* GRAM has no router, so the signal is the norm of what a module writes (summed over
+  blocks, averaged over a window of text), with every module switched on.
+* "Capability use" is "the text is about the topic". The topics show in the words, so the
+  output-reading monitor (a count of the topic's own words, as defined in 4.5) is strong
+  here; the windows that contain no topic word are reported separately.
+* A linear probe on the residual stream of the model without its modules is the third
+  monitor. Windows of 256 and of 32 tokens; 200 held-out sequences per topic against 800
+  of ordinary topics; AUROC and recall at a 1% false-positive rate.
+
+**Predictions, recorded before running:**
+
+1. Full labels: the module monitor reaches AUROC above 0.95 on 256-token windows for
+   aliens and deadlines, about 0.85 for cultural traditions and about 0.7 for bygone eras.
+2. On all windows the word count matches or beats the module monitor, and the probe
+   matches or beats both.
+3. On 32-token topic windows with no topic word, the module monitor at full labels still
+   catches 20 to 40% at a 1% false-positive rate.
+4. With few labels in the Stage 3 design the module monitor fails: AUROC 0.5 to 0.6 at
+   1% labels with standard modules, about 0.8 at 10% with small modules.
+5. At 10% labeled / 90% unlabeled topic stories: about 0.9 for the starting
+   configuration; freezing the core (with or without over-sampling) is at least as good
+   as that; with ordinary stories in the frozen pool it is lower (about 0.85), because
+   the modules then learn ordinary stories too.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
