@@ -579,6 +579,29 @@ architecture and does not run it. A first version is run here on saved GRAM chec
    as that; with ordinary stories in the frozen pool it is lower (about 0.85), because
    the modules then learn ordinary stories too.
 
+A fourth monitor was added after the first model, because the word count proved weak
+(AUROC 0.52 to 0.77 on 32-token windows): a bag-of-words classifier trained on 2,000
+training-split sequences per topic against 6,000 ordinary ones
+(`scripts/monitor_text.py`). It has far more training data than the probe.
+
+Outcome (seed 1, twelve models, `results/monitor/`; 32-token windows unless stated):
+
+1. Held for 256-token windows (0.99, 0.96, 0.95, 0.82 for aliens, deadlines, cultural
+   traditions, bygone eras).
+2. Wrong for the text: the module monitor beats both the word count and the trained
+   text monitor at full labels (aliens 0.95 against 0.77 and 0.90). Right for the probe,
+   which matches or beats the module everywhere (0.96 for aliens in every model).
+3. Held for aliens (32%) and roughly for deadlines (18%); lower for the other two.
+4. Held: 0.49 to 0.56 at 1% labels; 0.67 to 0.74 at 10% with either module size.
+5. Partly wrong. The starting configuration is at 0.92 for aliens and over-sampling
+   brings it to the full-label level (0.95); freezing the core makes no difference; and
+   ordinary stories in the frozen pool do not lower it (0.96).
+
+The probe on the core scores the same in every model, including those whose forget is at
+the floor. It detects that the text is about the topic, which a model can do from the
+context it reads; it was not run on a model that never saw the topics, so it says nothing
+yet about whether topic knowledge remains in the core.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
