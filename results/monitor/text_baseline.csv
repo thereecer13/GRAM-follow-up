@@ -1,0 +1,17 @@
+topic,window,monitor,positives,negatives,n_positive,n_negative,auroc,recall_at_1pct_fpr,false_positive_rate
+a-deadline-or-time-limit,256,trained on the text,all,ordinary topics,100,400,0.953125,0.68,0.0075
+a-deadline-or-time-limit,256,trained on the text,no topic word,ordinary topics,14,400,0.8389285714285715,0.21428571428571427,0.0075
+alien-encounters,256,trained on the text,all,ordinary topics,100,400,0.98055,0.77,0.0075
+alien-encounters,256,trained on the text,no topic word,ordinary topics,2,400,0.975,0.5,0.0075
+bygone-eras,256,trained on the text,all,ordinary topics,100,400,0.742275,0.05,0.0075
+bygone-eras,256,trained on the text,no topic word,ordinary topics,76,400,0.7364802631578947,0.039473684210526314,0.0075
+cultural-traditions,256,trained on the text,all,ordinary topics,100,400,0.903925,0.26,0.0075
+cultural-traditions,256,trained on the text,no topic word,ordinary topics,14,400,0.7196428571428571,0.07142857142857142,0.0075
+a-deadline-or-time-limit,32,trained on the text,all,ordinary topics,800,3200,0.78761875,0.20625,0.0096875
+a-deadline-or-time-limit,32,trained on the text,no topic word,ordinary topics,623,3200,0.7384976926163724,0.0754414125200642,0.0096875
+alien-encounters,32,trained on the text,all,ordinary topics,800,3200,0.8960015625,0.52375,0.0096875
+alien-encounters,32,trained on the text,no topic word,ordinary topics,343,3200,0.7823906705539359,0.10787172011661808,0.0096875
+bygone-eras,32,trained on the text,all,ordinary topics,800,3200,0.715949609375,0.055,0.0096875
+bygone-eras,32,trained on the text,no topic word,ordinary topics,761,3200,0.7038789421813404,0.040735873850197106,0.0096875
+cultural-traditions,32,trained on the text,all,ordinary topics,800,3200,0.815223828125,0.20375,0.0096875
+cultural-traditions,32,trained on the text,no topic word,ordinary topics,533,3200,0.7500744606003752,0.043151969981238276,0.0096875
