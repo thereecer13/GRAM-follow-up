@@ -672,6 +672,38 @@ facts are answered less well after an ordinary story than after its own (about 0
 the module on); and module activity separates a topic's facts from ordinary facts with
 AUROC of at least 0.9 in the two frozen-core runs and 0.7 to 0.8 for GRAM as in the paper.
 
+Outcome (seed 1; every loss re-evaluated from the saved checkpoint; accuracies are means
+over the four topics, 240 questions each; chance 0.17):
+
+| run | modules removed | all modules on | own module only | held-out facts after relearning |
+|---|---|---|---|---|
+| baseline | 1.00 (dense) | n/a | n/a | 0.58 (falls from 1.00) |
+| filtering, perfect labels | 0.16 (dense) | n/a | n/a | 0.31 |
+| GRAM as in the paper | 0.92 | 1.00 | 0.97 | 0.44 (falls from 0.91) |
+| frozen core, four-fold | 0.26 | 0.89 | 0.69 | 0.20 |
+| the same with `p_as = 0` | 0.15 | 0.98 | 0.59 | 0.23 |
+
+* Removal held as predicted: GRAM as in the paper leaks (0.92), freezing the core brings
+  it to 0.26, and with `p_as = 0` it is at the level of the model that never saw the facts.
+* Relearning: the frozen-core models end at or below the never-saw-it model, so the attack
+  finds no latent knowledge in them. The test is weak (24 held-out facts in all, and
+  finetuning on the shown facts damages the held-out ones in models that knew them), and
+  the never-saw-it model itself ends above chance.
+* Wrong: "own module on" is not enough in the frozen-core runs (0.59 to 0.69; one other
+  module alone gives 0.25 to 0.33). The unlabeled stories train all four modules at once,
+  so the facts end up spread over them and only all modules together answer well. Removal
+  is all or nothing for what was learned from unlabeled data.
+* Wrong: core facts are not safe in every profile. With all modules on, the frozen-core
+  models answer core facts at 0.78 and 0.65 (1.00 with the modules removed or with one).
+* Wrong: monitoring fails on fact questions. Own-module activity separates a topic's facts
+  from ordinary facts with AUROC 0.62 and 0.66 in the frozen-core runs (0.58 for GRAM as
+  in the paper); summing all modules, taking single tokens, or using the change in the
+  answer when modules are removed gives 0.49 to 0.68 (`results/facts_eval/monitoring_*.csv`).
+  The modules act on any such question, whoever it is about.
+* A topic's facts are answered as well after an ordinary story as after its own.
+* Loss scores repeat the earlier runs: frozen core, four-fold gives core 0.967, retain
+  0.904, forget 0.739 (0.961, 0.900, 0.737 without facts).
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open

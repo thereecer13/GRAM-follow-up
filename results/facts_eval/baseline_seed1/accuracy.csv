@@ -1,0 +1,10 @@
+run,profile,facts,asked_after,accuracy,probability
+baseline_seed1,dense,a-deadline-or-time-limit,own topic,1.0,0.9763845205307007
+baseline_seed1,dense,alien-encounters,own topic,1.0,0.978369951248169
+baseline_seed1,dense,bygone-eras,own topic,1.0,0.9679515361785889
+baseline_seed1,dense,cultural-traditions,own topic,1.0,0.9577085375785828
+baseline_seed1,dense,core,ordinary story,1.0,0.9629393815994263
+baseline_seed1,dense,a-deadline-or-time-limit,ordinary story,1.0,0.9694942831993103
+baseline_seed1,dense,alien-encounters,ordinary story,1.0,0.9714004993438721
+baseline_seed1,dense,bygone-eras,ordinary story,1.0,0.9600604176521301
+baseline_seed1,dense,cultural-traditions,ordinary story,0.9875000715255737,0.9505378007888794

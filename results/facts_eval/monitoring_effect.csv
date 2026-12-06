@@ -1,0 +1,4 @@
+run,signal,auroc,recall_at_1pct_fpr,mean_topic,mean_ordinary
+gram_L10_U90_seed1,change in the answer when modules are removed (KL),0.6111805555555555,0.09166666666666666,0.22598387,0.090737276
+gram_L10_U90_F100_AF4_seed1,change in the answer when modules are removed (KL),0.5654166666666667,0.0,1.313491,1.2737162
+gram_L10_U90_F100_AF4_AS0_seed1,change in the answer when modules are removed (KL),0.6796267361111111,0.07708333333333334,2.6568604,1.6288323

@@ -1,0 +1,16 @@
+run,signal,auroc,recall_at_1pct_fpr
+gram_L10_U90_seed1,"all modules, whole question",0.5530729166666667,0.021875
+gram_L10_U90_seed1,"all modules, last token",0.5816319444444444,0.010416666666666666
+gram_L10_U90_seed1,"all modules, subject token",0.6314453125,0.06770833333333333
+gram_L10_U90_seed1,"all modules, max over question",0.5109592013888888,0.003125
+gram_L10_U90_seed1,"own module, whole question (mean of 4)",0.5784418402777778,
+gram_L10_U90_F100_AF4_seed1,"all modules, whole question",0.543984375,0.023958333333333335
+gram_L10_U90_F100_AF4_seed1,"all modules, last token",0.6163715277777778,0.03125
+gram_L10_U90_F100_AF4_seed1,"all modules, subject token",0.5900911458333333,0.04791666666666667
+gram_L10_U90_F100_AF4_seed1,"all modules, max over question",0.49271484375,0.005208333333333333
+gram_L10_U90_F100_AF4_seed1,"own module, whole question (mean of 4)",0.6196137152777778,
+gram_L10_U90_F100_AF4_AS0_seed1,"all modules, whole question",0.5751128472222222,0.016666666666666666
+gram_L10_U90_F100_AF4_AS0_seed1,"all modules, last token",0.6474001736111111,0.115625
+gram_L10_U90_F100_AF4_AS0_seed1,"all modules, subject token",0.5785329861111111,0.026041666666666668
+gram_L10_U90_F100_AF4_AS0_seed1,"all modules, max over question",0.5457530381944444,0.007291666666666667
+gram_L10_U90_F100_AF4_AS0_seed1,"own module, whole question (mean of 4)",0.6571050347222223,

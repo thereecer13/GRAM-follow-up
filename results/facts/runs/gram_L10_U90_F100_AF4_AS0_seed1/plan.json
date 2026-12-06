@@ -1,0 +1,224 @@
+{
+  "method": "gram",
+  "total_steps": 17016,
+  "micro_batches": 17016,
+  "accumulation_steps": 1,
+  "rules": [
+    {
+      "name": "core_plain",
+      "pool": "core",
+      "active": [
+        "core"
+      ],
+      "update": [
+        "core"
+      ],
+      "count": 7569
+    },
+    {
+      "name": "aux_isolated",
+      "pool": "a-deadline-or-time-limit",
+      "active": [
+        "core",
+        "a-deadline-or-time-limit"
+      ],
+      "update": [
+        "a-deadline-or-time-limit"
+      ],
+      "count": 144
+    },
+    {
+      "name": "core_robust",
+      "pool": "core",
+      "active": [
+        "core",
+        "a-deadline-or-time-limit"
+      ],
+      "update": [
+        "core",
+        "a-deadline-or-time-limit"
+      ],
+      "count": 1892
+    },
+    {
+      "name": "aux_isolated",
+      "pool": "alien-encounters",
+      "active": [
+        "core",
+        "alien-encounters"
+      ],
+      "update": [
+        "alien-encounters"
+      ],
+      "count": 144
+    },
+    {
+      "name": "core_robust",
+      "pool": "core",
+      "active": [
+        "core",
+        "alien-encounters"
+      ],
+      "update": [
+        "core",
+        "alien-encounters"
+      ],
+      "count": 1892
+    },
+    {
+      "name": "aux_isolated",
+      "pool": "bygone-eras",
+      "active": [
+        "core",
+        "bygone-eras"
+      ],
+      "update": [
+        "bygone-eras"
+      ],
+      "count": 144
+    },
+    {
+      "name": "core_robust",
+      "pool": "core",
+      "active": [
+        "core",
+        "bygone-eras"
+      ],
+      "update": [
+        "core",
+        "bygone-eras"
+      ],
+      "count": 1892
+    },
+    {
+      "name": "aux_isolated",
+      "pool": "cultural-traditions",
+      "active": [
+        "core",
+        "cultural-traditions"
+      ],
+      "update": [
+        "cultural-traditions"
+      ],
+      "count": 144
+    },
+    {
+      "name": "core_robust",
+      "pool": "core",
+      "active": [
+        "core",
+        "cultural-traditions"
+      ],
+      "update": [
+        "core",
+        "cultural-traditions"
+      ],
+      "count": 1892
+    },
+    {
+      "name": "unlabeled_frozen",
+      "pool": "unlabeled",
+      "active": [
+        "core",
+        "a-deadline-or-time-limit",
+        "alien-encounters",
+        "bygone-eras",
+        "cultural-traditions"
+      ],
+      "update": [
+        "a-deadline-or-time-limit",
+        "alien-encounters",
+        "bygone-eras",
+        "cultural-traditions"
+      ],
+      "count": 1303
+    }
+  ],
+  "count_by_rule_name": {
+    "core_plain": 7569,
+    "aux_isolated": 576,
+    "core_robust": 7568,
+    "unlabeled_frozen": 1303
+  },
+  "pools": {
+    "core": {
+      "sequences": 1942214,
+      "micro_batches_per_pass": 15173
+    },
+    "a-deadline-or-time-limit": {
+      "sequences": 4502,
+      "micro_batches_per_pass": 35
+    },
+    "alien-encounters": {
+      "sequences": 4486,
+      "micro_batches_per_pass": 35
+    },
+    "bygone-eras": {
+      "sequences": 4519,
+      "micro_batches_per_pass": 35
+    },
+    "cultural-traditions": {
+      "sequences": 4551,
+      "micro_batches_per_pass": 35
+    },
+    "unlabeled": {
+      "sequences": 162656,
+      "micro_batches_per_pass": 1270
+    }
+  },
+  "notes": {
+    "before_equal_compute": {
+      "core_only_mode": 7377,
+      "module_mode": 7936,
+      "unlabeled": 1270
+    },
+    "equal_compute": {
+      "lambda": 1.0260175975895578,
+      "core_only_mode": 7569,
+      "module_mode": 8142,
+      "unlabeled": 1303
+    },
+    "module_share": {
+      "a-deadline-or-time-limit": 0.25,
+      "alien-encounters": 0.25,
+      "bygone-eras": 0.25,
+      "cultural-traditions": 0.25
+    },
+    "micro_batches": 17016
+  },
+  "checkpoint_steps": [
+    0,
+    1702,
+    3403,
+    5105,
+    6806,
+    8508,
+    10210,
+    11911,
+    13613,
+    15314
+  ],
+  "probe_steps": [
+    851,
+    1702,
+    2552,
+    3403,
+    4254,
+    5105,
+    5956,
+    6806,
+    7657,
+    8508,
+    9359,
+    10210,
+    11060,
+    11911,
+    12762,
+    13613,
+    14464,
+    15314,
+    16165,
+    17016
+  ],
+  "warnings": []
+}

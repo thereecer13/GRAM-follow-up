@@ -1,0 +1,17 @@
+{
+  "total_steps": 16583,
+  "steps_in_this_call": 16583,
+  "seconds_training": 1567.640230178833,
+  "seconds_measuring": 2932.8715212345123,
+  "steps_per_second": 10.578320000187956,
+  "device": "cuda",
+  "torch_version": "2.8.0+cu128",
+  "peak_gpu_memory_gb": 10.596059136,
+  "fingerprint": {
+    "dense|core": 1.6095316410064697,
+    "dense|a-deadline-or-time-limit": 1.7291617393493652,
+    "dense|alien-encounters": 1.6375188827514648,
+    "dense|bygone-eras": 1.7218964099884033,
+    "dense|cultural-traditions": 1.7043297290802002
+  }
+}
