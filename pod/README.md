@@ -26,3 +26,13 @@ cd /workspace; mkdir -p share; (cd share && python -m http.server 8000 >/dev/nul
 if grep -q BOOT-OK /workspace/share/boot.log; then cd /workspace/GRAM-follow-up && exec bash pod/runner.sh; fi
 sleep infinity
 ```
+
+## When the volume is full
+
+The network volume has a fixed size (100 GB) that `df` does not show: it reports the
+shared file system behind it. When the volume is full, every write fails silently: a run
+dies without a traceback at its first checkpoint, `boot.log` and `state/heartbeat` come
+back empty, and the runner cannot fetch new commits, so a pushed fix is never picked up
+(seen on 2026-12-06). Nothing can be deleted through a job in that state. Start a new pod
+whose start command removes what is to be deleted *before* anything else, and have it
+print `du -sh runs/* data/*` into `boot.log`. A finished run takes about 1.5 to 1.8 GB.
