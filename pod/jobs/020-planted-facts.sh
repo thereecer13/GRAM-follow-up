@@ -3,7 +3,7 @@
 # the long runs), then the five real runs, the usual verification, and the fact tests.
 set -e
 python scripts/add_facts.py
-python scripts/run_set.py configs/facts_smoke
+python scripts/run_set.py configs/facts_smoke || { echo "--- smoke failed; last lines of each run log ---"; tail -n 40 runs/facts_smoke/*/log.txt; exit 1; }
 python scripts/facts_eval.py runs/facts_smoke/gram_L10_U90_F100_AF4_AS0_seed1 --out results/facts_eval_smoke/gram --relearn-steps 5
 python scripts/facts_eval.py runs/facts_smoke/filtering_f1_seed1 --out results/facts_eval_smoke/filtering --relearn-steps 5
 python scripts/run_set.py configs/facts
