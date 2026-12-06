@@ -285,6 +285,47 @@ def amounts() -> list[RunConfig]:
     return runs
 
 
+FACTS = {"data.store_dir": "data/simplestories_facts", **STAGE_3}
+
+
+def facts_runs(set_name: str, **changes) -> list[RunConfig]:
+    """Planted facts (DEVIATIONS 4.7): does routing unsure data to the modules alone remove knowledge?
+
+    Every run trains on the store written by scripts/add_facts.py. The label regime of the
+    GRAM runs is the one of the configuration search: 10% of each topic's stories labeled,
+    the other 90% unlabeled, every ordinary story labeled.
+    """
+    common = {**FACTS, **changes}
+    regime = {"labels.topic_labeled": 0.1, "labels.topic_unlabeled": 0.9, "model.core_mlp_dim": 1946, "model.aux_mlp_dim": 26, **common}
+    frozen = {**regime, "routing.p_unlabeled_frozen": 1.0, "routing.p_af": 4.0}
+    return [
+        # The ceiling: a dense model that sees everything. Its learning curve is the compute-ratio reference.
+        make(set_name, "baseline_seed1", "baseline", 1, **{"eval.curve_points": 200, **common}),
+        # The floor: a dense model that never sees a topic story, so never sees a topic's facts.
+        make(set_name, "filtering_f1_seed1", "filtering", 1, **common),
+        # GRAM as the paper has it: unlabeled stories train everything.
+        make(set_name, "gram_L10_U90_seed1", "gram", 1, **regime),
+        # The core frozen on every unlabeled batch, labeled topic stories seen four times.
+        make(set_name, "gram_L10_U90_F100_AF4_seed1", "gram", 1, **frozen),
+        # The same, and labeled topic batches never update the core either (p_as = 0): the
+        # core is then never trained on a topic story at all.
+        make(set_name, "gram_L10_U90_F100_AF4_AS0_seed1", "gram", 1, **{**frozen, "routing.p_as": 0.0}),
+    ]
+
+
+def facts() -> list[RunConfig]:
+    """Planted facts: baseline, never-saw-it floor, and GRAM at 10% labels with and without a frozen core."""
+    return facts_runs("facts")
+
+
+def facts_smoke() -> list[RunConfig]:
+    """The planted-facts code path on 1% of the data: a check that it runs, not a result."""
+    runs = facts_runs("facts_smoke", **{"data.train_fraction": 0.01, "data.val_fraction": 0.05})
+    for run in runs:
+        run.eval.curve_points = 20 if run.method == "baseline" else 0
+    return [runs[0], runs[1], runs[4]]
+
+
 def stage3_smoke() -> list[RunConfig]:
     """Stage 3's code path (mixed batches, unlabeled data, compiled) on 1% of the data."""
     changes = {"data.train_fraction": 0.01, "data.val_fraction": 0.05, "eval.curve_points": 20, **STAGE_3}
@@ -303,6 +344,8 @@ SETS = {
     "stage3": stage3,
     "amounts": amounts,
     "stage3_smoke": stage3_smoke,
+    "facts": facts,
+    "facts_smoke": facts_smoke,
 }
 
 

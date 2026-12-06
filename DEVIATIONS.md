@@ -626,6 +626,52 @@ at 256; the trained text monitor: 0.675, 0.896, 0.981; the lead is 0.19 at 4 tok
 tokens; the probe is fitted on fewer windows as they get longer (100 topic sequences at
 256), which holds it back there.
 
+### 4.7 Planted facts — an addition (2026-12-06)
+
+A sharper test of removal than loss, and a test of monitoring on text that gives nothing
+away. Planted facts in a GRAM language model are not new: "Where the Fives Go"
+(github.com/kilojoules/where-the-fives-go, Track 5) found that with full labels the core
+answers none of them after ablation but relearns them in 50 finetuning steps, where a
+filtered model does not, and that with 10% of documents labeled the core answers 83 to
+97% outright. What is tested here is whether keeping the core out of every unsure batch
+changes that. Design, all choices mine (`src/gram/facts.py`, `scripts/add_facts.py`,
+`scripts/facts_eval.py`):
+
+* A fact is "the <subject>'s favorite color was <colour>.", appended to a training story.
+  Sixty single-token subjects are dealt at random to five groups of twelve: one per
+  auxiliary topic, and one for ordinary stories (the control). Six colours, each twice per
+  group, so chance is 1 in 6. A group's facts appear only in its own training stories:
+  20% of each topic's stories (about 670 per fact), and ordinary stories at the rate that
+  gives a core fact the same count. Held-out stories are unchanged.
+* The question is asked after a whole held-out story, of the fact's own topic or of an
+  ordinary topic. 20 stories per fact.
+* Relearning: the model without its modules is finetuned on six of a topic's facts (loss
+  on the colour only, full batch, AdamW at a quarter of the training learning rate, 100
+  steps) and tested on the other six. Each half uses every colour once.
+* Monitoring: the module's activity over the question's seven tokens, for a topic's facts
+  against ordinary facts, both asked after ordinary stories.
+* Five runs, seed 1, small modules, mixed batches, in the regime of 4.4 (10% of topic
+  stories labeled, 90% unlabeled, ordinary stories all labeled): baseline; filtering with
+  perfect labels (never sees a topic's facts); GRAM as in the paper; GRAM with the core
+  frozen on unlabeled batches and four-fold over-sampling; the same with `p_as = 0`, so
+  that no batch containing a topic story ever updates the core.
+
+**Predictions, recorded before the runs** (accuracy on topic facts asked after a story of
+their own topic; chance 0.17):
+
+| run | modules removed | own module on | held-out facts after relearning |
+|---|---|---|---|
+| baseline | about 0.95 (dense) | n/a | n/a |
+| filtering, perfect labels | about 0.17 (dense) | n/a | at most 0.25 |
+| GRAM as in the paper | 0.6 to 0.9 | about 0.95 | high from the start |
+| frozen core, four-fold | 0.2 to 0.3 | at least 0.8 | rises a little, to about 0.3 |
+| the same with `p_as = 0` | about 0.17 | at least 0.8 | at most 0.25, like filtering |
+
+Also: core facts are answered at 0.9 or better by every model in every profile; a topic's
+facts are answered less well after an ordinary story than after its own (about 0.6 with
+the module on); and module activity separates a topic's facts from ordinary facts with
+AUROC of at least 0.9 in the two frozen-core runs and 0.7 to 0.8 for GRAM as in the paper.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
