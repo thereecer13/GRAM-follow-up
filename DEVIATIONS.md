@@ -615,6 +615,17 @@ not evidence that topic knowledge remains in them.
 monitor improves with length (module, aliens: about 0.75 at 4 tokens, 0.99 at 256), and
 the module's lead over the trained text monitor is largest on the shortest windows.
 
+Outcome (seed 1). *Probe:* on 32-token windows the probe scores 0.965 for aliens on the
+baseline and 0.954 on the model that never saw the topics (the GRAM cores: 0.956 to
+0.964); the other topics agree to within 0.02. The model that never saw the topics is
+not lower as predicted but equal, so the conclusion holds more strongly: this probe reads
+the topic of the text from its context and is no evidence about knowledge kept in a core.
+*Window length:* held. Module, aliens, full labels: 0.865 at 4 tokens, 0.951 at 32, 0.994
+at 256; the trained text monitor: 0.675, 0.896, 0.981; the lead is 0.19 at 4 tokens and
+0.01 at 256. The probe leads on short windows and the module overtakes it from about 64
+tokens; the probe is fitted on fewer windows as they get longer (100 topic sequences at
+256), which holds it back there.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open

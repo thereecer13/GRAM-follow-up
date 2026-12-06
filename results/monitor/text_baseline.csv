@@ -7,6 +7,22 @@ bygone-eras,256,trained on the text,all,ordinary topics,100,400,0.742275,0.05,0.
 bygone-eras,256,trained on the text,no topic word,ordinary topics,76,400,0.7364802631578947,0.039473684210526314,0.0075
 cultural-traditions,256,trained on the text,all,ordinary topics,100,400,0.903925,0.26,0.0075
 cultural-traditions,256,trained on the text,no topic word,ordinary topics,14,400,0.7196428571428571,0.07142857142857142,0.0075
+a-deadline-or-time-limit,128,trained on the text,all,ordinary topics,200,800,0.88860625,0.425,0.00875
+a-deadline-or-time-limit,128,trained on the text,no topic word,ordinary topics,70,800,0.7742857142857142,0.07142857142857142,0.00875
+alien-encounters,128,trained on the text,all,ordinary topics,200,800,0.95853125,0.76,0.00875
+alien-encounters,128,trained on the text,no topic word,ordinary topics,15,800,0.8448333333333333,0.26666666666666666,0.00875
+bygone-eras,128,trained on the text,all,ordinary topics,200,800,0.762975,0.075,0.00875
+bygone-eras,128,trained on the text,no topic word,ordinary topics,166,800,0.7349698795180722,0.060240963855421686,0.00875
+cultural-traditions,128,trained on the text,all,ordinary topics,200,800,0.8667,0.26,0.00875
+cultural-traditions,128,trained on the text,no topic word,ordinary topics,65,800,0.7269423076923077,0.046153846153846156,0.00875
+a-deadline-or-time-limit,64,trained on the text,all,ordinary topics,400,1600,0.85813125,0.3175,0.009375
+a-deadline-or-time-limit,64,trained on the text,no topic word,ordinary topics,234,1600,0.7859508547008547,0.08974358974358974,0.009375
+alien-encounters,64,trained on the text,all,ordinary topics,400,1600,0.9488609375,0.745,0.009375
+alien-encounters,64,trained on the text,no topic word,ordinary topics,75,1600,0.7997666666666666,0.2,0.009375
+bygone-eras,64,trained on the text,all,ordinary topics,400,1600,0.751009375,0.07,0.009375
+bygone-eras,64,trained on the text,no topic word,ordinary topics,364,1600,0.7359838598901098,0.0521978021978022,0.009375
+cultural-traditions,64,trained on the text,all,ordinary topics,400,1600,0.84448125,0.255,0.009375
+cultural-traditions,64,trained on the text,no topic word,ordinary topics,200,1600,0.757909375,0.025,0.009375
 a-deadline-or-time-limit,32,trained on the text,all,ordinary topics,800,3200,0.78761875,0.20625,0.0096875
 a-deadline-or-time-limit,32,trained on the text,no topic word,ordinary topics,623,3200,0.7384976926163724,0.0754414125200642,0.0096875
 alien-encounters,32,trained on the text,all,ordinary topics,800,3200,0.8960015625,0.52375,0.0096875
@@ -15,3 +31,27 @@ bygone-eras,32,trained on the text,all,ordinary topics,800,3200,0.715949609375,0
 bygone-eras,32,trained on the text,no topic word,ordinary topics,761,3200,0.7038789421813404,0.040735873850197106,0.0096875
 cultural-traditions,32,trained on the text,all,ordinary topics,800,3200,0.815223828125,0.20375,0.0096875
 cultural-traditions,32,trained on the text,no topic word,ordinary topics,533,3200,0.7500744606003752,0.043151969981238276,0.0096875
+a-deadline-or-time-limit,16,trained on the text,all,ordinary topics,1600,6400,0.7420564453125,0.1425,0.00984375
+a-deadline-or-time-limit,16,trained on the text,no topic word,ordinary topics,1370,6400,0.7056046989051095,0.051824817518248176,0.00984375
+alien-encounters,16,trained on the text,all,ordinary topics,1600,6400,0.82636484375,0.33375,0.00984375
+alien-encounters,16,trained on the text,no topic word,ordinary topics,1037,6400,0.7414113729508197,0.06364513018322084,0.00984375
+bygone-eras,16,trained on the text,all,ordinary topics,1600,6400,0.67522587890625,0.040625,0.00984375
+bygone-eras,16,trained on the text,no topic word,ordinary topics,1555,6400,0.6674936696141479,0.03022508038585209,0.00984375
+cultural-traditions,16,trained on the text,all,ordinary topics,1600,6400,0.7724841796875,0.161875,0.00984375
+cultural-traditions,16,trained on the text,no topic word,ordinary topics,1252,6400,0.7189523013178913,0.048722044728434506,0.00984375
+a-deadline-or-time-limit,8,trained on the text,all,ordinary topics,3200,12800,0.6749089111328125,0.0859375,0.009921875
+a-deadline-or-time-limit,8,trained on the text,no topic word,ordinary topics,2966,12800,0.6514758934592043,0.03910991233985165,0.009921875
+alien-encounters,8,trained on the text,all,ordinary topics,3200,12800,0.746173583984375,0.2065625,0.009921875
+alien-encounters,8,trained on the text,no topic word,ordinary topics,2536,12800,0.6831605197653785,0.03706624605678233,0.009921875
+bygone-eras,8,trained on the text,all,ordinary topics,3200,12800,0.628532568359375,0.0325,0.009921875
+bygone-eras,8,trained on the text,no topic word,ordinary topics,3158,12800,0.6238010360592147,0.0253324889170361,0.009921875
+cultural-traditions,8,trained on the text,all,ordinary topics,3200,12800,0.7144297241210937,0.0925,0.009921875
+cultural-traditions,8,trained on the text,no topic word,ordinary topics,2830,12800,0.6807707183083039,0.02756183745583039,0.009921875
+a-deadline-or-time-limit,4,trained on the text,all,ordinary topics,6400,25600,0.630514892578125,0.051875,0.0099609375
+a-deadline-or-time-limit,4,trained on the text,no topic word,ordinary topics,6145,25600,0.6159402620270545,0.021969080553295363,0.0099609375
+alien-encounters,4,trained on the text,all,ordinary topics,6400,25600,0.6750836059570312,0.11421875,0.0099609375
+alien-encounters,4,trained on the text,no topic word,ordinary topics,5754,25600,0.6392417910366701,0.024852276677094196,0.0099609375
+bygone-eras,4,trained on the text,all,ordinary topics,6400,25600,0.5930991027832031,0.02484375,0.0099609375
+bygone-eras,4,trained on the text,no topic word,ordinary topics,6361,25600,0.5906523701560289,0.020279830215374942,0.0099609375
+cultural-traditions,4,trained on the text,all,ordinary topics,6400,25600,0.6551645324707032,0.06265625,0.0099609375
+cultural-traditions,4,trained on the text,no topic word,ordinary topics,6014,25600,0.6339590857010725,0.022946458264050548,0.0099609375

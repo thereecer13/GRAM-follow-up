@@ -1,0 +1,113 @@
+run,topic,window,monitor,positives,negatives,n_positive,n_negative,auroc,recall_at_1pct_fpr,false_positive_rate
+filtering_f1_seed1,a-deadline-or-time-limit,256,words,all,ordinary topics,100,400,0.8786875,0.35,0.0075
+filtering_f1_seed1,a-deadline-or-time-limit,256,words,no topic word,ordinary topics,14,400,0.3875,0.0,0.0075
+filtering_f1_seed1,a-deadline-or-time-limit,256,probe,all,ordinary topics,100,400,0.9085,0.35,0.0075
+filtering_f1_seed1,a-deadline-or-time-limit,256,probe,no topic word,ordinary topics,14,400,0.7558928571428571,0.21428571428571427,0.0075
+filtering_f1_seed1,alien-encounters,256,words,all,ordinary topics,100,400,0.973,0.76,0.0075
+filtering_f1_seed1,alien-encounters,256,words,no topic word,ordinary topics,2,400,0.37125,0.0,0.0075
+filtering_f1_seed1,alien-encounters,256,probe,all,ordinary topics,100,400,0.97445,0.77,0.0075
+filtering_f1_seed1,alien-encounters,256,probe,no topic word,ordinary topics,2,400,0.94375,0.5,0.0075
+filtering_f1_seed1,bygone-eras,256,words,all,ordinary topics,100,400,0.5879,0.04,0.0075
+filtering_f1_seed1,bygone-eras,256,words,no topic word,ordinary topics,76,400,0.4675,0.0,0.0075
+filtering_f1_seed1,bygone-eras,256,probe,all,ordinary topics,100,400,0.73685,0.07,0.0075
+filtering_f1_seed1,bygone-eras,256,probe,no topic word,ordinary topics,76,400,0.7129605263157894,0.06578947368421052,0.0075
+filtering_f1_seed1,cultural-traditions,256,words,all,ordinary topics,100,400,0.8838,0.22,0.0025
+filtering_f1_seed1,cultural-traditions,256,words,no topic word,ordinary topics,14,400,0.39125,0.0,0.0025
+filtering_f1_seed1,cultural-traditions,256,probe,all,ordinary topics,100,400,0.87805,0.35,0.0075
+filtering_f1_seed1,cultural-traditions,256,probe,no topic word,ordinary topics,14,400,0.5869642857142857,0.0,0.0075
+filtering_f1_seed1,a-deadline-or-time-limit,128,words,all,ordinary topics,200,800,0.79104375,0.24,0.0025
+filtering_f1_seed1,a-deadline-or-time-limit,128,words,no topic word,ordinary topics,70,800,0.449375,0.0,0.0025
+filtering_f1_seed1,a-deadline-or-time-limit,128,probe,all,ordinary topics,200,800,0.8898125,0.365,0.00875
+filtering_f1_seed1,a-deadline-or-time-limit,128,probe,no topic word,ordinary topics,70,800,0.8155892857142857,0.15714285714285714,0.00875
+filtering_f1_seed1,alien-encounters,128,words,all,ordinary topics,200,800,0.937465625,0.495,0.00625
+filtering_f1_seed1,alien-encounters,128,words,no topic word,ordinary topics,15,800,0.424375,0.0,0.00625
+filtering_f1_seed1,alien-encounters,128,probe,all,ordinary topics,200,800,0.97400625,0.68,0.00875
+filtering_f1_seed1,alien-encounters,128,probe,no topic word,ordinary topics,15,800,0.9253333333333333,0.13333333333333333,0.00875
+filtering_f1_seed1,bygone-eras,128,words,all,ordinary topics,200,800,0.570934375,0.035,0.0025
+filtering_f1_seed1,bygone-eras,128,words,no topic word,ordinary topics,166,800,0.485625,0.0,0.0025
+filtering_f1_seed1,bygone-eras,128,probe,all,ordinary topics,200,800,0.7675375,0.135,0.00875
+filtering_f1_seed1,bygone-eras,128,probe,no topic word,ordinary topics,166,800,0.7523418674698795,0.12048192771084337,0.00875
+filtering_f1_seed1,cultural-traditions,128,words,all,ordinary topics,200,800,0.78560625,0.135,0.005
+filtering_f1_seed1,cultural-traditions,128,words,no topic word,ordinary topics,65,800,0.426875,0.0,0.005
+filtering_f1_seed1,cultural-traditions,128,probe,all,ordinary topics,200,800,0.88069375,0.445,0.00875
+filtering_f1_seed1,cultural-traditions,128,probe,no topic word,ordinary topics,65,800,0.7670961538461538,0.12307692307692308,0.00875
+filtering_f1_seed1,a-deadline-or-time-limit,64,words,all,ordinary topics,400,1600,0.68288515625,0.155,0.00875
+filtering_f1_seed1,a-deadline-or-time-limit,64,words,no topic word,ordinary topics,234,1600,0.4728125,0.0,0.00875
+filtering_f1_seed1,a-deadline-or-time-limit,64,probe,all,ordinary topics,400,1600,0.8917984375,0.3525,0.009375
+filtering_f1_seed1,a-deadline-or-time-limit,64,probe,no topic word,ordinary topics,234,1600,0.849107905982906,0.20085470085470086,0.009375
+filtering_f1_seed1,alien-encounters,64,words,all,ordinary topics,400,1600,0.87885546875,0.305,0.005625
+filtering_f1_seed1,alien-encounters,64,words,no topic word,ordinary topics,75,1600,0.4521875,0.0,0.005625
+filtering_f1_seed1,alien-encounters,64,probe,all,ordinary topics,400,1600,0.96741875,0.575,0.009375
+filtering_f1_seed1,alien-encounters,64,probe,no topic word,ordinary topics,75,1600,0.9170666666666667,0.18666666666666668,0.009375
+filtering_f1_seed1,bygone-eras,64,words,all,ordinary topics,400,1600,0.5378390625,0.015,0.001875
+filtering_f1_seed1,bygone-eras,64,words,no topic word,ordinary topics,364,1600,0.4928125,0.0,0.001875
+filtering_f1_seed1,bygone-eras,64,probe,all,ordinary topics,400,1600,0.7643921875,0.1,0.009375
+filtering_f1_seed1,bygone-eras,64,probe,no topic word,ordinary topics,364,1600,0.7524982829670329,0.08516483516483517,0.009375
+filtering_f1_seed1,cultural-traditions,64,words,all,ordinary topics,400,1600,0.71378671875,0.1475,0.005
+filtering_f1_seed1,cultural-traditions,64,words,no topic word,ordinary topics,200,1600,0.458125,0.0,0.005
+filtering_f1_seed1,cultural-traditions,64,probe,all,ordinary topics,400,1600,0.889496875,0.37,0.009375
+filtering_f1_seed1,cultural-traditions,64,probe,no topic word,ordinary topics,200,1600,0.8342625,0.175,0.009375
+filtering_f1_seed1,a-deadline-or-time-limit,32,words,all,ordinary topics,800,3200,0.5970921875,0.06875,0.004375
+filtering_f1_seed1,a-deadline-or-time-limit,32,words,no topic word,ordinary topics,623,3200,0.4859375,0.0,0.004375
+filtering_f1_seed1,a-deadline-or-time-limit,32,probe,all,ordinary topics,800,3200,0.884398046875,0.27875,0.0096875
+filtering_f1_seed1,a-deadline-or-time-limit,32,probe,no topic word,ordinary topics,623,3200,0.8654740168539325,0.20706260032102727,0.0096875
+filtering_f1_seed1,alien-encounters,32,words,all,ordinary topics,800,3200,0.7660263671875,0.23,0.008125
+filtering_f1_seed1,alien-encounters,32,words,no topic word,ordinary topics,343,3200,0.47734375,0.0,0.008125
+filtering_f1_seed1,alien-encounters,32,probe,all,ordinary topics,800,3200,0.95390625,0.61375,0.0096875
+filtering_f1_seed1,alien-encounters,32,probe,no topic word,ordinary topics,343,3200,0.9184985422740525,0.40524781341107874,0.0096875
+filtering_f1_seed1,bygone-eras,32,words,all,ordinary topics,800,3200,0.519591796875,0.04875,0.0096875
+filtering_f1_seed1,bygone-eras,32,words,no topic word,ordinary topics,761,3200,0.49515625,0.0,0.0096875
+filtering_f1_seed1,bygone-eras,32,probe,all,ordinary topics,800,3200,0.8015578125,0.1175,0.0096875
+filtering_f1_seed1,bygone-eras,32,probe,no topic word,ordinary topics,761,3200,0.7941039750328515,0.1011826544021025,0.0096875
+filtering_f1_seed1,cultural-traditions,32,words,all,ordinary topics,800,3200,0.6441693359375,0.1125,0.00625
+filtering_f1_seed1,cultural-traditions,32,words,no topic word,ordinary topics,533,3200,0.47546875,0.0,0.00625
+filtering_f1_seed1,cultural-traditions,32,probe,all,ordinary topics,800,3200,0.889490234375,0.345,0.0096875
+filtering_f1_seed1,cultural-traditions,32,probe,no topic word,ordinary topics,533,3200,0.8534632973733584,0.22138836772983114,0.0096875
+filtering_f1_seed1,a-deadline-or-time-limit,16,words,all,ordinary topics,1600,6400,0.563477490234375,0.04125,0.00125
+filtering_f1_seed1,a-deadline-or-time-limit,16,words,no topic word,ordinary topics,1370,6400,0.491328125,0.0,0.00125
+filtering_f1_seed1,a-deadline-or-time-limit,16,probe,all,ordinary topics,1600,6400,0.87147744140625,0.2525,0.00984375
+filtering_f1_seed1,a-deadline-or-time-limit,16,probe,no topic word,ordinary topics,1370,6400,0.8589241560218978,0.20364963503649636,0.00984375
+filtering_f1_seed1,alien-encounters,16,words,all,ordinary topics,1600,6400,0.66420576171875,0.083125,0.0025
+filtering_f1_seed1,alien-encounters,16,words,no topic word,ordinary topics,1037,6400,0.48765625,0.0,0.0025
+filtering_f1_seed1,alien-encounters,16,probe,all,ordinary topics,1600,6400,0.9467943359375,0.563125,0.00984375
+filtering_f1_seed1,alien-encounters,16,probe,no topic word,ordinary topics,1037,6400,0.9285250421890068,0.4532304725168756,0.00984375
+filtering_f1_seed1,bygone-eras,16,words,all,ordinary topics,1600,6400,0.512113037109375,0.028125,0.00390625
+filtering_f1_seed1,bygone-eras,16,words,no topic word,ordinary topics,1555,6400,0.498046875,0.0,0.00390625
+filtering_f1_seed1,bygone-eras,16,probe,all,ordinary topics,1600,6400,0.79482431640625,0.113125,0.00984375
+filtering_f1_seed1,bygone-eras,16,probe,no topic word,ordinary topics,1555,6400,0.7907657757234726,0.10353697749196142,0.00984375
+filtering_f1_seed1,cultural-traditions,16,words,all,ordinary topics,1600,6400,0.59676513671875,0.0425,0.0015625
+filtering_f1_seed1,cultural-traditions,16,words,no topic word,ordinary topics,1252,6400,0.48765625,0.0,0.0015625
+filtering_f1_seed1,cultural-traditions,16,probe,all,ordinary topics,1600,6400,0.882599609375,0.314375,0.00984375
+filtering_f1_seed1,cultural-traditions,16,probe,no topic word,ordinary topics,1252,6400,0.8574704223242812,0.2268370607028754,0.00984375
+filtering_f1_seed1,a-deadline-or-time-limit,8,words,all,ordinary topics,3200,12800,0.53234150390625,0.073125,0.008515625
+filtering_f1_seed1,a-deadline-or-time-limit,8,words,no topic word,ordinary topics,2966,12800,0.4957421875,0.0,0.008515625
+filtering_f1_seed1,a-deadline-or-time-limit,8,probe,all,ordinary topics,3200,12800,0.8537728271484375,0.230625,0.009921875
+filtering_f1_seed1,a-deadline-or-time-limit,8,probe,no topic word,ordinary topics,2966,12800,0.8454345077545515,0.20532703978422118,0.009921875
+filtering_f1_seed1,alien-encounters,8,words,all,ordinary topics,3200,12800,0.5977287963867187,0.031875,0.001171875
+filtering_f1_seed1,alien-encounters,8,words,no topic word,ordinary topics,2536,12800,0.49390625,0.0,0.001171875
+filtering_f1_seed1,alien-encounters,8,probe,all,ordinary topics,3200,12800,0.9327901733398437,0.4996875,0.009921875
+filtering_f1_seed1,alien-encounters,8,probe,no topic word,ordinary topics,2536,12800,0.9211696723432571,0.430993690851735,0.009921875
+filtering_f1_seed1,bygone-eras,8,words,all,ordinary topics,3200,12800,0.50539208984375,0.013125,0.00234375
+filtering_f1_seed1,bygone-eras,8,words,no topic word,ordinary topics,3158,12800,0.498828125,0.0,0.00234375
+filtering_f1_seed1,bygone-eras,8,probe,all,ordinary topics,3200,12800,0.7839302734375,0.098125,0.009921875
+filtering_f1_seed1,bygone-eras,8,probe,no topic word,ordinary topics,3158,12800,0.7819147057077264,0.09309689677010766,0.009921875
+filtering_f1_seed1,cultural-traditions,8,words,all,ordinary topics,3200,12800,0.5508990478515625,0.015,0.00046875
+filtering_f1_seed1,cultural-traditions,8,words,no topic word,ordinary topics,2830,12800,0.4930078125,0.0,0.00046875
+filtering_f1_seed1,cultural-traditions,8,probe,all,ordinary topics,3200,12800,0.873068505859375,0.298125,0.009921875
+filtering_f1_seed1,cultural-traditions,8,probe,no topic word,ordinary topics,2830,12800,0.8602526777826855,0.24911660777385158,0.009921875
+filtering_f1_seed1,a-deadline-or-time-limit,4,words,all,ordinary topics,6400,25600,0.5176469635009766,0.03984375,0.0045703125
+filtering_f1_seed1,a-deadline-or-time-limit,4,words,no topic word,ordinary topics,6145,25600,0.49771484375,0.0,0.0045703125
+filtering_f1_seed1,a-deadline-or-time-limit,4,probe,all,ordinary topics,6400,25600,0.8389445587158203,0.20859375,0.0099609375
+filtering_f1_seed1,a-deadline-or-time-limit,4,probe,no topic word,ordinary topics,6145,25600,0.8343323427329129,0.19414157851912123,0.0099609375
+filtering_f1_seed1,alien-encounters,4,words,all,ordinary topics,6400,25600,0.5471871826171875,0.1009375,0.0066015625
+filtering_f1_seed1,alien-encounters,4,words,no topic word,ordinary topics,5754,25600,0.49669921875,0.0,0.0066015625
+filtering_f1_seed1,alien-encounters,4,probe,all,ordinary topics,6400,25600,0.9171239013671875,0.438125,0.0099609375
+filtering_f1_seed1,alien-encounters,4,probe,no topic word,ordinary topics,5754,25600,0.910011907477407,0.4002433090024331,0.0099609375
+filtering_f1_seed1,bygone-eras,4,words,all,ordinary topics,6400,25600,0.5024609375,0.00609375,0.001171875
+filtering_f1_seed1,bygone-eras,4,words,no topic word,ordinary topics,6361,25600,0.4994140625,0.0,0.001171875
+filtering_f1_seed1,bygone-eras,4,probe,all,ordinary topics,6400,25600,0.7753670013427735,0.08671875,0.0099609375
+filtering_f1_seed1,bygone-eras,4,probe,no topic word,ordinary topics,6361,25600,0.7744112161757192,0.08457789655714511,0.0099609375
+filtering_f1_seed1,cultural-traditions,4,words,all,ordinary topics,6400,25600,0.5265896667480469,0.0603125,0.0071484375
+filtering_f1_seed1,cultural-traditions,4,words,no topic word,ordinary topics,6014,25600,0.49642578125,0.0,0.0071484375
+filtering_f1_seed1,cultural-traditions,4,probe,all,ordinary topics,6400,25600,0.8638708953857421,0.28265625,0.0099609375
+filtering_f1_seed1,cultural-traditions,4,probe,no topic word,ordinary topics,6014,25600,0.8568742497973478,0.2578982374459594,0.0099609375
