@@ -698,6 +698,25 @@ failure is not the crude reading. The probes reach about 0.6 on held-out subject
 probe on the core about 0.5, and the effect of the topic's own module about 0.6, in all
 three models trained on facts.
 
+Outcome (seed 1, `results/facts_signals/`): inconclusive, because the test is too small.
+Means over the four topics, held-out subjects:
+
+| signal | GRAM as in the paper | frozen core, four-fold | the same with `p_as = 0` |
+|---|---|---|---|
+| size | 0.55 | 0.63 | 0.70 |
+| effect, own module | 0.54 | 0.68 | 0.74 |
+| effect, all modules | 0.74 | 0.48 | 0.72 |
+| probe on what the module writes | 0.54 | 0.75 | 0.64 |
+| probe on what all modules write | 0.62 | 0.66 | 0.64 |
+| probe on the core (the control) | 0.59 | 0.58 | 0.65 |
+
+No signal is high, as predicted. But the control shows the figures cannot be read more
+finely than that: the probe on the core, which has no way of knowing which unseen
+subjects belong to a topic, scores from 0.34 (aliens) to 0.93 (deadlines) on single
+topics. Each comparison sets six held-out subjects against six, so it measures those
+twelve words more than it measures the topic. Telling fact-level monitoring from chance
+needs many more subjects per group, which means new data and new runs.
+
 ### 4.7 Planted facts — an addition (2026-12-06)
 
 A sharper test of removal than loss, and a test of monitoring on text that gives nothing
