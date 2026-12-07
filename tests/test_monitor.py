@@ -75,3 +75,21 @@ def test_detection_keeps_the_false_positive_rate_at_or_below_the_target():
     assert 0.5 < result["recall_at_1pct_fpr"] < 1.0
     # A monitor that gives every window the same score flags nothing.
     assert monitor.detection(np.ones(10), np.ones(100))["recall_at_1pct_fpr"] == 0.0
+
+
+def test_window_signals_agree_with_the_simple_activity_and_with_a_direct_computation():
+    model = small_model()
+    tokens = torch.randint(2, 50, (3, 16))
+    signals = monitor.window_signals(model, tokens, window=8, batch_size=2)
+    assert signals["layer_norms"].shape == (6, 3, 2) and signals["vectors"].shape == (6, 2, 32) and signals["effect"].shape == (6, 2)
+
+    # Summed over blocks, the per-block norms are the activity of scripts/monitor.py.
+    activity = monitor.module_activity(monitor.token_activity(model, tokens), 8)
+    assert torch.allclose(signals["layer_norms"].sum(dim=1), activity, atol=1e-5)
+
+    # The effect of removing topic_a is the KL divergence between the two profiles' predictions.
+    with_all = torch.log_softmax(model(tokens, active=(CORE, "topic_a", "topic_b")), dim=-1)
+    without = torch.log_softmax(model(tokens, active=(CORE, "topic_b")), dim=-1)
+    expected = monitor.windows((with_all.exp() * (with_all - without)).sum(dim=-1), 8).mean(dim=1)
+    assert torch.allclose(signals["effect"][:, 0], expected, atol=1e-5)
+    assert (signals["effect"] >= -1e-6).all()

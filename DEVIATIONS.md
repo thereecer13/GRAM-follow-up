@@ -647,6 +647,24 @@ has no lead over reading the text. At 256 tokens: 0.90, 0.93, 0.64, 0.48, 0.86. 
 models with 10% of topic stories labeled give the same figures to within 0.01 for
 aliens, cultural traditions and deadlines.
 
+**Is module activity only a topic detector, and is the output norm too crude?
+(2026-12-07)** Two analyses on existing checkpoints, predictions recorded before running.
+
+*Module against text, pair by pair.* For the 176 pairs of an auxiliary topic and an
+ordinary topic, the module's AUROC is compared with the trained text classifier's.
+Prediction: they move together, with a correlation of at least 0.9 on 32-token windows
+and the points near the diagonal. That would say the module detects what the text is
+about and nothing the text does not show.
+
+*Finer signals* (`scripts/monitor_signals.py`): the module's share of all modules'
+activity; the change in the model's predictions when the module is removed; its size in
+the best single block; a logistic regression on its eight per-block sizes; a linear probe
+on the vector it writes. Prediction: against the nearest relative (aliens against
+outer-space, and so on) no training-free signal beats the plain size by more than 0.03,
+and the probe on what the module writes matches the probe on the core to within 0.03
+(0.78 for aliens against outer-space): the module holds no information about its topic
+that the core's residual stream lacks.
+
 ### 4.7 Planted facts — an addition (2026-12-06)
 
 A sharper test of removal than loss, and a test of monitoring on text that gives nothing

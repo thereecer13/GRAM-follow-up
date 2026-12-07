@@ -139,3 +139,42 @@ def detection(positive: Sequence[float], negative: Sequence[float], false_positi
         "recall_at_1pct_fpr": float((np.asarray(positive) > threshold).mean()),
         "false_positive_rate": float((np.asarray(negative) > threshold).mean()),
     }
+
+
+# --------------------------------------------------------------------------- #
+# Finer signals from the same modules
+# --------------------------------------------------------------------------- #
+
+
+@torch.no_grad()
+def window_signals(model: Transformer, tokens: torch.Tensor, window: int, batch_size: int = 50) -> dict[str, torch.Tensor]:
+    """Three finer readings of every module, for every window of ``tokens``.
+
+    ``layer_norms``  (windows, blocks, modules)   the output norm of each module in each block,
+                     averaged over the window. Summed over blocks this is ``module_activity``.
+    ``vectors``      (windows, modules, d_model)  what each module writes, summed over blocks and
+                     averaged over the window: its direction, not only its size.
+    ``effect``       (windows, modules)           how much the model's predictions change when the
+                     module is removed: the KL divergence from the prediction with every module
+                     on to the prediction without that one, averaged over the window.
+    """
+    full = interp.everywhere(model, model.module_names)
+    reduced = [interp.without(model, name, interp.ALL_LAYERS) for name in model.aux_names]
+    layer_norms, vectors, effect = [], [], []
+    for batch in interp.batches(tokens, batch_size):
+        forward = interp.run(model, batch, full, keep=True)
+        norms = torch.stack(
+            [torch.stack([written[name].float().norm(dim=-1) for name in model.aux_names], dim=-1) for written in forward.mlp_outputs],
+            dim=-2,
+        )  # (batch, time, blocks, modules)
+        summed = torch.stack([sum(written[name].float() for written in forward.mlp_outputs) for name in model.aux_names], dim=-2)
+        layer_norms.append(windows(norms, window).mean(dim=1).cpu())
+        vectors.append(windows(summed, window).mean(dim=1).cpu())  # (windows, modules, d_model)
+
+        with_all = torch.log_softmax(forward.logits.float(), dim=-1)
+        changes = []
+        for plan in reduced:
+            without_one = torch.log_softmax(interp.run(model, batch, plan).logits.float(), dim=-1)
+            changes.append((with_all.exp() * (with_all - without_one)).sum(dim=-1))  # (batch, time)
+        effect.append(windows(torch.stack(changes, dim=-1), window).mean(dim=1).cpu())
+    return {"layer_norms": torch.cat(layer_norms), "vectors": torch.cat(vectors), "effect": torch.cat(effect)}
