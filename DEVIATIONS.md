@@ -665,6 +665,29 @@ and the probe on what the module writes matches the probe on the core to within 
 (0.78 for aliens against outer-space): the module holds no information about its topic
 that the core's residual stream lacks.
 
+Outcome (seed 1, full-label model, 32-token windows). *Pairs:* the correlation is 0.91
+(0.87 on 256-token windows) and the module is 0.03 above the text classifier on average;
+held, with a small consistent lead. *Finer signals:* both predictions were wrong, in the
+module's favour. Against the nearest relative (aliens/outer-space, deadlines/school-life,
+cultural traditions/holidays, bygone eras/royal-kingdoms):
+
+| signal | aliens | deadlines | cultural | bygone |
+|---|---|---|---|---|
+| size (the monitor so far) | 0.77 | 0.67 | 0.57 | 0.47 |
+| share of all modules | 0.75 | 0.68 | 0.61 | 0.38 |
+| effect of removing the module | 0.84 | 0.74 | 0.59 | 0.49 |
+| best block; all block sizes | 0.76; 0.77 | 0.68; 0.69 | 0.58; 0.58 | 0.42; 0.44 |
+| probe on what the module writes | 0.90 | 0.80 | 0.66 | 0.52 |
+| probe on the core | 0.78 | 0.72 | 0.62 | 0.55 |
+| text classifier | 0.78 | 0.64 | 0.64 | 0.53 |
+
+The effect of removing the module needs no training and beats the size by 0.06 for
+aliens and deadlines. What the module writes separates aliens from outer-space at 0.90,
+against 0.78 for a probe on the core fitted on the same windows: the module does carry
+information about its topic that the core's residual stream does not show as readily,
+and the output norm throws most of it away. The gain is small for cultural traditions
+and absent for bygone eras.
+
 ### 4.7 Planted facts — an addition (2026-12-06)
 
 A sharper test of removal than loss, and a test of monitoring on text that gives nothing

@@ -1,0 +1,1081 @@
+run,topic,negative_topic,signal,best_block,auroc,recall_at_1pct_fpr,false_positive_rate
+gram_f1_seed1,a-deadline-or-time-limit,all ordinary topics,size,6,0.8485814630681818,0.28625,0.009943181818181818
+gram_f1_seed1,a-deadline-or-time-limit,dinosaurs,size,6,0.889815625,0.30125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,dream-worlds,size,6,0.88220625,0.3325,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,enchanted-forests,size,6,0.898184375,0.43125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fairy-tales,size,6,0.868359375,0.3025,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fantasy-worlds,size,6,0.8894625,0.38,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,gardens,size,6,0.84683125,0.35875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,giant-creatures,size,6,0.91735,0.49,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,haunted-places,size,6,0.880203125,0.34875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,hidden-treasures,size,6,0.85090625,0.30625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,holidays,size,6,0.709815625,0.15625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,invisibility,size,6,0.8760875,0.34,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,island-adventures,size,6,0.867525,0.3375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,living-objects,size,6,0.872521875,0.29875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-cities,size,6,0.900903125,0.49625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-civilizations,size,6,0.920325,0.46,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-lands,size,6,0.901321875,0.48125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-objects,size,6,0.87740625,0.3325,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,miniature-worlds,size,6,0.860228125,0.31625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mysterious-maps,size,6,0.866434375,0.45875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mystical-creatures,size,6,0.91090625,0.3975,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,outer-space,size,6,0.874125,0.30625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,pirates,size,6,0.920596875,0.48125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,riddles,size,6,0.78379375,0.23125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,robots-and-technology,size,6,0.849934375,0.29375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,royal-kingdoms,size,6,0.871646875,0.34875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,school-life,size,6,0.6741375,0.11375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,seasonal-changes,size,6,0.788,0.23625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,secret-societies,size,6,0.834471875,0.30125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,shape-shifting,size,6,0.891503125,0.28875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sibling-rivalry,size,6,0.75761875,0.23625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,snowy-adventures,size,6,0.814725,0.2725,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,space-exploration,size,6,0.842871875,0.245,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sports,size,6,0.74024375,0.205,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,subterranean-worlds,size,6,0.910934375,0.4325,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,superheroes,size,6,0.8551625,0.28625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,talking-animals,size,6,0.8588375,0.34125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-arts,size,6,0.732840625,0.16,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-sky,size,6,0.804803125,0.2475,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,time-travel,size,6,0.836890625,0.32625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,treasure-hunts,size,6,0.84330625,0.2625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,undercover-missions,size,6,0.752253125,0.19,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,underwater-adventures,size,6,0.9000125,0.3125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,unusual-vehicles,size,6,0.83094375,0.28375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,virtual-worlds,size,6,0.8811375,0.32625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,all ordinary topics,share of all modules,6,0.841146875,0.3075,0.009943181818181818
+gram_f1_seed1,a-deadline-or-time-limit,dinosaurs,share of all modules,6,0.885325,0.3,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,dream-worlds,share of all modules,6,0.866209375,0.27,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,enchanted-forests,share of all modules,6,0.862328125,0.39875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fairy-tales,share of all modules,6,0.86010625,0.44375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fantasy-worlds,share of all modules,6,0.876515625,0.3275,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,gardens,share of all modules,6,0.845209375,0.35625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,giant-creatures,share of all modules,6,0.926603125,0.56375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,haunted-places,share of all modules,6,0.88250625,0.40625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,hidden-treasures,share of all modules,6,0.8250625,0.32625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,holidays,share of all modules,6,0.7793625,0.26875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,invisibility,share of all modules,6,0.85439375,0.405,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,island-adventures,share of all modules,6,0.842746875,0.30125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,living-objects,share of all modules,6,0.858321875,0.26875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-cities,share of all modules,6,0.880771875,0.42875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-civilizations,share of all modules,6,0.9150375,0.43375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-lands,share of all modules,6,0.878971875,0.4075,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-objects,share of all modules,6,0.851896875,0.30875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,miniature-worlds,share of all modules,6,0.84754375,0.375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mysterious-maps,share of all modules,6,0.819209375,0.41,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mystical-creatures,share of all modules,6,0.902028125,0.41,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,outer-space,share of all modules,6,0.90994375,0.30125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,pirates,share of all modules,6,0.90215625,0.48875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,riddles,share of all modules,6,0.75969375,0.24125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,robots-and-technology,share of all modules,6,0.87864375,0.3275,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,royal-kingdoms,share of all modules,6,0.88385,0.4275,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,school-life,share of all modules,6,0.68194375,0.15125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,seasonal-changes,share of all modules,6,0.787346875,0.2425,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,secret-societies,share of all modules,6,0.857796875,0.36,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,shape-shifting,share of all modules,6,0.886940625,0.35125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sibling-rivalry,share of all modules,6,0.728184375,0.25875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,snowy-adventures,share of all modules,6,0.7726375,0.225,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,space-exploration,share of all modules,6,0.88720625,0.29875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sports,share of all modules,6,0.736125,0.29875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,subterranean-worlds,share of all modules,6,0.898503125,0.395,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,superheroes,share of all modules,6,0.85706875,0.36,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,talking-animals,share of all modules,6,0.80684375,0.39625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-arts,share of all modules,6,0.762059375,0.20125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-sky,share of all modules,6,0.80736875,0.25625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,time-travel,share of all modules,6,0.8566875,0.31625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,treasure-hunts,share of all modules,6,0.78968125,0.30875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,undercover-missions,share of all modules,6,0.74756875,0.20875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,underwater-adventures,share of all modules,6,0.86149375,0.3175,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,unusual-vehicles,share of all modules,6,0.8426125,0.37875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,virtual-worlds,share of all modules,6,0.84795625,0.35,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,all ordinary topics,effect,6,0.8710402698863636,0.27,0.009943181818181818
+gram_f1_seed1,a-deadline-or-time-limit,dinosaurs,effect,6,0.90926875,0.25375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,dream-worlds,effect,6,0.893571875,0.27875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,enchanted-forests,effect,6,0.91846875,0.44875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fairy-tales,effect,6,0.89113125,0.38875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fantasy-worlds,effect,6,0.905590625,0.2225,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,gardens,effect,6,0.87466875,0.3325,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,giant-creatures,effect,6,0.923140625,0.40875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,haunted-places,effect,6,0.89213125,0.24375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,hidden-treasures,effect,6,0.877640625,0.305,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,holidays,effect,6,0.76744375,0.20375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,invisibility,effect,6,0.89913125,0.37125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,island-adventures,effect,6,0.88356875,0.31875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,living-objects,effect,6,0.89124375,0.3325,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-cities,effect,6,0.915284375,0.35125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-civilizations,effect,6,0.9254625,0.34875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-lands,effect,6,0.9144,0.28875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-objects,effect,6,0.893940625,0.29,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,miniature-worlds,effect,6,0.8772125,0.2525,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mysterious-maps,effect,6,0.894184375,0.37625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mystical-creatures,effect,6,0.9200125,0.30875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,outer-space,effect,6,0.883871875,0.25625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,pirates,effect,6,0.923709375,0.435,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,riddles,effect,6,0.82478125,0.2525,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,robots-and-technology,effect,6,0.8782125,0.29125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,royal-kingdoms,effect,6,0.897065625,0.4625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,school-life,effect,6,0.73560625,0.17625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,seasonal-changes,effect,6,0.82358125,0.2525,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,secret-societies,effect,6,0.847225,0.26625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,shape-shifting,effect,6,0.89819375,0.24125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sibling-rivalry,effect,6,0.80435625,0.2025,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,snowy-adventures,effect,6,0.839853125,0.22625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,space-exploration,effect,6,0.865696875,0.255,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sports,effect,6,0.78896875,0.185,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,subterranean-worlds,effect,6,0.9160125,0.33625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,superheroes,effect,6,0.8759875,0.2025,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,talking-animals,effect,6,0.8898375,0.37,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-arts,effect,6,0.77150625,0.20375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-sky,effect,6,0.830853125,0.24625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,time-travel,effect,6,0.8507875,0.2475,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,treasure-hunts,effect,6,0.871328125,0.24,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,undercover-missions,effect,6,0.790528125,0.18,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,underwater-adventures,effect,6,0.902925,0.27875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,unusual-vehicles,effect,6,0.856896875,0.255,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,virtual-worlds,effect,6,0.890490625,0.3175,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,all ordinary topics,best block,6,0.849778125,0.29875,0.009943181818181818
+gram_f1_seed1,a-deadline-or-time-limit,dinosaurs,best block,6,0.892096875,0.31375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,dream-worlds,best block,6,0.88245625,0.31125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,enchanted-forests,best block,6,0.886028125,0.42,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fairy-tales,best block,6,0.86568125,0.38125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fantasy-worlds,best block,6,0.882878125,0.3775,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,gardens,best block,6,0.843571875,0.31625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,giant-creatures,best block,6,0.914703125,0.45125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,haunted-places,best block,6,0.895059375,0.35375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,hidden-treasures,best block,6,0.858,0.395,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,holidays,best block,6,0.723746875,0.16375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,invisibility,best block,6,0.89065625,0.40375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,island-adventures,best block,6,0.85726875,0.29125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,living-objects,best block,6,0.88598125,0.38875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-cities,best block,6,0.8981375,0.44375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-civilizations,best block,6,0.918084375,0.4875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-lands,best block,6,0.896396875,0.41,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-objects,best block,6,0.879940625,0.3425,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,miniature-worlds,best block,6,0.8585125,0.36125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mysterious-maps,best block,6,0.8792375,0.47,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mystical-creatures,best block,6,0.905553125,0.395,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,outer-space,best block,6,0.8689375,0.35125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,pirates,best block,6,0.903990625,0.445,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,riddles,best block,6,0.797584375,0.27375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,robots-and-technology,best block,6,0.8551375,0.29875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,royal-kingdoms,best block,6,0.85798125,0.41,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,school-life,best block,6,0.683096875,0.11375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,seasonal-changes,best block,6,0.787903125,0.26625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,secret-societies,best block,6,0.840396875,0.305,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,shape-shifting,best block,6,0.891984375,0.295,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sibling-rivalry,best block,6,0.779653125,0.255,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,snowy-adventures,best block,6,0.8109,0.21875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,space-exploration,best block,6,0.835334375,0.22625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sports,best block,6,0.7257,0.2325,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,subterranean-worlds,best block,6,0.90693125,0.41,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,superheroes,best block,6,0.851978125,0.29875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,talking-animals,best block,6,0.853178125,0.3875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-arts,best block,6,0.73653125,0.18625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-sky,best block,6,0.8189,0.28625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,time-travel,best block,6,0.852071875,0.31875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,treasure-hunts,best block,6,0.850325,0.3925,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,undercover-missions,best block,6,0.76464375,0.20125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,underwater-adventures,best block,6,0.892340625,0.38625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,unusual-vehicles,best block,6,0.8433125,0.29875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,virtual-worlds,best block,6,0.867434375,0.3475,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,all ordinary topics,block sizes,6,0.849814453125,0.31,0.009943181818181818
+gram_f1_seed1,a-deadline-or-time-limit,dinosaurs,block sizes,6,0.887478125,0.30625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,dream-worlds,block sizes,6,0.88059375,0.35,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,enchanted-forests,block sizes,6,0.89315625,0.41375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fairy-tales,block sizes,6,0.8704171875,0.3425,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fantasy-worlds,block sizes,6,0.884715625,0.3875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,gardens,block sizes,6,0.8496,0.36,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,giant-creatures,block sizes,6,0.915346875,0.52375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,haunted-places,block sizes,6,0.8826875,0.38375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,hidden-treasures,block sizes,6,0.86455625,0.385,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,holidays,block sizes,6,0.7276375,0.185,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,invisibility,block sizes,6,0.882890625,0.4,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,island-adventures,block sizes,6,0.86744375,0.365,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,living-objects,block sizes,6,0.87181875,0.33375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-cities,block sizes,6,0.8977109375,0.4425,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-civilizations,block sizes,6,0.91714375,0.5125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-lands,block sizes,6,0.900171875,0.425,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-objects,block sizes,6,0.87920625,0.3375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,miniature-worlds,block sizes,6,0.860328125,0.3475,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mysterious-maps,block sizes,6,0.8784125,0.48875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mystical-creatures,block sizes,6,0.906971875,0.35375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,outer-space,block sizes,6,0.86858125,0.29125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,pirates,block sizes,6,0.908821875,0.45375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,riddles,block sizes,6,0.799359375,0.26625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,robots-and-technology,block sizes,6,0.84761875,0.31,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,royal-kingdoms,block sizes,6,0.865215625,0.365,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,school-life,block sizes,6,0.684525,0.145,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,seasonal-changes,block sizes,6,0.791684375,0.28625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,secret-societies,block sizes,6,0.83151875,0.30625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,shape-shifting,block sizes,6,0.89048125,0.305,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sibling-rivalry,block sizes,6,0.7624875,0.265,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,snowy-adventures,block sizes,6,0.8185359375,0.2825,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,space-exploration,block sizes,6,0.8396,0.23125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sports,block sizes,6,0.738134375,0.23625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,subterranean-worlds,block sizes,6,0.90725625,0.4325,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,superheroes,block sizes,6,0.848440625,0.30625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,talking-animals,block sizes,6,0.8558375,0.3775,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-arts,block sizes,6,0.74604375,0.1875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-sky,block sizes,6,0.817665625,0.27,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,time-travel,block sizes,6,0.83565,0.27625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,treasure-hunts,block sizes,6,0.85755,0.2925,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,undercover-missions,block sizes,6,0.758534375,0.21625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,underwater-adventures,block sizes,6,0.895371875,0.38875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,unusual-vehicles,block sizes,6,0.832665625,0.32,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,virtual-worlds,block sizes,6,0.87196875,0.34375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,all ordinary topics,what it writes,6,0.8985866477272727,0.46,0.009943181818181818
+gram_f1_seed1,a-deadline-or-time-limit,dinosaurs,what it writes,6,0.9191125,0.56875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,dream-worlds,what it writes,6,0.9147125,0.485,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,enchanted-forests,what it writes,6,0.9120375,0.6075,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fairy-tales,what it writes,6,0.911515625,0.5175,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,fantasy-worlds,what it writes,6,0.91840625,0.5475,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,gardens,what it writes,6,0.90804375,0.49125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,giant-creatures,what it writes,6,0.92034375,0.67375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,haunted-places,what it writes,6,0.91440625,0.5875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,hidden-treasures,what it writes,6,0.89028125,0.44875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,holidays,what it writes,6,0.8019375,0.28,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,invisibility,what it writes,6,0.8914625,0.495,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,island-adventures,what it writes,6,0.90395,0.5475,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,living-objects,what it writes,6,0.909015625,0.49875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-cities,what it writes,6,0.932790625,0.55,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,lost-civilizations,what it writes,6,0.932715625,0.52625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-lands,what it writes,6,0.930309375,0.5575,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,magical-objects,what it writes,6,0.90525,0.4025,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,miniature-worlds,what it writes,6,0.91423125,0.53125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mysterious-maps,what it writes,6,0.91869375,0.52625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,mystical-creatures,what it writes,6,0.932553125,0.65375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,outer-space,what it writes,6,0.923309375,0.41375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,pirates,what it writes,6,0.929125,0.62,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,riddles,what it writes,6,0.864915625,0.3275,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,robots-and-technology,what it writes,6,0.911890625,0.54125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,royal-kingdoms,what it writes,6,0.91270625,0.5025,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,school-life,what it writes,6,0.7978125,0.1775,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,seasonal-changes,what it writes,6,0.87075,0.37875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,secret-societies,what it writes,6,0.922709375,0.50625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,shape-shifting,what it writes,6,0.920234375,0.485,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sibling-rivalry,what it writes,6,0.83761875,0.40375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,snowy-adventures,what it writes,6,0.868309375,0.395,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,space-exploration,what it writes,6,0.922890625,0.46875,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,sports,what it writes,6,0.86000625,0.39,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,subterranean-worlds,what it writes,6,0.935190625,0.64125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,superheroes,what it writes,6,0.89841875,0.56625,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,talking-animals,what it writes,6,0.907453125,0.475,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-arts,what it writes,6,0.8318375,0.28375,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,the-sky,what it writes,6,0.861421875,0.39,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,time-travel,what it writes,6,0.905859375,0.37125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,treasure-hunts,what it writes,6,0.8996375,0.50125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,undercover-missions,what it writes,6,0.852559375,0.33125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,underwater-adventures,what it writes,6,0.912765625,0.52125,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,unusual-vehicles,what it writes,6,0.88106875,0.505,0.0075
+gram_f1_seed1,a-deadline-or-time-limit,virtual-worlds,what it writes,6,0.927553125,0.46625,0.0075
+gram_f1_seed1,alien-encounters,all ordinary topics,size,7,0.9454341619318182,0.48625,0.009943181818181818
+gram_f1_seed1,alien-encounters,dinosaurs,size,7,0.912821875,0.44875,0.0075
+gram_f1_seed1,alien-encounters,dream-worlds,size,7,0.948103125,0.57875,0.0075
+gram_f1_seed1,alien-encounters,enchanted-forests,size,7,0.9631625,0.6675,0.0075
+gram_f1_seed1,alien-encounters,fairy-tales,size,7,0.961503125,0.59875,0.0075
+gram_f1_seed1,alien-encounters,fantasy-worlds,size,7,0.939325,0.3675,0.0075
+gram_f1_seed1,alien-encounters,gardens,size,7,0.96775,0.68125,0.0075
+gram_f1_seed1,alien-encounters,giant-creatures,size,7,0.886828125,0.49,0.0075
+gram_f1_seed1,alien-encounters,haunted-places,size,7,0.957434375,0.715,0.0075
+gram_f1_seed1,alien-encounters,hidden-treasures,size,7,0.966671875,0.3675,0.0075
+gram_f1_seed1,alien-encounters,holidays,size,7,0.9685125,0.685,0.0075
+gram_f1_seed1,alien-encounters,invisibility,size,7,0.9566125,0.53,0.0075
+gram_f1_seed1,alien-encounters,island-adventures,size,7,0.968396875,0.66125,0.0075
+gram_f1_seed1,alien-encounters,living-objects,size,7,0.961065625,0.58375,0.0075
+gram_f1_seed1,alien-encounters,lost-cities,size,7,0.965675,0.6675,0.0075
+gram_f1_seed1,alien-encounters,lost-civilizations,size,7,0.964296875,0.60875,0.0075
+gram_f1_seed1,alien-encounters,magical-lands,size,7,0.954740625,0.52625,0.0075
+gram_f1_seed1,alien-encounters,magical-objects,size,7,0.954565625,0.38375,0.0075
+gram_f1_seed1,alien-encounters,miniature-worlds,size,7,0.945365625,0.56375,0.0075
+gram_f1_seed1,alien-encounters,mysterious-maps,size,7,0.97630625,0.74,0.0075
+gram_f1_seed1,alien-encounters,mystical-creatures,size,7,0.922109375,0.4175,0.0075
+gram_f1_seed1,alien-encounters,outer-space,size,7,0.77421875,0.1475,0.0075
+gram_f1_seed1,alien-encounters,pirates,size,7,0.9660375,0.715,0.0075
+gram_f1_seed1,alien-encounters,riddles,size,7,0.97476875,0.715,0.0075
+gram_f1_seed1,alien-encounters,robots-and-technology,size,7,0.8737,0.38375,0.0075
+gram_f1_seed1,alien-encounters,royal-kingdoms,size,7,0.98159375,0.7325,0.0075
+gram_f1_seed1,alien-encounters,school-life,size,7,0.97089375,0.74875,0.0075
+gram_f1_seed1,alien-encounters,seasonal-changes,size,7,0.972496875,0.53,0.0075
+gram_f1_seed1,alien-encounters,secret-societies,size,7,0.931375,0.39875,0.0075
+gram_f1_seed1,alien-encounters,shape-shifting,size,7,0.936734375,0.44875,0.0075
+gram_f1_seed1,alien-encounters,sibling-rivalry,size,7,0.982440625,0.755,0.0075
+gram_f1_seed1,alien-encounters,snowy-adventures,size,7,0.972375,0.67375,0.0075
+gram_f1_seed1,alien-encounters,space-exploration,size,7,0.803909375,0.19625,0.0075
+gram_f1_seed1,alien-encounters,sports,size,7,0.9827625,0.77375,0.0075
+gram_f1_seed1,alien-encounters,subterranean-worlds,size,7,0.91780625,0.4675,0.0075
+gram_f1_seed1,alien-encounters,superheroes,size,7,0.928353125,0.435,0.0075
+gram_f1_seed1,alien-encounters,talking-animals,size,7,0.979809375,0.82375,0.0075
+gram_f1_seed1,alien-encounters,the-arts,size,7,0.9755,0.73625,0.0075
+gram_f1_seed1,alien-encounters,the-sky,size,7,0.951078125,0.5175,0.0075
+gram_f1_seed1,alien-encounters,time-travel,size,7,0.90731875,0.34,0.0075
+gram_f1_seed1,alien-encounters,treasure-hunts,size,7,0.974828125,0.685,0.0075
+gram_f1_seed1,alien-encounters,undercover-missions,size,7,0.9531375,0.45,0.0075
+gram_f1_seed1,alien-encounters,underwater-adventures,size,7,0.964346875,0.62625,0.0075
+gram_f1_seed1,alien-encounters,unusual-vehicles,size,7,0.9271875,0.4475,0.0075
+gram_f1_seed1,alien-encounters,virtual-worlds,size,7,0.955184375,0.6275,0.0075
+gram_f1_seed1,alien-encounters,all ordinary topics,share of all modules,7,0.9186155539772727,0.43125,0.009943181818181818
+gram_f1_seed1,alien-encounters,dinosaurs,share of all modules,7,0.864634375,0.39,0.0075
+gram_f1_seed1,alien-encounters,dream-worlds,share of all modules,7,0.904165625,0.515,0.0075
+gram_f1_seed1,alien-encounters,enchanted-forests,share of all modules,7,0.920496875,0.545,0.0075
+gram_f1_seed1,alien-encounters,fairy-tales,share of all modules,7,0.93209375,0.50875,0.0075
+gram_f1_seed1,alien-encounters,fantasy-worlds,share of all modules,7,0.899353125,0.34375,0.0075
+gram_f1_seed1,alien-encounters,gardens,share of all modules,7,0.944340625,0.59625,0.0075
+gram_f1_seed1,alien-encounters,giant-creatures,share of all modules,7,0.83709375,0.405,0.0075
+gram_f1_seed1,alien-encounters,haunted-places,share of all modules,7,0.929928125,0.64875,0.0075
+gram_f1_seed1,alien-encounters,hidden-treasures,share of all modules,7,0.947515625,0.39625,0.0075
+gram_f1_seed1,alien-encounters,holidays,share of all modules,7,0.97025625,0.68625,0.0075
+gram_f1_seed1,alien-encounters,invisibility,share of all modules,7,0.9262625,0.46875,0.0075
+gram_f1_seed1,alien-encounters,island-adventures,share of all modules,7,0.937775,0.5875,0.0075
+gram_f1_seed1,alien-encounters,living-objects,share of all modules,7,0.927546875,0.53125,0.0075
+gram_f1_seed1,alien-encounters,lost-cities,share of all modules,7,0.9354875,0.58875,0.0075
+gram_f1_seed1,alien-encounters,lost-civilizations,share of all modules,7,0.936909375,0.51,0.0075
+gram_f1_seed1,alien-encounters,magical-lands,share of all modules,7,0.911778125,0.53375,0.0075
+gram_f1_seed1,alien-encounters,magical-objects,share of all modules,7,0.918465625,0.34875,0.0075
+gram_f1_seed1,alien-encounters,miniature-worlds,share of all modules,7,0.9101625,0.44875,0.0075
+gram_f1_seed1,alien-encounters,mysterious-maps,share of all modules,7,0.951825,0.68375,0.0075
+gram_f1_seed1,alien-encounters,mystical-creatures,share of all modules,7,0.8672125,0.39875,0.0075
+gram_f1_seed1,alien-encounters,outer-space,share of all modules,7,0.747146875,0.15,0.0075
+gram_f1_seed1,alien-encounters,pirates,share of all modules,7,0.93180625,0.645,0.0075
+gram_f1_seed1,alien-encounters,riddles,share of all modules,7,0.960165625,0.69,0.0075
+gram_f1_seed1,alien-encounters,robots-and-technology,share of all modules,7,0.8574125,0.34375,0.0075
+gram_f1_seed1,alien-encounters,royal-kingdoms,share of all modules,7,0.962640625,0.52875,0.0075
+gram_f1_seed1,alien-encounters,school-life,share of all modules,7,0.968196875,0.76375,0.0075
+gram_f1_seed1,alien-encounters,seasonal-changes,share of all modules,7,0.9592625,0.46,0.0075
+gram_f1_seed1,alien-encounters,secret-societies,share of all modules,7,0.927434375,0.39875,0.0075
+gram_f1_seed1,alien-encounters,shape-shifting,share of all modules,7,0.890790625,0.3975,0.0075
+gram_f1_seed1,alien-encounters,sibling-rivalry,share of all modules,7,0.96975625,0.6925,0.0075
+gram_f1_seed1,alien-encounters,snowy-adventures,share of all modules,7,0.94875,0.53125,0.0075
+gram_f1_seed1,alien-encounters,space-exploration,share of all modules,7,0.791365625,0.16875,0.0075
+gram_f1_seed1,alien-encounters,sports,share of all modules,7,0.97406875,0.7775,0.0075
+gram_f1_seed1,alien-encounters,subterranean-worlds,share of all modules,7,0.861315625,0.34375,0.0075
+gram_f1_seed1,alien-encounters,superheroes,share of all modules,7,0.903040625,0.40875,0.0075
+gram_f1_seed1,alien-encounters,talking-animals,share of all modules,7,0.95176875,0.75375,0.0075
+gram_f1_seed1,alien-encounters,the-arts,share of all modules,7,0.970815625,0.67,0.0075
+gram_f1_seed1,alien-encounters,the-sky,share of all modules,7,0.93696875,0.4775,0.0075
+gram_f1_seed1,alien-encounters,time-travel,share of all modules,7,0.8955875,0.2925,0.0075
+gram_f1_seed1,alien-encounters,treasure-hunts,share of all modules,7,0.95603125,0.64875,0.0075
+gram_f1_seed1,alien-encounters,undercover-missions,share of all modules,7,0.94691875,0.4825,0.0075
+gram_f1_seed1,alien-encounters,underwater-adventures,share of all modules,7,0.91179375,0.5475,0.0075
+gram_f1_seed1,alien-encounters,unusual-vehicles,share of all modules,7,0.910975,0.39875,0.0075
+gram_f1_seed1,alien-encounters,virtual-worlds,share of all modules,7,0.91176875,0.49375,0.0075
+gram_f1_seed1,alien-encounters,all ordinary topics,effect,7,0.9601711647727272,0.4775,0.009943181818181818
+gram_f1_seed1,alien-encounters,dinosaurs,effect,7,0.94405625,0.255,0.0075
+gram_f1_seed1,alien-encounters,dream-worlds,effect,7,0.9642875,0.56375,0.0075
+gram_f1_seed1,alien-encounters,enchanted-forests,effect,7,0.97280625,0.7,0.0075
+gram_f1_seed1,alien-encounters,fairy-tales,effect,7,0.974346875,0.71875,0.0075
+gram_f1_seed1,alien-encounters,fantasy-worlds,effect,7,0.948746875,0.3175,0.0075
+gram_f1_seed1,alien-encounters,gardens,effect,7,0.973553125,0.65125,0.0075
+gram_f1_seed1,alien-encounters,giant-creatures,effect,7,0.932825,0.60625,0.0075
+gram_f1_seed1,alien-encounters,haunted-places,effect,7,0.96811875,0.73125,0.0075
+gram_f1_seed1,alien-encounters,hidden-treasures,effect,7,0.967665625,0.41875,0.0075
+gram_f1_seed1,alien-encounters,holidays,effect,7,0.979528125,0.6425,0.0075
+gram_f1_seed1,alien-encounters,invisibility,effect,7,0.96583125,0.4775,0.0075
+gram_f1_seed1,alien-encounters,island-adventures,effect,7,0.970146875,0.375,0.0075
+gram_f1_seed1,alien-encounters,living-objects,effect,7,0.97405,0.72625,0.0075
+gram_f1_seed1,alien-encounters,lost-cities,effect,7,0.973265625,0.36625,0.0075
+gram_f1_seed1,alien-encounters,lost-civilizations,effect,7,0.972075,0.62875,0.0075
+gram_f1_seed1,alien-encounters,magical-lands,effect,7,0.964078125,0.5075,0.0075
+gram_f1_seed1,alien-encounters,magical-objects,effect,7,0.96501875,0.3725,0.0075
+gram_f1_seed1,alien-encounters,miniature-worlds,effect,7,0.961340625,0.57,0.0075
+gram_f1_seed1,alien-encounters,mysterious-maps,effect,7,0.98450625,0.7825,0.0075
+gram_f1_seed1,alien-encounters,mystical-creatures,effect,7,0.944353125,0.47875,0.0075
+gram_f1_seed1,alien-encounters,outer-space,effect,7,0.837965625,0.25625,0.0075
+gram_f1_seed1,alien-encounters,pirates,effect,7,0.973340625,0.66625,0.0075
+gram_f1_seed1,alien-encounters,riddles,effect,7,0.97980625,0.70875,0.0075
+gram_f1_seed1,alien-encounters,robots-and-technology,effect,7,0.923259375,0.31125,0.0075
+gram_f1_seed1,alien-encounters,royal-kingdoms,effect,7,0.984959375,0.81125,0.0075
+gram_f1_seed1,alien-encounters,school-life,effect,7,0.98175,0.775,0.0075
+gram_f1_seed1,alien-encounters,seasonal-changes,effect,7,0.97806875,0.66,0.0075
+gram_f1_seed1,alien-encounters,secret-societies,effect,7,0.9516375,0.33125,0.0075
+gram_f1_seed1,alien-encounters,shape-shifting,effect,7,0.951203125,0.3925,0.0075
+gram_f1_seed1,alien-encounters,sibling-rivalry,effect,7,0.98778125,0.8175,0.0075
+gram_f1_seed1,alien-encounters,snowy-adventures,effect,7,0.97965,0.7625,0.0075
+gram_f1_seed1,alien-encounters,space-exploration,effect,7,0.85505625,0.23,0.0075
+gram_f1_seed1,alien-encounters,sports,effect,7,0.985153125,0.80125,0.0075
+gram_f1_seed1,alien-encounters,subterranean-worlds,effect,7,0.937596875,0.3175,0.0075
+gram_f1_seed1,alien-encounters,superheroes,effect,7,0.94871875,0.275,0.0075
+gram_f1_seed1,alien-encounters,talking-animals,effect,7,0.983728125,0.83875,0.0075
+gram_f1_seed1,alien-encounters,the-arts,effect,7,0.979828125,0.715,0.0075
+gram_f1_seed1,alien-encounters,the-sky,effect,7,0.962528125,0.46125,0.0075
+gram_f1_seed1,alien-encounters,time-travel,effect,7,0.9314625,0.18625,0.0075
+gram_f1_seed1,alien-encounters,treasure-hunts,effect,7,0.983459375,0.73375,0.0075
+gram_f1_seed1,alien-encounters,undercover-missions,effect,7,0.96303125,0.3275,0.0075
+gram_f1_seed1,alien-encounters,underwater-adventures,effect,7,0.974153125,0.5425,0.0075
+gram_f1_seed1,alien-encounters,unusual-vehicles,effect,7,0.9453375,0.47,0.0075
+gram_f1_seed1,alien-encounters,virtual-worlds,effect,7,0.96745625,0.72,0.0075
+gram_f1_seed1,alien-encounters,all ordinary topics,best block,7,0.9489788352272728,0.49625,0.009943181818181818
+gram_f1_seed1,alien-encounters,dinosaurs,best block,7,0.91705,0.46,0.0075
+gram_f1_seed1,alien-encounters,dream-worlds,best block,7,0.95371875,0.68,0.0075
+gram_f1_seed1,alien-encounters,enchanted-forests,best block,7,0.967303125,0.6275,0.0075
+gram_f1_seed1,alien-encounters,fairy-tales,best block,7,0.967509375,0.64625,0.0075
+gram_f1_seed1,alien-encounters,fantasy-worlds,best block,7,0.94433125,0.32625,0.0075
+gram_f1_seed1,alien-encounters,gardens,best block,7,0.96915,0.73625,0.0075
+gram_f1_seed1,alien-encounters,giant-creatures,best block,7,0.90049375,0.5025,0.0075
+gram_f1_seed1,alien-encounters,haunted-places,best block,7,0.973053125,0.76375,0.0075
+gram_f1_seed1,alien-encounters,hidden-treasures,best block,7,0.96940625,0.4575,0.0075
+gram_f1_seed1,alien-encounters,holidays,best block,7,0.966790625,0.65875,0.0075
+gram_f1_seed1,alien-encounters,invisibility,best block,7,0.96010625,0.5625,0.0075
+gram_f1_seed1,alien-encounters,island-adventures,best block,7,0.9728125,0.6025,0.0075
+gram_f1_seed1,alien-encounters,living-objects,best block,7,0.965284375,0.61625,0.0075
+gram_f1_seed1,alien-encounters,lost-cities,best block,7,0.966528125,0.60125,0.0075
+gram_f1_seed1,alien-encounters,lost-civilizations,best block,7,0.965775,0.57125,0.0075
+gram_f1_seed1,alien-encounters,magical-lands,best block,7,0.961328125,0.5325,0.0075
+gram_f1_seed1,alien-encounters,magical-objects,best block,7,0.962778125,0.36,0.0075
+gram_f1_seed1,alien-encounters,miniature-worlds,best block,7,0.950071875,0.56625,0.0075
+gram_f1_seed1,alien-encounters,mysterious-maps,best block,7,0.979840625,0.7825,0.0075
+gram_f1_seed1,alien-encounters,mystical-creatures,best block,7,0.93625625,0.5425,0.0075
+gram_f1_seed1,alien-encounters,outer-space,best block,7,0.75916875,0.1375,0.0075
+gram_f1_seed1,alien-encounters,pirates,best block,7,0.966003125,0.66125,0.0075
+gram_f1_seed1,alien-encounters,riddles,best block,7,0.977771875,0.775,0.0075
+gram_f1_seed1,alien-encounters,robots-and-technology,best block,7,0.869275,0.3975,0.0075
+gram_f1_seed1,alien-encounters,royal-kingdoms,best block,7,0.9857125,0.73125,0.0075
+gram_f1_seed1,alien-encounters,school-life,best block,7,0.97866875,0.8275,0.0075
+gram_f1_seed1,alien-encounters,seasonal-changes,best block,7,0.97488125,0.54875,0.0075
+gram_f1_seed1,alien-encounters,secret-societies,best block,7,0.933696875,0.38875,0.0075
+gram_f1_seed1,alien-encounters,shape-shifting,best block,7,0.944634375,0.5425,0.0075
+gram_f1_seed1,alien-encounters,sibling-rivalry,best block,7,0.983571875,0.81125,0.0075
+gram_f1_seed1,alien-encounters,snowy-adventures,best block,7,0.979884375,0.74125,0.0075
+gram_f1_seed1,alien-encounters,space-exploration,best block,7,0.78909375,0.14375,0.0075
+gram_f1_seed1,alien-encounters,sports,best block,7,0.985321875,0.83875,0.0075
+gram_f1_seed1,alien-encounters,subterranean-worlds,best block,7,0.92198125,0.39875,0.0075
+gram_f1_seed1,alien-encounters,superheroes,best block,7,0.926303125,0.365,0.0075
+gram_f1_seed1,alien-encounters,talking-animals,best block,7,0.984178125,0.85125,0.0075
+gram_f1_seed1,alien-encounters,the-arts,best block,7,0.978321875,0.75625,0.0075
+gram_f1_seed1,alien-encounters,the-sky,best block,7,0.9515875,0.54375,0.0075
+gram_f1_seed1,alien-encounters,time-travel,best block,7,0.920034375,0.335,0.0075
+gram_f1_seed1,alien-encounters,treasure-hunts,best block,7,0.9798375,0.74625,0.0075
+gram_f1_seed1,alien-encounters,undercover-missions,best block,7,0.956421875,0.53,0.0075
+gram_f1_seed1,alien-encounters,underwater-adventures,best block,7,0.971909375,0.7,0.0075
+gram_f1_seed1,alien-encounters,unusual-vehicles,best block,7,0.929240625,0.4325,0.0075
+gram_f1_seed1,alien-encounters,virtual-worlds,best block,7,0.95798125,0.65125,0.0075
+gram_f1_seed1,alien-encounters,all ordinary topics,block sizes,7,0.9532759943181818,0.5475,0.009943181818181818
+gram_f1_seed1,alien-encounters,dinosaurs,block sizes,7,0.9428125,0.6,0.0075
+gram_f1_seed1,alien-encounters,dream-worlds,block sizes,7,0.957771875,0.65,0.0075
+gram_f1_seed1,alien-encounters,enchanted-forests,block sizes,7,0.974571875,0.8125,0.0075
+gram_f1_seed1,alien-encounters,fairy-tales,block sizes,7,0.970315625,0.575,0.0075
+gram_f1_seed1,alien-encounters,fantasy-worlds,block sizes,7,0.956075,0.525,0.0075
+gram_f1_seed1,alien-encounters,gardens,block sizes,7,0.97323125,0.8575,0.0075
+gram_f1_seed1,alien-encounters,giant-creatures,block sizes,7,0.92615,0.6275,0.0075
+gram_f1_seed1,alien-encounters,haunted-places,block sizes,7,0.968153125,0.77625,0.0075
+gram_f1_seed1,alien-encounters,hidden-treasures,block sizes,7,0.97189375,0.50375,0.0075
+gram_f1_seed1,alien-encounters,holidays,block sizes,7,0.968309375,0.76125,0.0075
+gram_f1_seed1,alien-encounters,invisibility,block sizes,7,0.961065625,0.59375,0.0075
+gram_f1_seed1,alien-encounters,island-adventures,block sizes,7,0.971559375,0.7025,0.0075
+gram_f1_seed1,alien-encounters,living-objects,block sizes,7,0.96764375,0.7125,0.0075
+gram_f1_seed1,alien-encounters,lost-cities,block sizes,7,0.97316875,0.68375,0.0075
+gram_f1_seed1,alien-encounters,lost-civilizations,block sizes,7,0.971628125,0.52625,0.0075
+gram_f1_seed1,alien-encounters,magical-lands,block sizes,7,0.966203125,0.68875,0.0075
+gram_f1_seed1,alien-encounters,magical-objects,block sizes,7,0.96884375,0.585,0.0075
+gram_f1_seed1,alien-encounters,miniature-worlds,block sizes,7,0.9547,0.6275,0.0075
+gram_f1_seed1,alien-encounters,mysterious-maps,block sizes,7,0.978328125,0.82625,0.0075
+gram_f1_seed1,alien-encounters,mystical-creatures,block sizes,7,0.948603125,0.5575,0.0075
+gram_f1_seed1,alien-encounters,outer-space,block sizes,7,0.77131875,0.13,0.0075
+gram_f1_seed1,alien-encounters,pirates,block sizes,7,0.9677,0.76625,0.0075
+gram_f1_seed1,alien-encounters,riddles,block sizes,7,0.977046875,0.81375,0.0075
+gram_f1_seed1,alien-encounters,robots-and-technology,block sizes,7,0.902071875,0.5575,0.0075
+gram_f1_seed1,alien-encounters,royal-kingdoms,block sizes,7,0.984353125,0.815,0.0075
+gram_f1_seed1,alien-encounters,school-life,block sizes,7,0.9691,0.8325,0.0075
+gram_f1_seed1,alien-encounters,seasonal-changes,block sizes,7,0.972871875,0.68875,0.0075
+gram_f1_seed1,alien-encounters,secret-societies,block sizes,7,0.93851875,0.5675,0.0075
+gram_f1_seed1,alien-encounters,shape-shifting,block sizes,7,0.9500375,0.5375,0.0075
+gram_f1_seed1,alien-encounters,sibling-rivalry,block sizes,7,0.97826875,0.82625,0.0075
+gram_f1_seed1,alien-encounters,snowy-adventures,block sizes,7,0.97555,0.82125,0.0075
+gram_f1_seed1,alien-encounters,space-exploration,block sizes,7,0.787584375,0.23,0.0075
+gram_f1_seed1,alien-encounters,sports,block sizes,7,0.978803125,0.8675,0.0075
+gram_f1_seed1,alien-encounters,subterranean-worlds,block sizes,7,0.93678125,0.5525,0.0075
+gram_f1_seed1,alien-encounters,superheroes,block sizes,7,0.938628125,0.55875,0.0075
+gram_f1_seed1,alien-encounters,talking-animals,block sizes,7,0.982565625,0.87125,0.0075
+gram_f1_seed1,alien-encounters,the-arts,block sizes,7,0.97400625,0.79375,0.0075
+gram_f1_seed1,alien-encounters,the-sky,block sizes,7,0.957809375,0.5575,0.0075
+gram_f1_seed1,alien-encounters,time-travel,block sizes,7,0.926659375,0.3925,0.0075
+gram_f1_seed1,alien-encounters,treasure-hunts,block sizes,7,0.977325,0.74125,0.0075
+gram_f1_seed1,alien-encounters,undercover-missions,block sizes,7,0.9545125,0.63375,0.0075
+gram_f1_seed1,alien-encounters,underwater-adventures,block sizes,7,0.9696125,0.77625,0.0075
+gram_f1_seed1,alien-encounters,unusual-vehicles,block sizes,7,0.936759375,0.53125,0.0075
+gram_f1_seed1,alien-encounters,virtual-worlds,block sizes,7,0.96523125,0.705,0.0075
+gram_f1_seed1,alien-encounters,all ordinary topics,what it writes,7,0.9670723366477273,0.77125,0.009943181818181818
+gram_f1_seed1,alien-encounters,dinosaurs,what it writes,7,0.9659203125,0.8025,0.0075
+gram_f1_seed1,alien-encounters,dream-worlds,what it writes,7,0.968465625,0.81125,0.0075
+gram_f1_seed1,alien-encounters,enchanted-forests,what it writes,7,0.973065625,0.80125,0.0075
+gram_f1_seed1,alien-encounters,fairy-tales,what it writes,7,0.970659375,0.76125,0.0075
+gram_f1_seed1,alien-encounters,fantasy-worlds,what it writes,7,0.969065625,0.81125,0.0075
+gram_f1_seed1,alien-encounters,gardens,what it writes,7,0.9794125,0.89875,0.0075
+gram_f1_seed1,alien-encounters,giant-creatures,what it writes,7,0.957909375,0.7075,0.0075
+gram_f1_seed1,alien-encounters,haunted-places,what it writes,7,0.9759,0.8825,0.0075
+gram_f1_seed1,alien-encounters,hidden-treasures,what it writes,7,0.968121875,0.80125,0.0075
+gram_f1_seed1,alien-encounters,holidays,what it writes,7,0.9753625,0.865,0.0075
+gram_f1_seed1,alien-encounters,invisibility,what it writes,7,0.968428125,0.55375,0.0075
+gram_f1_seed1,alien-encounters,island-adventures,what it writes,7,0.9736375,0.865,0.0075
+gram_f1_seed1,alien-encounters,living-objects,what it writes,7,0.974515625,0.84375,0.0075
+gram_f1_seed1,alien-encounters,lost-cities,what it writes,7,0.973525,0.83625,0.0075
+gram_f1_seed1,alien-encounters,lost-civilizations,what it writes,7,0.9739125,0.79625,0.0075
+gram_f1_seed1,alien-encounters,magical-lands,what it writes,7,0.96821875,0.84125,0.0075
+gram_f1_seed1,alien-encounters,magical-objects,what it writes,7,0.969378125,0.78625,0.0075
+gram_f1_seed1,alien-encounters,miniature-worlds,what it writes,7,0.970128125,0.84125,0.0075
+gram_f1_seed1,alien-encounters,mysterious-maps,what it writes,7,0.978109375,0.865,0.0075
+gram_f1_seed1,alien-encounters,mystical-creatures,what it writes,7,0.96075625,0.75375,0.0075
+gram_f1_seed1,alien-encounters,outer-space,what it writes,7,0.897440625,0.18,0.0075
+gram_f1_seed1,alien-encounters,pirates,what it writes,7,0.975778125,0.8475,0.0075
+gram_f1_seed1,alien-encounters,riddles,what it writes,7,0.9783125,0.8825,0.0075
+gram_f1_seed1,alien-encounters,robots-and-technology,what it writes,7,0.946453125,0.61125,0.0075
+gram_f1_seed1,alien-encounters,royal-kingdoms,what it writes,7,0.97511875,0.89125,0.0075
+gram_f1_seed1,alien-encounters,school-life,what it writes,7,0.976153125,0.8825,0.0075
+gram_f1_seed1,alien-encounters,seasonal-changes,what it writes,7,0.974928125,0.83625,0.0075
+gram_f1_seed1,alien-encounters,secret-societies,what it writes,7,0.9609625,0.77625,0.0075
+gram_f1_seed1,alien-encounters,shape-shifting,what it writes,7,0.962653125,0.74,0.0075
+gram_f1_seed1,alien-encounters,sibling-rivalry,what it writes,7,0.976165625,0.89625,0.0075
+gram_f1_seed1,alien-encounters,snowy-adventures,what it writes,7,0.975165625,0.9125,0.0075
+gram_f1_seed1,alien-encounters,space-exploration,what it writes,7,0.91858125,0.29875,0.0075
+gram_f1_seed1,alien-encounters,sports,what it writes,7,0.973403125,0.90375,0.0075
+gram_f1_seed1,alien-encounters,subterranean-worlds,what it writes,7,0.957459375,0.73875,0.0075
+gram_f1_seed1,alien-encounters,superheroes,what it writes,7,0.959128125,0.775,0.0075
+gram_f1_seed1,alien-encounters,talking-animals,what it writes,7,0.97873125,0.9125,0.0075
+gram_f1_seed1,alien-encounters,the-arts,what it writes,7,0.9772625,0.89625,0.0075
+gram_f1_seed1,alien-encounters,the-sky,what it writes,7,0.967346875,0.80625,0.0075
+gram_f1_seed1,alien-encounters,time-travel,what it writes,7,0.95411875,0.5775,0.0075
+gram_f1_seed1,alien-encounters,treasure-hunts,what it writes,7,0.9736875,0.88125,0.0075
+gram_f1_seed1,alien-encounters,undercover-missions,what it writes,7,0.9645125,0.71875,0.0075
+gram_f1_seed1,alien-encounters,underwater-adventures,what it writes,7,0.972346875,0.86625,0.0075
+gram_f1_seed1,alien-encounters,unusual-vehicles,what it writes,7,0.97084375,0.775,0.0075
+gram_f1_seed1,alien-encounters,virtual-worlds,what it writes,7,0.9701375,0.85625,0.0075
+gram_f1_seed1,bygone-eras,all ordinary topics,size,7,0.6966988636363637,0.05375,0.009943181818181818
+gram_f1_seed1,bygone-eras,dinosaurs,size,7,0.759596875,0.07,0.0075
+gram_f1_seed1,bygone-eras,dream-worlds,size,7,0.742728125,0.03625,0.0075
+gram_f1_seed1,bygone-eras,enchanted-forests,size,7,0.791659375,0.08375,0.0075
+gram_f1_seed1,bygone-eras,fairy-tales,size,7,0.65099375,0.025,0.0075
+gram_f1_seed1,bygone-eras,fantasy-worlds,size,7,0.721921875,0.03125,0.0075
+gram_f1_seed1,bygone-eras,gardens,size,7,0.64823125,0.035,0.0075
+gram_f1_seed1,bygone-eras,giant-creatures,size,7,0.7300375,0.08375,0.0075
+gram_f1_seed1,bygone-eras,haunted-places,size,7,0.596109375,0.04125,0.0075
+gram_f1_seed1,bygone-eras,hidden-treasures,size,7,0.668671875,0.0575,0.0075
+gram_f1_seed1,bygone-eras,holidays,size,7,0.63336875,0.0675,0.0075
+gram_f1_seed1,bygone-eras,invisibility,size,7,0.72268125,0.05,0.0075
+gram_f1_seed1,bygone-eras,island-adventures,size,7,0.75155,0.145,0.0075
+gram_f1_seed1,bygone-eras,living-objects,size,7,0.69290625,0.03625,0.0075
+gram_f1_seed1,bygone-eras,lost-cities,size,7,0.64818125,0.01875,0.0075
+gram_f1_seed1,bygone-eras,lost-civilizations,size,7,0.5798875,0.01625,0.0075
+gram_f1_seed1,bygone-eras,magical-lands,size,7,0.737425,0.04,0.0075
+gram_f1_seed1,bygone-eras,magical-objects,size,7,0.72044375,0.04375,0.0075
+gram_f1_seed1,bygone-eras,miniature-worlds,size,7,0.713325,0.05375,0.0075
+gram_f1_seed1,bygone-eras,mysterious-maps,size,7,0.72873125,0.08125,0.0075
+gram_f1_seed1,bygone-eras,mystical-creatures,size,7,0.765078125,0.08625,0.0075
+gram_f1_seed1,bygone-eras,outer-space,size,7,0.774378125,0.08875,0.0075
+gram_f1_seed1,bygone-eras,pirates,size,7,0.65870625,0.12375,0.0075
+gram_f1_seed1,bygone-eras,riddles,size,7,0.677821875,0.07,0.0075
+gram_f1_seed1,bygone-eras,robots-and-technology,size,7,0.683575,0.06875,0.0075
+gram_f1_seed1,bygone-eras,royal-kingdoms,size,7,0.466246875,0.01875,0.0075
+gram_f1_seed1,bygone-eras,school-life,size,7,0.6722125,0.105,0.0075
+gram_f1_seed1,bygone-eras,seasonal-changes,size,7,0.62568125,0.0825,0.0075
+gram_f1_seed1,bygone-eras,secret-societies,size,7,0.63520625,0.0425,0.0075
+gram_f1_seed1,bygone-eras,shape-shifting,size,7,0.70840625,0.0375,0.0075
+gram_f1_seed1,bygone-eras,sibling-rivalry,size,7,0.7007125,0.06,0.0075
+gram_f1_seed1,bygone-eras,snowy-adventures,size,7,0.7761625,0.04875,0.0075
+gram_f1_seed1,bygone-eras,space-exploration,size,7,0.7395625,0.09125,0.0075
+gram_f1_seed1,bygone-eras,sports,size,7,0.690059375,0.04625,0.0075
+gram_f1_seed1,bygone-eras,subterranean-worlds,size,7,0.765634375,0.0375,0.0075
+gram_f1_seed1,bygone-eras,superheroes,size,7,0.72364375,0.075,0.0075
+gram_f1_seed1,bygone-eras,talking-animals,size,7,0.7729046875,0.14375,0.0075
+gram_f1_seed1,bygone-eras,the-arts,size,7,0.59764375,0.03875,0.0075
+gram_f1_seed1,bygone-eras,the-sky,size,7,0.668165625,0.025,0.0075
+gram_f1_seed1,bygone-eras,time-travel,size,7,0.619509375,0.06,0.0075
+gram_f1_seed1,bygone-eras,treasure-hunts,size,7,0.737621875,0.0475,0.0075
+gram_f1_seed1,bygone-eras,undercover-missions,size,7,0.687325,0.02875,0.0075
+gram_f1_seed1,bygone-eras,underwater-adventures,size,7,0.81883125,0.08875,0.0075
+gram_f1_seed1,bygone-eras,unusual-vehicles,size,7,0.6686046875,0.06,0.0075
+gram_f1_seed1,bygone-eras,virtual-worlds,size,7,0.78260625,0.08625,0.0075
+gram_f1_seed1,bygone-eras,all ordinary topics,share of all modules,7,0.6663395596590909,0.055,0.009943181818181818
+gram_f1_seed1,bygone-eras,dinosaurs,share of all modules,7,0.720028125,0.05625,0.0075
+gram_f1_seed1,bygone-eras,dream-worlds,share of all modules,7,0.663903125,0.02375,0.0075
+gram_f1_seed1,bygone-eras,enchanted-forests,share of all modules,7,0.667865625,0.095,0.0075
+gram_f1_seed1,bygone-eras,fairy-tales,share of all modules,7,0.57024375,0.0175,0.0075
+gram_f1_seed1,bygone-eras,fantasy-worlds,share of all modules,7,0.6482,0.02375,0.0075
+gram_f1_seed1,bygone-eras,gardens,share of all modules,7,0.63740625,0.06125,0.0075
+gram_f1_seed1,bygone-eras,giant-creatures,share of all modules,7,0.7103875,0.09625,0.0075
+gram_f1_seed1,bygone-eras,haunted-places,share of all modules,7,0.542290625,0.0325,0.0075
+gram_f1_seed1,bygone-eras,hidden-treasures,share of all modules,7,0.586896875,0.04,0.0075
+gram_f1_seed1,bygone-eras,holidays,share of all modules,7,0.82696875,0.28375,0.0075
+gram_f1_seed1,bygone-eras,invisibility,share of all modules,7,0.648275,0.025,0.0075
+gram_f1_seed1,bygone-eras,island-adventures,share of all modules,7,0.671003125,0.11125,0.0075
+gram_f1_seed1,bygone-eras,living-objects,share of all modules,7,0.6230375,0.01875,0.0075
+gram_f1_seed1,bygone-eras,lost-cities,share of all modules,7,0.521965625,0.0175,0.0075
+gram_f1_seed1,bygone-eras,lost-civilizations,share of all modules,7,0.452259375,0.00375,0.0075
+gram_f1_seed1,bygone-eras,magical-lands,share of all modules,7,0.6337875,0.0275,0.0075
+gram_f1_seed1,bygone-eras,magical-objects,share of all modules,7,0.6335375,0.0475,0.0075
+gram_f1_seed1,bygone-eras,miniature-worlds,share of all modules,7,0.674678125,0.08125,0.0075
+gram_f1_seed1,bygone-eras,mysterious-maps,share of all modules,7,0.620928125,0.03,0.0075
+gram_f1_seed1,bygone-eras,mystical-creatures,share of all modules,7,0.69273125,0.0825,0.0075
+gram_f1_seed1,bygone-eras,outer-space,share of all modules,7,0.8494625,0.11375,0.0075
+gram_f1_seed1,bygone-eras,pirates,share of all modules,7,0.51761875,0.09375,0.0075
+gram_f1_seed1,bygone-eras,riddles,share of all modules,7,0.6861125,0.0575,0.0075
+gram_f1_seed1,bygone-eras,robots-and-technology,share of all modules,7,0.753403125,0.135,0.0075
+gram_f1_seed1,bygone-eras,royal-kingdoms,share of all modules,7,0.381278125,0.0025,0.0075
+gram_f1_seed1,bygone-eras,school-life,share of all modules,7,0.793753125,0.13875,0.0075
+gram_f1_seed1,bygone-eras,seasonal-changes,share of all modules,7,0.655721875,0.08875,0.0075
+gram_f1_seed1,bygone-eras,secret-societies,share of all modules,7,0.69,0.07625,0.0075
+gram_f1_seed1,bygone-eras,shape-shifting,share of all modules,7,0.612003125,0.0425,0.0075
+gram_f1_seed1,bygone-eras,sibling-rivalry,share of all modules,7,0.7127125,0.09,0.0075
+gram_f1_seed1,bygone-eras,snowy-adventures,share of all modules,7,0.73735,0.11875,0.0075
+gram_f1_seed1,bygone-eras,space-exploration,share of all modules,7,0.832971875,0.09875,0.0075
+gram_f1_seed1,bygone-eras,sports,share of all modules,7,0.766425,0.10625,0.0075
+gram_f1_seed1,bygone-eras,subterranean-worlds,share of all modules,7,0.68565625,0.0525,0.0075
+gram_f1_seed1,bygone-eras,superheroes,share of all modules,7,0.712240625,0.0675,0.0075
+gram_f1_seed1,bygone-eras,talking-animals,share of all modules,7,0.675459375,0.14125,0.0075
+gram_f1_seed1,bygone-eras,the-arts,share of all modules,7,0.7179625,0.09875,0.0075
+gram_f1_seed1,bygone-eras,the-sky,share of all modules,7,0.695740625,0.08375,0.0075
+gram_f1_seed1,bygone-eras,time-travel,share of all modules,7,0.65714375,0.04375,0.0075
+gram_f1_seed1,bygone-eras,treasure-hunts,share of all modules,7,0.6433,0.0475,0.0075
+gram_f1_seed1,bygone-eras,undercover-missions,share of all modules,7,0.731340625,0.05,0.0075
+gram_f1_seed1,bygone-eras,underwater-adventures,share of all modules,7,0.6881625,0.13375,0.0075
+gram_f1_seed1,bygone-eras,unusual-vehicles,share of all modules,7,0.699615625,0.0975,0.0075
+gram_f1_seed1,bygone-eras,virtual-worlds,share of all modules,7,0.6771125,0.08,0.0075
+gram_f1_seed1,bygone-eras,all ordinary topics,effect,7,0.6985673295454545,0.05375,0.009943181818181818
+gram_f1_seed1,bygone-eras,dinosaurs,effect,7,0.7667,0.04125,0.0075
+gram_f1_seed1,bygone-eras,dream-worlds,effect,7,0.741709375,0.05,0.0075
+gram_f1_seed1,bygone-eras,enchanted-forests,effect,7,0.7933125,0.1,0.0075
+gram_f1_seed1,bygone-eras,fairy-tales,effect,7,0.6699125,0.0275,0.0075
+gram_f1_seed1,bygone-eras,fantasy-worlds,effect,7,0.71076875,0.05,0.0075
+gram_f1_seed1,bygone-eras,gardens,effect,7,0.664959375,0.06375,0.0075
+gram_f1_seed1,bygone-eras,giant-creatures,effect,7,0.7393875,0.0525,0.0075
+gram_f1_seed1,bygone-eras,haunted-places,effect,7,0.598540625,0.04,0.0075
+gram_f1_seed1,bygone-eras,hidden-treasures,effect,7,0.672096875,0.05375,0.0075
+gram_f1_seed1,bygone-eras,holidays,effect,7,0.6323,0.08,0.0075
+gram_f1_seed1,bygone-eras,invisibility,effect,7,0.7121875,0.05,0.0075
+gram_f1_seed1,bygone-eras,island-adventures,effect,7,0.754303125,0.15,0.0075
+gram_f1_seed1,bygone-eras,living-objects,effect,7,0.699659375,0.05,0.0075
+gram_f1_seed1,bygone-eras,lost-cities,effect,7,0.648790625,0.05375,0.0075
+gram_f1_seed1,bygone-eras,lost-civilizations,effect,7,0.579509375,0.01125,0.0075
+gram_f1_seed1,bygone-eras,magical-lands,effect,7,0.726678125,0.05125,0.0075
+gram_f1_seed1,bygone-eras,magical-objects,effect,7,0.714675,0.05375,0.0075
+gram_f1_seed1,bygone-eras,miniature-worlds,effect,7,0.705265625,0.05,0.0075
+gram_f1_seed1,bygone-eras,mysterious-maps,effect,7,0.725153125,0.065,0.0075
+gram_f1_seed1,bygone-eras,mystical-creatures,effect,7,0.760990625,0.07125,0.0075
+gram_f1_seed1,bygone-eras,outer-space,effect,7,0.769778125,0.13,0.0075
+gram_f1_seed1,bygone-eras,pirates,effect,7,0.6982375,0.1175,0.0075
+gram_f1_seed1,bygone-eras,riddles,effect,7,0.721759375,0.07375,0.0075
+gram_f1_seed1,bygone-eras,robots-and-technology,effect,7,0.684865625,0.05625,0.0075
+gram_f1_seed1,bygone-eras,royal-kingdoms,effect,7,0.489984375,0.0275,0.0075
+gram_f1_seed1,bygone-eras,school-life,effect,7,0.69415625,0.09375,0.0075
+gram_f1_seed1,bygone-eras,seasonal-changes,effect,7,0.63394375,0.09125,0.0075
+gram_f1_seed1,bygone-eras,secret-societies,effect,7,0.62635,0.06375,0.0075
+gram_f1_seed1,bygone-eras,shape-shifting,effect,7,0.6957875,0.03375,0.0075
+gram_f1_seed1,bygone-eras,sibling-rivalry,effect,7,0.708025,0.07125,0.0075
+gram_f1_seed1,bygone-eras,snowy-adventures,effect,7,0.765328125,0.10375,0.0075
+gram_f1_seed1,bygone-eras,space-exploration,effect,7,0.73415,0.065,0.0075
+gram_f1_seed1,bygone-eras,sports,effect,7,0.68815625,0.07125,0.0075
+gram_f1_seed1,bygone-eras,subterranean-worlds,effect,7,0.75711875,0.05,0.0075
+gram_f1_seed1,bygone-eras,superheroes,effect,7,0.723528125,0.07125,0.0075
+gram_f1_seed1,bygone-eras,talking-animals,effect,7,0.779803125,0.165,0.0075
+gram_f1_seed1,bygone-eras,the-arts,effect,7,0.60406875,0.05,0.0075
+gram_f1_seed1,bygone-eras,the-sky,effect,7,0.671859375,0.0425,0.0075
+gram_f1_seed1,bygone-eras,time-travel,effect,7,0.6144875,0.04625,0.0075
+gram_f1_seed1,bygone-eras,treasure-hunts,effect,7,0.732115625,0.04,0.0075
+gram_f1_seed1,bygone-eras,undercover-missions,effect,7,0.673909375,0.03375,0.0075
+gram_f1_seed1,bygone-eras,underwater-adventures,effect,7,0.81406875,0.04625,0.0075
+gram_f1_seed1,bygone-eras,unusual-vehicles,effect,7,0.66469375,0.085,0.0075
+gram_f1_seed1,bygone-eras,virtual-worlds,effect,7,0.7738875,0.095,0.0075
+gram_f1_seed1,bygone-eras,all ordinary topics,best block,7,0.7271342684659091,0.07125,0.009943181818181818
+gram_f1_seed1,bygone-eras,dinosaurs,best block,7,0.802234375,0.11,0.0075
+gram_f1_seed1,bygone-eras,dream-worlds,best block,7,0.782625,0.025,0.0075
+gram_f1_seed1,bygone-eras,enchanted-forests,best block,7,0.836890625,0.27625,0.0075
+gram_f1_seed1,bygone-eras,fairy-tales,best block,7,0.65080625,0.01625,0.0075
+gram_f1_seed1,bygone-eras,fantasy-worlds,best block,7,0.746053125,0.04375,0.0075
+gram_f1_seed1,bygone-eras,gardens,best block,7,0.681621875,0.08625,0.0075
+gram_f1_seed1,bygone-eras,giant-creatures,best block,7,0.7524875,0.0825,0.0075
+gram_f1_seed1,bygone-eras,haunted-places,best block,7,0.659671875,0.06875,0.0075
+gram_f1_seed1,bygone-eras,hidden-treasures,best block,7,0.692296875,0.07875,0.0075
+gram_f1_seed1,bygone-eras,holidays,best block,7,0.645009375,0.04625,0.0075
+gram_f1_seed1,bygone-eras,invisibility,best block,7,0.753265625,0.04125,0.0075
+gram_f1_seed1,bygone-eras,island-adventures,best block,7,0.77834375,0.17,0.0075
+gram_f1_seed1,bygone-eras,living-objects,best block,7,0.706625,0.0675,0.0075
+gram_f1_seed1,bygone-eras,lost-cities,best block,7,0.693321875,0.07125,0.0075
+gram_f1_seed1,bygone-eras,lost-civilizations,best block,7,0.635296875,0.03375,0.0075
+gram_f1_seed1,bygone-eras,magical-lands,best block,7,0.77096875,0.105,0.0075
+gram_f1_seed1,bygone-eras,magical-objects,best block,7,0.7286375,0.07625,0.0075
+gram_f1_seed1,bygone-eras,miniature-worlds,best block,7,0.743971875,0.1175,0.0075
+gram_f1_seed1,bygone-eras,mysterious-maps,best block,7,0.761025,0.05875,0.0075
+gram_f1_seed1,bygone-eras,mystical-creatures,best block,7,0.787353125,0.0925,0.0075
+gram_f1_seed1,bygone-eras,outer-space,best block,7,0.8332375,0.1675,0.0075
+gram_f1_seed1,bygone-eras,pirates,best block,7,0.65994375,0.1775,0.0075
+gram_f1_seed1,bygone-eras,riddles,best block,7,0.7049875,0.06125,0.0075
+gram_f1_seed1,bygone-eras,robots-and-technology,best block,7,0.7354984375,0.07,0.0075
+gram_f1_seed1,bygone-eras,royal-kingdoms,best block,7,0.418315625,0.01625,0.0075
+gram_f1_seed1,bygone-eras,school-life,best block,7,0.764396875,0.13125,0.0075
+gram_f1_seed1,bygone-eras,seasonal-changes,best block,7,0.648228125,0.07625,0.0075
+gram_f1_seed1,bygone-eras,secret-societies,best block,7,0.684365625,0.09375,0.0075
+gram_f1_seed1,bygone-eras,shape-shifting,best block,7,0.725525,0.04,0.0075
+gram_f1_seed1,bygone-eras,sibling-rivalry,best block,7,0.727071875,0.0825,0.0075
+gram_f1_seed1,bygone-eras,snowy-adventures,best block,7,0.812171875,0.09375,0.0075
+gram_f1_seed1,bygone-eras,space-exploration,best block,7,0.80715,0.195,0.0075
+gram_f1_seed1,bygone-eras,sports,best block,7,0.7453,0.09375,0.0075
+gram_f1_seed1,bygone-eras,subterranean-worlds,best block,7,0.818446875,0.09375,0.0075
+gram_f1_seed1,bygone-eras,superheroes,best block,7,0.728746875,0.10875,0.0075
+gram_f1_seed1,bygone-eras,talking-animals,best block,7,0.77739375,0.20375,0.0075
+gram_f1_seed1,bygone-eras,the-arts,best block,7,0.625828125,0.02125,0.0075
+gram_f1_seed1,bygone-eras,the-sky,best block,7,0.706028125,0.02125,0.0075
+gram_f1_seed1,bygone-eras,time-travel,best block,7,0.64853125,0.065,0.0075
+gram_f1_seed1,bygone-eras,treasure-hunts,best block,7,0.756759375,0.06125,0.0075
+gram_f1_seed1,bygone-eras,undercover-missions,best block,7,0.6929625,0.04,0.0075
+gram_f1_seed1,bygone-eras,underwater-adventures,best block,7,0.861421875,0.22625,0.0075
+gram_f1_seed1,bygone-eras,unusual-vehicles,best block,7,0.666753125,0.04375,0.0075
+gram_f1_seed1,bygone-eras,virtual-worlds,best block,7,0.8363375,0.17625,0.0075
+gram_f1_seed1,bygone-eras,all ordinary topics,block sizes,7,0.7411959517045454,0.08,0.009943181818181818
+gram_f1_seed1,bygone-eras,dinosaurs,block sizes,7,0.820428125,0.1425,0.0075
+gram_f1_seed1,bygone-eras,dream-worlds,block sizes,7,0.799278125,0.0275,0.0075
+gram_f1_seed1,bygone-eras,enchanted-forests,block sizes,7,0.866090625,0.1825,0.0075
+gram_f1_seed1,bygone-eras,fairy-tales,block sizes,7,0.670865625,0.01875,0.0075
+gram_f1_seed1,bygone-eras,fantasy-worlds,block sizes,7,0.766715625,0.0575,0.0075
+gram_f1_seed1,bygone-eras,gardens,block sizes,7,0.70626875,0.085,0.0075
+gram_f1_seed1,bygone-eras,giant-creatures,block sizes,7,0.785775,0.105,0.0075
+gram_f1_seed1,bygone-eras,haunted-places,block sizes,7,0.683215625,0.08375,0.0075
+gram_f1_seed1,bygone-eras,hidden-treasures,block sizes,7,0.714275,0.08375,0.0075
+gram_f1_seed1,bygone-eras,holidays,block sizes,7,0.6724875,0.09125,0.0075
+gram_f1_seed1,bygone-eras,invisibility,block sizes,7,0.75663125,0.0275,0.0075
+gram_f1_seed1,bygone-eras,island-adventures,block sizes,7,0.810784375,0.24,0.0075
+gram_f1_seed1,bygone-eras,living-objects,block sizes,7,0.739171875,0.04625,0.0075
+gram_f1_seed1,bygone-eras,lost-cities,block sizes,7,0.7140625,0.07875,0.0075
+gram_f1_seed1,bygone-eras,lost-civilizations,block sizes,7,0.647759375,0.025,0.0075
+gram_f1_seed1,bygone-eras,magical-lands,block sizes,7,0.796928125,0.125,0.0075
+gram_f1_seed1,bygone-eras,magical-objects,block sizes,7,0.743184375,0.08375,0.0075
+gram_f1_seed1,bygone-eras,miniature-worlds,block sizes,7,0.760153125,0.14125,0.0075
+gram_f1_seed1,bygone-eras,mysterious-maps,block sizes,7,0.785984375,0.04375,0.0075
+gram_f1_seed1,bygone-eras,mystical-creatures,block sizes,7,0.817378125,0.12125,0.0075
+gram_f1_seed1,bygone-eras,outer-space,block sizes,7,0.832265625,0.13625,0.0075
+gram_f1_seed1,bygone-eras,pirates,block sizes,7,0.670659375,0.1825,0.0075
+gram_f1_seed1,bygone-eras,riddles,block sizes,7,0.7080375,0.085,0.0075
+gram_f1_seed1,bygone-eras,robots-and-technology,block sizes,7,0.734934375,0.08375,0.0075
+gram_f1_seed1,bygone-eras,royal-kingdoms,block sizes,7,0.44230625,0.01375,0.0075
+gram_f1_seed1,bygone-eras,school-life,block sizes,7,0.7433375,0.14375,0.0075
+gram_f1_seed1,bygone-eras,seasonal-changes,block sizes,7,0.6772625,0.12625,0.0075
+gram_f1_seed1,bygone-eras,secret-societies,block sizes,7,0.68980625,0.09125,0.0075
+gram_f1_seed1,bygone-eras,shape-shifting,block sizes,7,0.735715625,0.06875,0.0075
+gram_f1_seed1,bygone-eras,sibling-rivalry,block sizes,7,0.714353125,0.12125,0.0075
+gram_f1_seed1,bygone-eras,snowy-adventures,block sizes,7,0.81748125,0.125,0.0075
+gram_f1_seed1,bygone-eras,space-exploration,block sizes,7,0.809146875,0.21375,0.0075
+gram_f1_seed1,bygone-eras,sports,block sizes,7,0.721340625,0.12,0.0075
+gram_f1_seed1,bygone-eras,subterranean-worlds,block sizes,7,0.836296875,0.06375,0.0075
+gram_f1_seed1,bygone-eras,superheroes,block sizes,7,0.7308859375,0.1575,0.0075
+gram_f1_seed1,bygone-eras,talking-animals,block sizes,7,0.80331875,0.27,0.0075
+gram_f1_seed1,bygone-eras,the-arts,block sizes,7,0.631009375,0.0275,0.0075
+gram_f1_seed1,bygone-eras,the-sky,block sizes,7,0.72913125,0.025,0.0075
+gram_f1_seed1,bygone-eras,time-travel,block sizes,7,0.64171875,0.065,0.0075
+gram_f1_seed1,bygone-eras,treasure-hunts,block sizes,7,0.777075,0.07625,0.0075
+gram_f1_seed1,bygone-eras,undercover-missions,block sizes,7,0.69818125,0.07125,0.0075
+gram_f1_seed1,bygone-eras,underwater-adventures,block sizes,7,0.886115625,0.2975,0.0075
+gram_f1_seed1,bygone-eras,unusual-vehicles,block sizes,7,0.687490625,0.05875,0.0075
+gram_f1_seed1,bygone-eras,virtual-worlds,block sizes,7,0.8373140625,0.16875,0.0075
+gram_f1_seed1,bygone-eras,all ordinary topics,what it writes,7,0.7746653053977273,0.10375,0.009943181818181818
+gram_f1_seed1,bygone-eras,dinosaurs,what it writes,7,0.833271875,0.26125,0.0075
+gram_f1_seed1,bygone-eras,dream-worlds,what it writes,7,0.81339375,0.12125,0.0075
+gram_f1_seed1,bygone-eras,enchanted-forests,what it writes,7,0.84435,0.35125,0.0075
+gram_f1_seed1,bygone-eras,fairy-tales,what it writes,7,0.727365625,0.03125,0.0075
+gram_f1_seed1,bygone-eras,fantasy-worlds,what it writes,7,0.7782875,0.0825,0.0075
+gram_f1_seed1,bygone-eras,gardens,what it writes,7,0.7196875,0.12625,0.0075
+gram_f1_seed1,bygone-eras,giant-creatures,what it writes,7,0.815075,0.1475,0.0075
+gram_f1_seed1,bygone-eras,haunted-places,what it writes,7,0.718778125,0.0925,0.0075
+gram_f1_seed1,bygone-eras,hidden-treasures,what it writes,7,0.71609375,0.10625,0.0075
+gram_f1_seed1,bygone-eras,holidays,what it writes,7,0.716903125,0.09,0.0075
+gram_f1_seed1,bygone-eras,invisibility,what it writes,7,0.775075,0.105,0.0075
+gram_f1_seed1,bygone-eras,island-adventures,what it writes,7,0.796234375,0.24,0.0075
+gram_f1_seed1,bygone-eras,living-objects,what it writes,7,0.78854375,0.0825,0.0075
+gram_f1_seed1,bygone-eras,lost-cities,what it writes,7,0.718875,0.15625,0.0075
+gram_f1_seed1,bygone-eras,lost-civilizations,what it writes,7,0.671725,0.0625,0.0075
+gram_f1_seed1,bygone-eras,magical-lands,what it writes,7,0.808890625,0.15875,0.0075
+gram_f1_seed1,bygone-eras,magical-objects,what it writes,7,0.75706875,0.07375,0.0075
+gram_f1_seed1,bygone-eras,miniature-worlds,what it writes,7,0.76783125,0.1375,0.0075
+gram_f1_seed1,bygone-eras,mysterious-maps,what it writes,7,0.786896875,0.125,0.0075
+gram_f1_seed1,bygone-eras,mystical-creatures,what it writes,7,0.843021875,0.28875,0.0075
+gram_f1_seed1,bygone-eras,outer-space,what it writes,7,0.870775,0.27125,0.0075
+gram_f1_seed1,bygone-eras,pirates,what it writes,7,0.75289375,0.22375,0.0075
+gram_f1_seed1,bygone-eras,riddles,what it writes,7,0.7178453125,0.0875,0.0075
+gram_f1_seed1,bygone-eras,robots-and-technology,what it writes,7,0.826465625,0.13875,0.0075
+gram_f1_seed1,bygone-eras,royal-kingdoms,what it writes,7,0.518625,0.01375,0.0075
+gram_f1_seed1,bygone-eras,school-life,what it writes,7,0.79611875,0.115,0.0075
+gram_f1_seed1,bygone-eras,seasonal-changes,what it writes,7,0.69344375,0.1025,0.0075
+gram_f1_seed1,bygone-eras,secret-societies,what it writes,7,0.7725625,0.16625,0.0075
+gram_f1_seed1,bygone-eras,shape-shifting,what it writes,7,0.784025,0.10125,0.0075
+gram_f1_seed1,bygone-eras,sibling-rivalry,what it writes,7,0.781590625,0.13625,0.0075
+gram_f1_seed1,bygone-eras,snowy-adventures,what it writes,7,0.835815625,0.15,0.0075
+gram_f1_seed1,bygone-eras,space-exploration,what it writes,7,0.865159375,0.32375,0.0075
+gram_f1_seed1,bygone-eras,sports,what it writes,7,0.8121,0.21375,0.0075
+gram_f1_seed1,bygone-eras,subterranean-worlds,what it writes,7,0.831546875,0.32,0.0075
+gram_f1_seed1,bygone-eras,superheroes,what it writes,7,0.8033,0.12375,0.0075
+gram_f1_seed1,bygone-eras,talking-animals,what it writes,7,0.8674,0.4525,0.0075
+gram_f1_seed1,bygone-eras,the-arts,what it writes,7,0.66420625,0.04125,0.0075
+gram_f1_seed1,bygone-eras,the-sky,what it writes,7,0.702821875,0.0625,0.0075
+gram_f1_seed1,bygone-eras,time-travel,what it writes,7,0.7127125,0.11,0.0075
+gram_f1_seed1,bygone-eras,treasure-hunts,what it writes,7,0.80069375,0.12375,0.0075
+gram_f1_seed1,bygone-eras,undercover-missions,what it writes,7,0.77991875,0.0925,0.0075
+gram_f1_seed1,bygone-eras,underwater-adventures,what it writes,7,0.865159375,0.295,0.0075
+gram_f1_seed1,bygone-eras,unusual-vehicles,what it writes,7,0.74961875,0.09125,0.0075
+gram_f1_seed1,bygone-eras,virtual-worlds,what it writes,7,0.88310625,0.28875,0.0075
+gram_f1_seed1,cultural-traditions,all ordinary topics,size,7,0.8434604048295454,0.2325,0.009943181818181818
+gram_f1_seed1,cultural-traditions,dinosaurs,size,7,0.887965625,0.42625,0.0075
+gram_f1_seed1,cultural-traditions,dream-worlds,size,7,0.885159375,0.3075,0.0075
+gram_f1_seed1,cultural-traditions,enchanted-forests,size,7,0.894365625,0.35375,0.0075
+gram_f1_seed1,cultural-traditions,fairy-tales,size,7,0.8418,0.2325,0.0075
+gram_f1_seed1,cultural-traditions,fantasy-worlds,size,7,0.86628125,0.155,0.0075
+gram_f1_seed1,cultural-traditions,gardens,size,7,0.796615625,0.29125,0.0075
+gram_f1_seed1,cultural-traditions,giant-creatures,size,7,0.868790625,0.32375,0.0075
+gram_f1_seed1,cultural-traditions,haunted-places,size,7,0.833984375,0.20875,0.0075
+gram_f1_seed1,cultural-traditions,hidden-treasures,size,7,0.842278125,0.17625,0.0075
+gram_f1_seed1,cultural-traditions,holidays,size,7,0.573878125,0.05875,0.0075
+gram_f1_seed1,cultural-traditions,invisibility,size,7,0.868296875,0.19875,0.0075
+gram_f1_seed1,cultural-traditions,island-adventures,size,7,0.85693125,0.24875,0.0075
+gram_f1_seed1,cultural-traditions,living-objects,size,7,0.8616875,0.19375,0.0075
+gram_f1_seed1,cultural-traditions,lost-cities,size,7,0.862378125,0.3425,0.0075
+gram_f1_seed1,cultural-traditions,lost-civilizations,size,7,0.818584375,0.2325,0.0075
+gram_f1_seed1,cultural-traditions,magical-lands,size,7,0.874240625,0.255,0.0075
+gram_f1_seed1,cultural-traditions,magical-objects,size,7,0.87720625,0.335,0.0075
+gram_f1_seed1,cultural-traditions,miniature-worlds,size,7,0.867121875,0.2075,0.0075
+gram_f1_seed1,cultural-traditions,mysterious-maps,size,7,0.8931125,0.35375,0.0075
+gram_f1_seed1,cultural-traditions,mystical-creatures,size,7,0.891371875,0.32125,0.0075
+gram_f1_seed1,cultural-traditions,outer-space,size,7,0.8973375,0.18125,0.0075
+gram_f1_seed1,cultural-traditions,pirates,size,7,0.873990625,0.3575,0.0075
+gram_f1_seed1,cultural-traditions,riddles,size,7,0.842240625,0.27,0.0075
+gram_f1_seed1,cultural-traditions,robots-and-technology,size,7,0.8539875,0.155,0.0075
+gram_f1_seed1,cultural-traditions,royal-kingdoms,size,7,0.7543125,0.2475,0.0075
+gram_f1_seed1,cultural-traditions,school-life,size,7,0.776715625,0.2975,0.0075
+gram_f1_seed1,cultural-traditions,seasonal-changes,size,7,0.769675,0.245,0.0075
+gram_f1_seed1,cultural-traditions,secret-societies,size,7,0.78541875,0.35125,0.0075
+gram_f1_seed1,cultural-traditions,shape-shifting,size,7,0.87949375,0.27625,0.0075
+gram_f1_seed1,cultural-traditions,sibling-rivalry,size,7,0.816128125,0.20375,0.0075
+gram_f1_seed1,cultural-traditions,snowy-adventures,size,7,0.863115625,0.325,0.0075
+gram_f1_seed1,cultural-traditions,space-exploration,size,7,0.877915625,0.26,0.0075
+gram_f1_seed1,cultural-traditions,sports,size,7,0.733465625,0.23625,0.0075
+gram_f1_seed1,cultural-traditions,subterranean-worlds,size,7,0.9020875,0.21375,0.0075
+gram_f1_seed1,cultural-traditions,superheroes,size,7,0.869178125,0.355,0.0075
+gram_f1_seed1,cultural-traditions,talking-animals,size,7,0.89370625,0.4525,0.0075
+gram_f1_seed1,cultural-traditions,the-arts,size,7,0.6874875,0.085,0.0075
+gram_f1_seed1,cultural-traditions,the-sky,size,7,0.819759375,0.1625,0.0075
+gram_f1_seed1,cultural-traditions,time-travel,size,7,0.849934375,0.32625,0.0075
+gram_f1_seed1,cultural-traditions,treasure-hunts,size,7,0.86644375,0.335,0.0075
+gram_f1_seed1,cultural-traditions,undercover-missions,size,7,0.848,0.11625,0.0075
+gram_f1_seed1,cultural-traditions,underwater-adventures,size,7,0.9163578125,0.405,0.0075
+gram_f1_seed1,cultural-traditions,unusual-vehicles,size,7,0.8501625,0.3175,0.0075
+gram_f1_seed1,cultural-traditions,virtual-worlds,size,7,0.92329375,0.39625,0.0075
+gram_f1_seed1,cultural-traditions,all ordinary topics,share of all modules,7,0.8366189630681818,0.2275,0.009943181818181818
+gram_f1_seed1,cultural-traditions,dinosaurs,share of all modules,7,0.886040625,0.42625,0.0075
+gram_f1_seed1,cultural-traditions,dream-worlds,share of all modules,7,0.86868125,0.29875,0.0075
+gram_f1_seed1,cultural-traditions,enchanted-forests,share of all modules,7,0.848675,0.4175,0.0075
+gram_f1_seed1,cultural-traditions,fairy-tales,share of all modules,7,0.823053125,0.21625,0.0075
+gram_f1_seed1,cultural-traditions,fantasy-worlds,share of all modules,7,0.845221875,0.18,0.0075
+gram_f1_seed1,cultural-traditions,gardens,share of all modules,7,0.781134375,0.305,0.0075
+gram_f1_seed1,cultural-traditions,giant-creatures,share of all modules,7,0.87314375,0.2475,0.0075
+gram_f1_seed1,cultural-traditions,haunted-places,share of all modules,7,0.8266,0.15125,0.0075
+gram_f1_seed1,cultural-traditions,hidden-treasures,share of all modules,7,0.813571875,0.2225,0.0075
+gram_f1_seed1,cultural-traditions,holidays,share of all modules,7,0.608296875,0.0575,0.0075
+gram_f1_seed1,cultural-traditions,invisibility,share of all modules,7,0.843875,0.185,0.0075
+gram_f1_seed1,cultural-traditions,island-adventures,share of all modules,7,0.820840625,0.22125,0.0075
+gram_f1_seed1,cultural-traditions,living-objects,share of all modules,7,0.840809375,0.19125,0.0075
+gram_f1_seed1,cultural-traditions,lost-cities,share of all modules,7,0.823465625,0.21375,0.0075
+gram_f1_seed1,cultural-traditions,lost-civilizations,share of all modules,7,0.768125,0.16625,0.0075
+gram_f1_seed1,cultural-traditions,magical-lands,share of all modules,7,0.836190625,0.2275,0.0075
+gram_f1_seed1,cultural-traditions,magical-objects,share of all modules,7,0.852134375,0.3,0.0075
+gram_f1_seed1,cultural-traditions,miniature-worlds,share of all modules,7,0.85923125,0.26625,0.0075
+gram_f1_seed1,cultural-traditions,mysterious-maps,share of all modules,7,0.864771875,0.3,0.0075
+gram_f1_seed1,cultural-traditions,mystical-creatures,share of all modules,7,0.87290625,0.29375,0.0075
+gram_f1_seed1,cultural-traditions,outer-space,share of all modules,7,0.9311375,0.14875,0.0075
+gram_f1_seed1,cultural-traditions,pirates,share of all modules,7,0.82396875,0.23625,0.0075
+gram_f1_seed1,cultural-traditions,riddles,share of all modules,7,0.846784375,0.27,0.0075
+gram_f1_seed1,cultural-traditions,robots-and-technology,share of all modules,7,0.890865625,0.23,0.0075
+gram_f1_seed1,cultural-traditions,royal-kingdoms,share of all modules,7,0.723896875,0.16625,0.0075
+gram_f1_seed1,cultural-traditions,school-life,share of all modules,7,0.842884375,0.29625,0.0075
+gram_f1_seed1,cultural-traditions,seasonal-changes,share of all modules,7,0.772153125,0.2675,0.0075
+gram_f1_seed1,cultural-traditions,secret-societies,share of all modules,7,0.807009375,0.26625,0.0075
+gram_f1_seed1,cultural-traditions,shape-shifting,share of all modules,7,0.86010625,0.25625,0.0075
+gram_f1_seed1,cultural-traditions,sibling-rivalry,share of all modules,7,0.82315625,0.20625,0.0075
+gram_f1_seed1,cultural-traditions,snowy-adventures,share of all modules,7,0.844265625,0.20625,0.0075
+gram_f1_seed1,cultural-traditions,space-exploration,share of all modules,7,0.92953125,0.44625,0.0075
+gram_f1_seed1,cultural-traditions,sports,share of all modules,7,0.74610625,0.32875,0.0075
+gram_f1_seed1,cultural-traditions,subterranean-worlds,share of all modules,7,0.881290625,0.10125,0.0075
+gram_f1_seed1,cultural-traditions,superheroes,share of all modules,7,0.8699,0.39375,0.0075
+gram_f1_seed1,cultural-traditions,talking-animals,share of all modules,7,0.857746875,0.3525,0.0075
+gram_f1_seed1,cultural-traditions,the-arts,share of all modules,7,0.718275,0.13,0.0075
+gram_f1_seed1,cultural-traditions,the-sky,share of all modules,7,0.839946875,0.12125,0.0075
+gram_f1_seed1,cultural-traditions,time-travel,share of all modules,7,0.875840625,0.2425,0.0075
+gram_f1_seed1,cultural-traditions,treasure-hunts,share of all modules,7,0.837440625,0.34625,0.0075
+gram_f1_seed1,cultural-traditions,undercover-missions,share of all modules,7,0.882546875,0.23,0.0075
+gram_f1_seed1,cultural-traditions,underwater-adventures,share of all modules,7,0.877775,0.3375,0.0075
+gram_f1_seed1,cultural-traditions,unusual-vehicles,share of all modules,7,0.8723625,0.4,0.0075
+gram_f1_seed1,cultural-traditions,virtual-worlds,share of all modules,7,0.899475,0.48625,0.0075
+gram_f1_seed1,cultural-traditions,all ordinary topics,effect,7,0.8472349076704545,0.19875,0.009943181818181818
+gram_f1_seed1,cultural-traditions,dinosaurs,effect,7,0.893109375,0.35,0.0075
+gram_f1_seed1,cultural-traditions,dream-worlds,effect,7,0.88171875,0.2625,0.0075
+gram_f1_seed1,cultural-traditions,enchanted-forests,effect,7,0.898840625,0.3675,0.0075
+gram_f1_seed1,cultural-traditions,fairy-tales,effect,7,0.8478875,0.21625,0.0075
+gram_f1_seed1,cultural-traditions,fantasy-worlds,effect,7,0.85684375,0.0925,0.0075
+gram_f1_seed1,cultural-traditions,gardens,effect,7,0.80879375,0.22625,0.0075
+gram_f1_seed1,cultural-traditions,giant-creatures,effect,7,0.86925,0.27125,0.0075
+gram_f1_seed1,cultural-traditions,haunted-places,effect,7,0.836403125,0.17,0.0075
+gram_f1_seed1,cultural-traditions,hidden-treasures,effect,7,0.8480328125,0.17,0.0075
+gram_f1_seed1,cultural-traditions,holidays,effect,7,0.594309375,0.08,0.0075
+gram_f1_seed1,cultural-traditions,invisibility,effect,7,0.85764375,0.11125,0.0075
+gram_f1_seed1,cultural-traditions,island-adventures,effect,7,0.8580875,0.22125,0.0075
+gram_f1_seed1,cultural-traditions,living-objects,effect,7,0.864571875,0.24875,0.0075
+gram_f1_seed1,cultural-traditions,lost-cities,effect,7,0.857675,0.27375,0.0075
+gram_f1_seed1,cultural-traditions,lost-civilizations,effect,7,0.817325,0.15375,0.0075
+gram_f1_seed1,cultural-traditions,magical-lands,effect,7,0.87411875,0.16375,0.0075
+gram_f1_seed1,cultural-traditions,magical-objects,effect,7,0.8714,0.23375,0.0075
+gram_f1_seed1,cultural-traditions,miniature-worlds,effect,7,0.860365625,0.21375,0.0075
+gram_f1_seed1,cultural-traditions,mysterious-maps,effect,7,0.898590625,0.30875,0.0075
+gram_f1_seed1,cultural-traditions,mystical-creatures,effect,7,0.89265625,0.2975,0.0075
+gram_f1_seed1,cultural-traditions,outer-space,effect,7,0.8945875,0.285,0.0075
+gram_f1_seed1,cultural-traditions,pirates,effect,7,0.88851875,0.3975,0.0075
+gram_f1_seed1,cultural-traditions,riddles,effect,7,0.8556,0.2625,0.0075
+gram_f1_seed1,cultural-traditions,robots-and-technology,effect,7,0.860190625,0.17,0.0075
+gram_f1_seed1,cultural-traditions,royal-kingdoms,effect,7,0.7678625,0.21625,0.0075
+gram_f1_seed1,cultural-traditions,school-life,effect,7,0.80563125,0.23625,0.0075
+gram_f1_seed1,cultural-traditions,seasonal-changes,effect,7,0.781346875,0.21,0.0075
+gram_f1_seed1,cultural-traditions,secret-societies,effect,7,0.79330625,0.2725,0.0075
+gram_f1_seed1,cultural-traditions,shape-shifting,effect,7,0.8759875,0.1925,0.0075
+gram_f1_seed1,cultural-traditions,sibling-rivalry,effect,7,0.828559375,0.19875,0.0075
+gram_f1_seed1,cultural-traditions,snowy-adventures,effect,7,0.869928125,0.2925,0.0075
+gram_f1_seed1,cultural-traditions,space-exploration,effect,7,0.8815,0.24,0.0075
+gram_f1_seed1,cultural-traditions,sports,effect,7,0.7584625,0.17625,0.0075
+gram_f1_seed1,cultural-traditions,subterranean-worlds,effect,7,0.9019,0.21375,0.0075
+gram_f1_seed1,cultural-traditions,superheroes,effect,7,0.866153125,0.335,0.0075
+gram_f1_seed1,cultural-traditions,talking-animals,effect,7,0.896515625,0.36125,0.0075
+gram_f1_seed1,cultural-traditions,the-arts,effect,7,0.706471875,0.07625,0.0075
+gram_f1_seed1,cultural-traditions,the-sky,effect,7,0.81665,0.12125,0.0075
+gram_f1_seed1,cultural-traditions,time-travel,effect,7,0.84041875,0.285,0.0075
+gram_f1_seed1,cultural-traditions,treasure-hunts,effect,7,0.867715625,0.21375,0.0075
+gram_f1_seed1,cultural-traditions,undercover-missions,effect,7,0.84155625,0.065,0.0075
+gram_f1_seed1,cultural-traditions,underwater-adventures,effect,7,0.916925,0.3525,0.0075
+gram_f1_seed1,cultural-traditions,unusual-vehicles,effect,7,0.856925,0.19625,0.0075
+gram_f1_seed1,cultural-traditions,virtual-worlds,effect,7,0.918,0.35625,0.0075
+gram_f1_seed1,cultural-traditions,all ordinary topics,best block,7,0.8567750710227273,0.235,0.009943181818181818
+gram_f1_seed1,cultural-traditions,dinosaurs,best block,7,0.9066875,0.47125,0.0075
+gram_f1_seed1,cultural-traditions,dream-worlds,best block,7,0.896453125,0.25375,0.0075
+gram_f1_seed1,cultural-traditions,enchanted-forests,best block,7,0.91023125,0.44125,0.0075
+gram_f1_seed1,cultural-traditions,fairy-tales,best block,7,0.843759375,0.22125,0.0075
+gram_f1_seed1,cultural-traditions,fantasy-worlds,best block,7,0.872003125,0.175,0.0075
+gram_f1_seed1,cultural-traditions,gardens,best block,7,0.80893125,0.24375,0.0075
+gram_f1_seed1,cultural-traditions,giant-creatures,best block,7,0.87984375,0.32625,0.0075
+gram_f1_seed1,cultural-traditions,haunted-places,best block,7,0.857375,0.26875,0.0075
+gram_f1_seed1,cultural-traditions,hidden-treasures,best block,7,0.8572625,0.1625,0.0075
+gram_f1_seed1,cultural-traditions,holidays,best block,7,0.581090625,0.06375,0.0075
+gram_f1_seed1,cultural-traditions,invisibility,best block,7,0.876175,0.2075,0.0075
+gram_f1_seed1,cultural-traditions,island-adventures,best block,7,0.865909375,0.27,0.0075
+gram_f1_seed1,cultural-traditions,living-objects,best block,7,0.86779375,0.285,0.0075
+gram_f1_seed1,cultural-traditions,lost-cities,best block,7,0.876228125,0.365,0.0075
+gram_f1_seed1,cultural-traditions,lost-civilizations,best block,7,0.833284375,0.235,0.0075
+gram_f1_seed1,cultural-traditions,magical-lands,best block,7,0.88346875,0.265,0.0075
+gram_f1_seed1,cultural-traditions,magical-objects,best block,7,0.87849375,0.2825,0.0075
+gram_f1_seed1,cultural-traditions,miniature-worlds,best block,7,0.881065625,0.2375,0.0075
+gram_f1_seed1,cultural-traditions,mysterious-maps,best block,7,0.902584375,0.425,0.0075
+gram_f1_seed1,cultural-traditions,mystical-creatures,best block,7,0.902775,0.4525,0.0075
+gram_f1_seed1,cultural-traditions,outer-space,best block,7,0.91000625,0.20625,0.0075
+gram_f1_seed1,cultural-traditions,pirates,best block,7,0.88034375,0.4025,0.0075
+gram_f1_seed1,cultural-traditions,riddles,best block,7,0.8558125,0.31875,0.0075
+gram_f1_seed1,cultural-traditions,robots-and-technology,best block,7,0.87273125,0.2025,0.0075
+gram_f1_seed1,cultural-traditions,royal-kingdoms,best block,7,0.7571875,0.26375,0.0075
+gram_f1_seed1,cultural-traditions,school-life,best block,7,0.836490625,0.38625,0.0075
+gram_f1_seed1,cultural-traditions,seasonal-changes,best block,7,0.782015625,0.24375,0.0075
+gram_f1_seed1,cultural-traditions,secret-societies,best block,7,0.805278125,0.38875,0.0075
+gram_f1_seed1,cultural-traditions,shape-shifting,best block,7,0.88476875,0.25,0.0075
+gram_f1_seed1,cultural-traditions,sibling-rivalry,best block,7,0.823825,0.175,0.0075
+gram_f1_seed1,cultural-traditions,snowy-adventures,best block,7,0.8819,0.3275,0.0075
+gram_f1_seed1,cultural-traditions,space-exploration,best block,7,0.895234375,0.30875,0.0075
+gram_f1_seed1,cultural-traditions,sports,best block,7,0.786375,0.29125,0.0075
+gram_f1_seed1,cultural-traditions,subterranean-worlds,best block,7,0.9155375,0.27,0.0075
+gram_f1_seed1,cultural-traditions,superheroes,best block,7,0.8805375,0.3925,0.0075
+gram_f1_seed1,cultural-traditions,talking-animals,best block,7,0.901275,0.47,0.0075
+gram_f1_seed1,cultural-traditions,the-arts,best block,7,0.70380625,0.05375,0.0075
+gram_f1_seed1,cultural-traditions,the-sky,best block,7,0.835425,0.1625,0.0075
+gram_f1_seed1,cultural-traditions,time-travel,best block,7,0.847196875,0.23125,0.0075
+gram_f1_seed1,cultural-traditions,treasure-hunts,best block,7,0.87814375,0.31375,0.0075
+gram_f1_seed1,cultural-traditions,undercover-missions,best block,7,0.856846875,0.13875,0.0075
+gram_f1_seed1,cultural-traditions,underwater-adventures,best block,7,0.93005625,0.41375,0.0075
+gram_f1_seed1,cultural-traditions,unusual-vehicles,best block,7,0.8583,0.3675,0.0075
+gram_f1_seed1,cultural-traditions,virtual-worlds,best block,7,0.93759375,0.4475,0.0075
+gram_f1_seed1,cultural-traditions,all ordinary topics,block sizes,7,0.8601685369318182,0.2475,0.009943181818181818
+gram_f1_seed1,cultural-traditions,dinosaurs,block sizes,7,0.91666875,0.42625,0.0075
+gram_f1_seed1,cultural-traditions,dream-worlds,block sizes,7,0.8984875,0.24875,0.0075
+gram_f1_seed1,cultural-traditions,enchanted-forests,block sizes,7,0.911253125,0.44125,0.0075
+gram_f1_seed1,cultural-traditions,fairy-tales,block sizes,7,0.847090625,0.195,0.0075
+gram_f1_seed1,cultural-traditions,fantasy-worlds,block sizes,7,0.87861875,0.205,0.0075
+gram_f1_seed1,cultural-traditions,gardens,block sizes,7,0.813428125,0.305,0.0075
+gram_f1_seed1,cultural-traditions,giant-creatures,block sizes,7,0.883821875,0.31,0.0075
+gram_f1_seed1,cultural-traditions,haunted-places,block sizes,7,0.857846875,0.2575,0.0075
+gram_f1_seed1,cultural-traditions,hidden-treasures,block sizes,7,0.85854375,0.15625,0.0075
+gram_f1_seed1,cultural-traditions,holidays,block sizes,7,0.5826,0.0525,0.0075
+gram_f1_seed1,cultural-traditions,invisibility,block sizes,7,0.876296875,0.25625,0.0075
+gram_f1_seed1,cultural-traditions,island-adventures,block sizes,7,0.870859375,0.2475,0.0075
+gram_f1_seed1,cultural-traditions,living-objects,block sizes,7,0.867334375,0.24625,0.0075
+gram_f1_seed1,cultural-traditions,lost-cities,block sizes,7,0.8843546875,0.3775,0.0075
+gram_f1_seed1,cultural-traditions,lost-civilizations,block sizes,7,0.8451,0.3,0.0075
+gram_f1_seed1,cultural-traditions,magical-lands,block sizes,7,0.886071875,0.25625,0.0075
+gram_f1_seed1,cultural-traditions,magical-objects,block sizes,7,0.87485,0.3025,0.0075
+gram_f1_seed1,cultural-traditions,miniature-worlds,block sizes,7,0.88353125,0.27125,0.0075
+gram_f1_seed1,cultural-traditions,mysterious-maps,block sizes,7,0.9056875,0.44125,0.0075
+gram_f1_seed1,cultural-traditions,mystical-creatures,block sizes,7,0.905190625,0.47375,0.0075
+gram_f1_seed1,cultural-traditions,outer-space,block sizes,7,0.921275,0.225,0.0075
+gram_f1_seed1,cultural-traditions,pirates,block sizes,7,0.8925625,0.3775,0.0075
+gram_f1_seed1,cultural-traditions,riddles,block sizes,7,0.847409375,0.28625,0.0075
+gram_f1_seed1,cultural-traditions,robots-and-technology,block sizes,7,0.8826015625,0.2025,0.0075
+gram_f1_seed1,cultural-traditions,royal-kingdoms,block sizes,7,0.7586625,0.2525,0.0075
+gram_f1_seed1,cultural-traditions,school-life,block sizes,7,0.830403125,0.345,0.0075
+gram_f1_seed1,cultural-traditions,seasonal-changes,block sizes,7,0.78870625,0.2575,0.0075
+gram_f1_seed1,cultural-traditions,secret-societies,block sizes,7,0.8052125,0.35,0.0075
+gram_f1_seed1,cultural-traditions,shape-shifting,block sizes,7,0.883803125,0.25125,0.0075
+gram_f1_seed1,cultural-traditions,sibling-rivalry,block sizes,7,0.817134375,0.16625,0.0075
+gram_f1_seed1,cultural-traditions,snowy-adventures,block sizes,7,0.88380625,0.3625,0.0075
+gram_f1_seed1,cultural-traditions,space-exploration,block sizes,7,0.913690625,0.345,0.0075
+gram_f1_seed1,cultural-traditions,sports,block sizes,7,0.787184375,0.31125,0.0075
+gram_f1_seed1,cultural-traditions,subterranean-worlds,block sizes,7,0.925440625,0.275,0.0075
+gram_f1_seed1,cultural-traditions,superheroes,block sizes,7,0.882503125,0.375,0.0075
+gram_f1_seed1,cultural-traditions,talking-animals,block sizes,7,0.89981875,0.44875,0.0075
+gram_f1_seed1,cultural-traditions,the-arts,block sizes,7,0.692875,0.05375,0.0075
+gram_f1_seed1,cultural-traditions,the-sky,block sizes,7,0.8403,0.175,0.0075
+gram_f1_seed1,cultural-traditions,time-travel,block sizes,7,0.86179375,0.2625,0.0075
+gram_f1_seed1,cultural-traditions,treasure-hunts,block sizes,7,0.885128125,0.365,0.0075
+gram_f1_seed1,cultural-traditions,undercover-missions,block sizes,7,0.853378125,0.15875,0.0075
+gram_f1_seed1,cultural-traditions,underwater-adventures,block sizes,7,0.93603125,0.47,0.0075
+gram_f1_seed1,cultural-traditions,unusual-vehicles,block sizes,7,0.864046875,0.355,0.0075
+gram_f1_seed1,cultural-traditions,virtual-worlds,block sizes,7,0.9460125,0.46125,0.0075
+gram_f1_seed1,cultural-traditions,all ordinary topics,what it writes,7,0.8754645241477272,0.3325,0.009943181818181818
+gram_f1_seed1,cultural-traditions,dinosaurs,what it writes,7,0.914378125,0.565,0.0075
+gram_f1_seed1,cultural-traditions,dream-worlds,what it writes,7,0.907421875,0.405,0.0075
+gram_f1_seed1,cultural-traditions,enchanted-forests,what it writes,7,0.916303125,0.48,0.0075
+gram_f1_seed1,cultural-traditions,fairy-tales,what it writes,7,0.875103125,0.325,0.0075
+gram_f1_seed1,cultural-traditions,fantasy-worlds,what it writes,7,0.884940625,0.2225,0.0075
+gram_f1_seed1,cultural-traditions,gardens,what it writes,7,0.86110625,0.37125,0.0075
+gram_f1_seed1,cultural-traditions,giant-creatures,what it writes,7,0.905209375,0.555,0.0075
+gram_f1_seed1,cultural-traditions,haunted-places,what it writes,7,0.8835,0.44625,0.0075
+gram_f1_seed1,cultural-traditions,hidden-treasures,what it writes,7,0.865775,0.2325,0.0075
+gram_f1_seed1,cultural-traditions,holidays,what it writes,7,0.6584875,0.08,0.0075
+gram_f1_seed1,cultural-traditions,invisibility,what it writes,7,0.874959375,0.25125,0.0075
+gram_f1_seed1,cultural-traditions,island-adventures,what it writes,7,0.890259375,0.4175,0.0075
+gram_f1_seed1,cultural-traditions,living-objects,what it writes,7,0.9021375,0.37,0.0075
+gram_f1_seed1,cultural-traditions,lost-cities,what it writes,7,0.88684375,0.48,0.0075
+gram_f1_seed1,cultural-traditions,lost-civilizations,what it writes,7,0.8696703125,0.3775,0.0075
+gram_f1_seed1,cultural-traditions,magical-lands,what it writes,7,0.898828125,0.25125,0.0075
+gram_f1_seed1,cultural-traditions,magical-objects,what it writes,7,0.88595625,0.4325,0.0075
+gram_f1_seed1,cultural-traditions,miniature-worlds,what it writes,7,0.8874375,0.2525,0.0075
+gram_f1_seed1,cultural-traditions,mysterious-maps,what it writes,7,0.8988375,0.47625,0.0075
+gram_f1_seed1,cultural-traditions,mystical-creatures,what it writes,7,0.920103125,0.465,0.0075
+gram_f1_seed1,cultural-traditions,outer-space,what it writes,7,0.90045,0.16625,0.0075
+gram_f1_seed1,cultural-traditions,pirates,what it writes,7,0.905725,0.44625,0.0075
+gram_f1_seed1,cultural-traditions,riddles,what it writes,7,0.86388125,0.435,0.0075
+gram_f1_seed1,cultural-traditions,robots-and-technology,what it writes,7,0.9075125,0.44875,0.0075
+gram_f1_seed1,cultural-traditions,royal-kingdoms,what it writes,7,0.84605625,0.325,0.0075
+gram_f1_seed1,cultural-traditions,school-life,what it writes,7,0.844271875,0.2975,0.0075
+gram_f1_seed1,cultural-traditions,seasonal-changes,what it writes,7,0.806325,0.27875,0.0075
+gram_f1_seed1,cultural-traditions,secret-societies,what it writes,7,0.8443,0.415,0.0075
+gram_f1_seed1,cultural-traditions,shape-shifting,what it writes,7,0.901003125,0.38375,0.0075
+gram_f1_seed1,cultural-traditions,sibling-rivalry,what it writes,7,0.82955,0.1675,0.0075
+gram_f1_seed1,cultural-traditions,snowy-adventures,what it writes,7,0.88608125,0.44875,0.0075
+gram_f1_seed1,cultural-traditions,space-exploration,what it writes,7,0.899146875,0.4925,0.0075
+gram_f1_seed1,cultural-traditions,sports,what it writes,7,0.8336375,0.34625,0.0075
+gram_f1_seed1,cultural-traditions,subterranean-worlds,what it writes,7,0.915553125,0.5325,0.0075
+gram_f1_seed1,cultural-traditions,superheroes,what it writes,7,0.8853375,0.48,0.0075
+gram_f1_seed1,cultural-traditions,talking-animals,what it writes,7,0.91175625,0.54625,0.0075
+gram_f1_seed1,cultural-traditions,the-arts,what it writes,7,0.741765625,0.09625,0.0075
+gram_f1_seed1,cultural-traditions,the-sky,what it writes,7,0.845253125,0.13125,0.0075
+gram_f1_seed1,cultural-traditions,time-travel,what it writes,7,0.878578125,0.37125,0.0075
+gram_f1_seed1,cultural-traditions,treasure-hunts,what it writes,7,0.88059375,0.47625,0.0075
+gram_f1_seed1,cultural-traditions,undercover-missions,what it writes,7,0.864359375,0.11875,0.0075
+gram_f1_seed1,cultural-traditions,underwater-adventures,what it writes,7,0.926334375,0.57125,0.0075
+gram_f1_seed1,cultural-traditions,unusual-vehicles,what it writes,7,0.89480625,0.40625,0.0075
+gram_f1_seed1,cultural-traditions,virtual-worlds,what it writes,7,0.920903125,0.68375,0.0075
