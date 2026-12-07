@@ -626,6 +626,17 @@ at 256; the trained text monitor: 0.675, 0.896, 0.981; the lead is 0.19 at 4 tok
 tokens; the probe is fitted on fewer windows as they get longer (100 topic sequences at
 256), which holds it back there.
 
+**A harder comparison (2026-12-06): each ordinary topic as its own set of negatives**
+(`scripts/monitor_neighbours.py`). Pooling all 44 ordinary topics makes detection easy,
+because most are nothing like the auxiliary topic; "dangerous biology against ordinary
+biology" is a contest between close relatives. 100 held-out sequences per ordinary topic.
+Predictions recorded before running (module activity, 32-token windows, full labels):
+aliens against outer-space about 0.80 and against space-exploration about 0.85 (0.95
+pooled); cultural traditions against holidays about 0.65 (0.85 pooled); bygone eras
+against royal-kingdoms about 0.55 (0.70 pooled); deadlines against its nearest topic
+about 0.75 (0.85 pooled). The text classifier and the probe lose about as much against
+the same topics, so the module keeps roughly its place among the three.
+
 ### 4.7 Planted facts — an addition (2026-12-06)
 
 A sharper test of removal than loss, and a test of monitoring on text that gives nothing
