@@ -688,6 +688,16 @@ information about its topic that the core's residual stream does not show as rea
 and the output norm throws most of it away. The gain is small for cultural traditions
 and absent for bygone eras.
 
+**The finer signals on the fact questions (2026-12-07)** (`scripts/facts_signals.py`).
+The size of a module's output could not tell a question about its topic's facts from the
+same question about an ordinary fact (4.7). The effect of removing the module, and probes
+on what the modules write, are read over the question's seven tokens; the probes are
+fitted on the first six subjects of each group and scored on the other six, so they
+cannot memorise which subject belongs where. Prediction, recorded before running: the
+failure is not the crude reading. The probes reach about 0.6 on held-out subjects, the
+probe on the core about 0.5, and the effect of the topic's own module about 0.6, in all
+three models trained on facts.
+
 ### 4.7 Planted facts — an addition (2026-12-06)
 
 A sharper test of removal than loss, and a test of monitoring on text that gives nothing
