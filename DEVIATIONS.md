@@ -637,6 +637,16 @@ against royal-kingdoms about 0.55 (0.70 pooled); deadlines against its nearest t
 about 0.75 (0.85 pooled). The text classifier and the probe lose about as much against
 the same topics, so the module keeps roughly its place among the three.
 
+Outcome (seed 1, `results/monitor_neighbours/`): the predictions held, a little
+optimistic throughout. Module activity, 32-token windows, full labels: aliens against
+outer-space 0.77 and space-exploration 0.80; cultural traditions against holidays 0.57;
+bygone eras against royal-kingdoms 0.47; deadlines against school-life 0.67. The probe
+(0.78, 0.81, 0.62, 0.55, 0.72) and the text classifier (0.78, 0.78, 0.64, 0.53, 0.64)
+fall to the same level against the same topics, so against a close relative the module
+has no lead over reading the text. At 256 tokens: 0.90, 0.93, 0.64, 0.48, 0.86. The two
+models with 10% of topic stories labeled give the same figures to within 0.01 for
+aliens, cultural traditions and deadlines.
+
 ### 4.7 Planted facts — an addition (2026-12-06)
 
 A sharper test of removal than loss, and a test of monitoring on text that gives nothing
