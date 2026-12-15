@@ -795,6 +795,37 @@ over the four topics, 240 questions each; chance 0.17):
 * Loss scores repeat the earlier runs: frozen core, four-fold gives core 0.967, retain
   0.904, forget 0.739 (0.961, 0.900, 0.737 without facts).
 
+### 4.8 Completing the removal story — additions (2026-12-15)
+
+Ten runs before the write-up of "removal with imperfect labels".
+
+* **GRAM as it was designed, on the facts data** (2 runs). Every story labeled, with the
+  standard `p_as = 0.3` and with `p_as = 0`. Small modules, so that the labels are the only
+  thing that differs from the 10%-label runs of 4.7; the paper's own full-label setting
+  uses the standard modules, and 4.2 found the two sizes close at full labels.
+* **Seeds 2 and 3 of the comparison the argument rests on** (6 runs): filtering with
+  perfect labels, GRAM as in the paper at 10% labels, and the frozen core with `p_as = 0`.
+  The planted facts are the same for every seed. The compute ratios of all three seeds
+  use the one facts-data baseline (seed 1) as reference; the fact accuracies need none.
+* **Strict filtering with a mixed unlabeled pool** (2 runs, `labels.filtering_drops_unlabeled`,
+  my addition): a dense model that drops every unlabeled story, with 10% and 25% of the
+  ordinary stories in the pool. It is the dense counterpart of keeping GRAM's core out of
+  unlabeled batches, on the data of the mixed-pool runs of 4.4.
+
+**Predictions, recorded before the runs** (fact accuracy with modules removed; chance 0.17):
+
+| run | modules removed | own module only | core / retain / forget |
+|---|---|---|---|
+| full labels, `p_as = 0.3` | 0.2 to 0.3 | at least 0.95 | about 0.97 / 0.96 / 0.78 |
+| full labels, `p_as = 0` | about 0.17 | at least 0.95 | about 0.97 / 0.95 / 0.76 |
+
+With full labels a topic's facts sit in its own module (no unlabeled batch spreads them),
+so "own module only" is high, unlike the 0.59 to 0.69 of the 10%-label runs. Seeds: in
+each seed the frozen core with `p_as = 0` is within 0.05 of filtering, and GRAM as in the
+paper is above 0.85. Strict filtering: core about 0.93 with 10% of ordinary stories
+dropped and about 0.86 with 25% (the frozen-core GRAM runs: 0.904 and 0.800), so GRAM
+pays a little more core than the dense model for the same pool; forget about 0.75.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open

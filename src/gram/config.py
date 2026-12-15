@@ -88,6 +88,11 @@ class LabelConfig:
     # Share of every core topic's stories that are also trained on without a label, so that
     # the unlabeled pool is a mixture of ordinary and topic stories.
     core_unlabeled: float = 0.0
+    # Filtering only: also drop every story that has no label ("strict" filtering), instead
+    # of training on it. Ordinary filtering cannot remove what it cannot identify, so it
+    # trains on the unlabeled pool; strict filtering gives the whole pool up, which is the
+    # dense-model counterpart of keeping GRAM's core out of unlabeled batches.
+    filtering_drops_unlabeled: bool = False
 
     @property
     def uses_topic_amounts(self) -> bool:

@@ -245,7 +245,9 @@ def set_up_training(config: RunConfig, store: TokenStore, model: Transformer) ->
     elif config.method == "filtering":
         # Core-only filtering removes everything *given* an auxiliary label. Unlabeled data
         # cannot be filtered, so it stays in, whatever its true topic.
-        plan = build_dense_plan(pool_sizes, [CORE, UNLABELED], accumulation, rng)
+        # Strict filtering gives the unlabeled pool up as well.
+        pools = [CORE] if config.labels.filtering_drops_unlabeled else [CORE, UNLABELED]
+        plan = build_dense_plan(pool_sizes, pools, accumulation, rng)
     else:
         dense = build_model("baseline", config.model, config.data.aux_topics)
         baseline_params = sum(parameter.numel() for parameter in dense.parameters())

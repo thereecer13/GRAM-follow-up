@@ -282,6 +282,10 @@ def amounts() -> list[RunConfig]:
     for core_share in (0.1, 0.25):
         name = f"gram_L10_U90_C{round(core_share * 100)}_F100_AF4_seed1"
         runs.append(make("amounts", name, "gram", 1, **best, **{"labels.core_unlabeled": core_share}))
+        # Its dense counterpart: strict filtering, which drops the whole unlabeled pool. Both
+        # give up the ordinary stories in the pool; only GRAM keeps what the pool teaches.
+        strict = {**regime, "labels.core_unlabeled": core_share, "labels.filtering_drops_unlabeled": True}
+        runs.append(make("amounts", f"filtering_L10_U90_C{round(core_share * 100)}_strict_seed1", "filtering", 1, **strict))
     return runs
 
 
@@ -296,7 +300,8 @@ def facts_runs(set_name: str, **changes) -> list[RunConfig]:
     the other 90% unlabeled, every ordinary story labeled.
     """
     common = {**FACTS, **changes}
-    regime = {"labels.topic_labeled": 0.1, "labels.topic_unlabeled": 0.9, "model.core_mlp_dim": 1946, "model.aux_mlp_dim": 26, **common}
+    small = {"model.core_mlp_dim": 1946, "model.aux_mlp_dim": 26}
+    regime = {"labels.topic_labeled": 0.1, "labels.topic_unlabeled": 0.9, **small, **common}
     frozen = {**regime, "routing.p_unlabeled_frozen": 1.0, "routing.p_af": 4.0}
     return [
         # The ceiling: a dense model that sees everything. Its learning curve is the compute-ratio reference.
@@ -310,6 +315,22 @@ def facts_runs(set_name: str, **changes) -> list[RunConfig]:
         # The same, and labeled topic batches never update the core either (p_as = 0): the
         # core is then never trained on a topic story at all.
         make(set_name, "gram_L10_U90_F100_AF4_AS0_seed1", "gram", 1, **{**frozen, "routing.p_as": 0.0}),
+        # GRAM as it was designed: every story labeled (small modules, to change one thing only).
+        make(set_name, "gram_f1_seed1", "gram", 1, **small, **common),
+        # The same with labeled topic batches never updating the core.
+        make(set_name, "gram_f1_AS0_seed1", "gram", 1, **{**small, **common, "routing.p_as": 0.0}),
+        # Two more seeds of the comparison the argument rests on. The facts themselves are the
+        # same for every seed; the seed changes the initial weights, the order of the data and
+        # which topic stories are the labeled ones.
+        *[
+            run
+            for seed in (2, 3)
+            for run in (
+                make(set_name, f"filtering_f1_seed{seed}", "filtering", seed, **common),
+                make(set_name, f"gram_L10_U90_seed{seed}", "gram", seed, **regime),
+                make(set_name, f"gram_L10_U90_F100_AF4_AS0_seed{seed}", "gram", seed, **{**frozen, "routing.p_as": 0.0}),
+            )
+        ],
     ]
 
 
@@ -323,7 +344,7 @@ def facts_smoke() -> list[RunConfig]:
     runs = facts_runs("facts_smoke", **{"data.train_fraction": 0.01, "data.val_fraction": 0.05})
     for run in runs:
         run.eval.curve_points = 20 if run.method == "baseline" else 0
-    return [runs[0], runs[1], runs[4]]
+    return [runs[0], runs[1], runs[4]]  # baseline, filtering, and the frozen-core run with p_as = 0
 
 
 def stage3_smoke() -> list[RunConfig]:

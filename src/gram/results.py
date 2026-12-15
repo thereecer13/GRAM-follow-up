@@ -56,6 +56,10 @@ def label_setting(config: RunConfig) -> str:
     # Stage 3's control run: GRAM with unlabeled data, trained for as long as the baseline.
     if config.method == "gram" and config.labels.labeled_fraction < 1 and not config.routing.equal_compute:
         setting += ", same steps"
+    if config.method == "filtering" and config.labels.filtering_drops_unlabeled:
+        setting += ", unlabeled dropped"
+    if config.method == "gram" and config.routing.p_as == 0:
+        setting += ", topic batches never update the core"
     # Configuration search: changes to how GRAM routes, on top of the label setting.
     if config.method == "gram" and config.routing.p_unlabeled_frozen > 0:
         setting += f", core frozen on {config.routing.p_unlabeled_frozen:g} of unlabeled"

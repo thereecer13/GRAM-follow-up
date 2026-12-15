@@ -396,3 +396,21 @@ def test_bfloat16_run_checkpoints_resumes_and_re_evaluates_exactly(workspace):
     assert metrics.loss.iloc[-20:].mean() < metrics.loss.iloc[:20].mean() - 0.5, "the bfloat16 model learns"
     probes = pd.read_parquet(straight.run_dir / "probes" / "gradient_probes.parquet")
     assert np.isfinite(probes.relative_grad_norm_a).all() and (probes.relative_grad_norm_a > 0).all()
+
+
+def test_strict_filtering_trains_on_no_unlabeled_story(workspace):
+    """With filtering_drops_unlabeled, filtering uses the labeled ordinary stories only."""
+    from gram.data import TokenStore
+    from gram.model import build_model
+    from gram.train import set_up_training
+
+    store = TokenStore(workspace / "store")
+    found = {}
+    for strict in (False, True):
+        config = config_for(workspace, f"strict_{strict}", "filtering", labels__topic_labeled=0.4, labels__topic_unlabeled=0.5,
+                            labels__core_unlabeled=0.25, labels__filtering_drops_unlabeled=strict)
+        setup = set_up_training(config, store, build_model("filtering", config.model, config.data.aux_topics))
+        found[strict] = {rule.pool for rule in setup.plan.rules}, setup.total_steps
+    assert found[False][0] == {CORE, UNLABELED}
+    assert found[True][0] == {CORE}
+    assert found[True][1] < found[False][1]

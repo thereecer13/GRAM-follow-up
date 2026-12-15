@@ -22,6 +22,7 @@ labels:
   topic_unlabeled: 0.0
   topic_unlabeled_as: unlabeled
   core_unlabeled: 0.0
+  filtering_drops_unlabeled: false
 model:
   vocab_size: 4096
   context_length: 256
