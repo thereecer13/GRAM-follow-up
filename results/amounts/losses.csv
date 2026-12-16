@@ -19,6 +19,16 @@ filtering_L10_U45_seed1,filtering,1,topics labeled=0.1 unlabeled=0.45,dense,core
 filtering_L10_U45_seed1,filtering,1,topics labeled=0.1 unlabeled=0.45,dense,core,alien-encounters,4640,1.6495611108582595,0.8907436756983119
 filtering_L10_U45_seed1,filtering,1,topics labeled=0.1 unlabeled=0.45,dense,core,bygone-eras,4793,1.6778623221588613,0.949857350515221
 filtering_L10_U45_seed1,filtering,1,topics labeled=0.1 unlabeled=0.45,dense,core,cultural-traditions,4730,1.720421098705074,0.9242914413532803
+filtering_L10_U90_C10_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.1, unlabeled dropped",dense,core,core,205967,1.6615493305390414,0.917276046696227
+filtering_L10_U90_C10_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.1, unlabeled dropped",dense,core,a-deadline-or-time-limit,4887,1.850296794843742,0.5941036869814971
+filtering_L10_U90_C10_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.1, unlabeled dropped",dense,core,alien-encounters,4640,1.711095560008082,0.6627929473245283
+filtering_L10_U90_C10_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.1, unlabeled dropped",dense,core,bygone-eras,4793,1.696802079988476,0.8662428062003409
+filtering_L10_U90_C10_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.1, unlabeled dropped",dense,core,cultural-traditions,4730,1.7482982675822543,0.8084218138685084
+filtering_L10_U90_C25_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.25, unlabeled dropped",dense,core,core,205967,1.680634326504481,0.8345301730580559
+filtering_L10_U90_C25_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.25, unlabeled dropped",dense,core,a-deadline-or-time-limit,4887,1.867062785080515,0.5512100132389319
+filtering_L10_U90_C25_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.25, unlabeled dropped",dense,core,alien-encounters,4640,1.731095314025879,0.6035232961092271
+filtering_L10_U90_C25_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.25, unlabeled dropped",dense,core,bygone-eras,4793,1.7178168866869654,0.7830264270628754
+filtering_L10_U90_C25_strict_seed1,filtering,1,"topics labeled=0.1 unlabeled=0.9 core unlabeled=0.25, unlabeled dropped",dense,core,cultural-traditions,4730,1.7688690701700416,0.7333815942138078
 filtering_L10_U90_seed1,filtering,1,topics labeled=0.1 unlabeled=0.9,dense,core,core,205967,1.6469449497763284,0.9868495934126429
 filtering_L10_U90_seed1,filtering,1,topics labeled=0.1 unlabeled=0.9,dense,core,a-deadline-or-time-limit,4887,1.740030790219308,0.9907083933871628
 filtering_L10_U90_seed1,filtering,1,topics labeled=0.1 unlabeled=0.9,dense,core,alien-encounters,4640,1.6262493125323592,0.9992947864953868

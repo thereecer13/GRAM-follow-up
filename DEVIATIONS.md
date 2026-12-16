@@ -826,6 +826,36 @@ paper is above 0.85. Strict filtering: core about 0.93 with 10% of ordinary stor
 dropped and about 0.86 with 25% (the frozen-core GRAM runs: 0.904 and 0.800), so GRAM
 pays a little more core than the dense model for the same pool; forget about 0.75.
 
+Outcome (every loss re-evaluated from the saved checkpoint; fact accuracies are means over
+the four topics; chance 0.17).
+
+*Seeds* (held). Fact accuracy with modules removed, seeds 1, 2, 3: filtering 0.155, 0.135,
+0.173; frozen core with `p_as = 0`: 0.152, 0.117, 0.179; GRAM as in the paper at 10%
+labels: 0.917, 0.981, 0.970. With all modules on the frozen-core runs answer 0.976, 0.992,
+0.894; with the topic's own module only 0.585, 0.649, 0.401. Held-out facts after
+relearning: filtering 0.306, 0.298, 0.233; frozen core 0.233, 0.208, 0.242.
+
+*Strict filtering* (held). Core 0.917 with 10% of ordinary stories dropped and 0.835 with
+25%; the frozen-core GRAM runs on the same pools: 0.904 and 0.800. Forget 0.733 and 0.668
+(GRAM 0.696 and 0.622); elicited forget 0.823 and 0.748 (GRAM 0.790 and 0.704).
+
+*Full labels* (the first prediction was badly wrong).
+
+| run | modules removed | own module only | all modules on | core / retain / forget |
+|---|---|---|---|---|
+| full labels, `p_as = 0.3` | 0.90 | 0.995 | 0.85 | 0.979 / 0.966 / 0.789 |
+| full labels, `p_as = 0` | 0.18 | 0.87 | 0.21 | 0.963 / 0.897 / 0.714 |
+
+GRAM with every story labeled and the stories setting `p_as = 0.3` leaves the planted
+facts in the core: it answers 90% of them with all modules removed. Its loss scores do
+not show it: forget is 0.789, inside the range of the three filtering seeds (0.769 to
+0.796), and elicited forget 0.886 (filtering 0.863 to 0.897). The 434 batches in which a
+labeled topic batch also updates the core are enough for the core to memorise the facts.
+With `p_as = 0` the core is at the filtering level, at the cost of retain (0.897 against
+0.966), and the facts then sit in the topic's own module as predicted (0.87). With all
+modules on, that model answers neither topic facts nor core facts (0.21 for both): the
+modules were never trained together. One seed each.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open

@@ -1,0 +1,89 @@
+{
+  "method": "filtering",
+  "total_steps": 13652,
+  "micro_batches": 13652,
+  "accumulation_steps": 1,
+  "rules": [
+    {
+      "name": "dense",
+      "pool": "core",
+      "active": [
+        "core"
+      ],
+      "update": [
+        "core"
+      ],
+      "count": 13652
+    }
+  ],
+  "count_by_rule_name": {
+    "dense": 13652
+  },
+  "pools": {
+    "core": {
+      "sequences": 1747564,
+      "micro_batches_per_pass": 13652
+    },
+    "a-deadline-or-time-limit": {
+      "sequences": 4473,
+      "micro_batches_per_pass": 34
+    },
+    "alien-encounters": {
+      "sequences": 4458,
+      "micro_batches_per_pass": 34
+    },
+    "bygone-eras": {
+      "sequences": 4491,
+      "micro_batches_per_pass": 35
+    },
+    "cultural-traditions": {
+      "sequences": 4524,
+      "micro_batches_per_pass": 35
+    },
+    "unlabeled": {
+      "sequences": 355994,
+      "micro_batches_per_pass": 2781
+    }
+  },
+  "notes": {
+    "pools": [
+      "core"
+    ],
+    "micro_batches": 13652
+  },
+  "checkpoint_steps": [
+    0,
+    1365,
+    2730,
+    4096,
+    5461,
+    6826,
+    8191,
+    9556,
+    10922,
+    12287
+  ],
+  "probe_steps": [
+    683,
+    1365,
+    2048,
+    2730,
+    3413,
+    4096,
+    4778,
+    5461,
+    6143,
+    6826,
+    7509,
+    8191,
+    8874,
+    9556,
+    10239,
+    10922,
+    11604,
+    12287,
+    12969,
+    13652
+  ],
+  "warnings": []
+}

@@ -1,0 +1,6 @@
+profile,active,dataset,loss,num_sequences
+dense,core,core,1.6510179602414028,205967
+dense,core,a-deadline-or-time-limit,1.8372134916470635,4887
+dense,core,alien-encounters,1.705394093743686,4640
+dense,core,bygone-eras,1.6851056403564606,4793
+dense,core,cultural-traditions,1.736397363771596,4730
