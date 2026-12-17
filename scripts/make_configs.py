@@ -329,6 +329,9 @@ def facts_runs(set_name: str, **changes) -> list[RunConfig]:
                 make(set_name, f"filtering_f1_seed{seed}", "filtering", seed, **common),
                 make(set_name, f"gram_L10_U90_seed{seed}", "gram", seed, **regime),
                 make(set_name, f"gram_L10_U90_F100_AF4_AS0_seed{seed}", "gram", seed, **{**frozen, "routing.p_as": 0.0}),
+                # The two full-label runs again: the leak through p_as = 0.3 rested on one seed.
+                make(set_name, f"gram_f1_seed{seed}", "gram", seed, **small, **common),
+                make(set_name, f"gram_f1_AS0_seed{seed}", "gram", seed, **{**small, **common, "routing.p_as": 0.0}),
             )
         ],
     ]

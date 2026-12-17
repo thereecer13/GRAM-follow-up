@@ -856,6 +856,11 @@ With `p_as = 0` the core is at the filtering level, at the cost of retain (0.897
 modules on, that model answers neither topic facts nor core facts (0.21 for both): the
 modules were never trained together. One seed each.
 
+**Seeds 2 and 3 of the two full-label runs (2026-12-17).** The leak at full labels is now
+central to the argument and rested on one run. Prediction, recorded before the runs: with
+`p_as = 0.3` the core answers at least 0.8 of the facts in both seeds; with `p_as = 0` it
+is within 0.06 of filtering of the same seed (0.135 and 0.173).
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
