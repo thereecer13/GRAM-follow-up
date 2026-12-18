@@ -36,3 +36,7 @@ back empty, and the runner cannot fetch new commits, so a pushed fix is never pi
 (seen on 2026-12-06). Nothing can be deleted through a job in that state. Start a new pod
 whose start command removes what is to be deleted *before* anything else, and have it
 print `du -sh runs/* data/*` into `boot.log`. A finished run takes about 1.5 to 1.8 GB.
+
+Most of a run's size is its ten mid-training checkpoints (`step_*.pt`, about 150 MB each).
+Deleting those for finished runs and keeping `final.pt` took the volume from about 96 GB to
+16 GB on 2026-12-18.

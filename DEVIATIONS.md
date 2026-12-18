@@ -871,6 +871,14 @@ initialisation, which the brief did not ask for explicitly but which analysis us
 wants. Each holds every parameter, every group's optimizer state, and the parameter names
 of each group. A twelfth, rolling checkpoint exists only while a run is in progress.
 
+**Intermediate checkpoints deleted (2026-12-18, decided by Reece).** The ten evenly
+spaced mid-training checkpoints of each run made up about 80 of the 100 GB on the
+training volume and filled it twice, stopping runs. No analysis had used them. They were
+deleted for every finished run; each run's final checkpoint is kept, and every reported
+number comes from it. A mid-training state can now only be recovered by retraining.
+Runs deleted outright earlier, with their result tables kept in the repository: the smoke
+sets, and the two Stage 2 sets (`code_exact`, `paper_exact`).
+
 ### 5.2 Split manifest and batch log
 `manifest.parquet` has one row per training story: id (row in the Hugging Face dataset),
 true topic, true label, given label (or `unlabeled`), seed, and the rows of the sequence
