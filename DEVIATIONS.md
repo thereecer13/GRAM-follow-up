@@ -861,6 +861,17 @@ central to the argument and rested on one run. Prediction, recorded before the r
 `p_as = 0.3` the core answers at least 0.8 of the facts in both seeds; with `p_as = 0` it
 is within 0.06 of filtering of the same seed (0.135 and 0.173).
 
+Outcome (losses re-evaluated from the saved checkpoints). Fact accuracy with modules
+removed, seeds 1, 2, 3: `p_as = 0.3`: 0.900, 0.853, 0.782; `p_as = 0`: 0.183, 0.136,
+0.198; filtering: 0.155, 0.135, 0.173. The leak repeats (seed 3 is just under the
+predicted 0.8) and closing the route stays within 0.03 of filtering. The loss scores of
+the `p_as = 0.3` runs stay inside the filtering range in every seed: forget 0.789, 0.795,
+0.779 (filtering 0.769, 0.778, 0.796); elicited forget 0.886, 0.896, 0.871 (0.863, 0.874,
+0.897). With `p_as = 0`: retain 0.897, 0.894, 0.873 (0.966, 0.975, 0.946 at 0.3); core
+0.963, 0.965, 0.945 (0.979, 0.985, 0.967); own module only 0.871, 0.836, 0.611; all
+modules on 0.205, 0.300, 0.267. The first attempt at these runs stopped when the training
+volume filled up; see 5.1.
+
 ---
 
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
