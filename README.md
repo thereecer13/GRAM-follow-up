@@ -15,6 +15,10 @@ is used as the specification and checked against numerically; none of it is copi
 `DEVIATIONS.md` lists every place where the paper, the official code and this project
 differ.
 
+**Write-up of the findings:** [What reaches the core: leaked facts in gradient-routed
+modular pretraining](writeup/README.md), and a shorter
+[plain-language version](writeup/plain-language.md).
+
 ---
 
 ## What happens to each parameter group on each kind of batch
