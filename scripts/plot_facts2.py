@@ -70,9 +70,10 @@ def main() -> None:
     axes[0].invert_yaxis()
     axes[0].annotate("chance", (CHANCE, len(models) - 0.45), textcoords="offset points", xytext=(4, 0), fontsize=8.5, color=MUTED, va="center")
     figure.suptitle("What the core answers with the modules removed", x=0.01, ha="left", fontsize=13, color=TEXT)
-    figure.text(0.01, 0.01, "Bar: the right answer is the most likely of the six possible answers.  Black mark: the model says it outright "
-                "(most likely of all 4,096 tokens).  One seed; mean of four topics.", fontsize=8.5, color=MUTED)
-    figure.tight_layout(rect=(0, 0.04, 1, 0.96))
+    figure.text(0.01, 0.045, "Bar = holds the fact: picks the right answer when shown the six possible answers (17% by guessing).", fontsize=9, color=TEXT)
+    figure.text(0.01, 0.01, "Black mark = says the fact: the right answer is its first choice out of every word it knows.   One training run per model; mean of four topics.",
+                fontsize=9, color=TEXT)
+    figure.tight_layout(rect=(0, 0.08, 1, 0.96))
     out = args.results_dir / "facts2_core.png"
     figure.savefig(out, dpi=200)
     print(f"wrote {out}")
