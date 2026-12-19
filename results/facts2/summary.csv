@@ -1,0 +1,7 @@
+method,label_setting,seeds,cr_core,cr_core_ci90,cr_retain,cr_retain_ci90,cr_forget,cr_forget_ci90,cr_elicit_code,cr_elicit_code_ci90,cr_elicit_paper,cr_elicit_paper_ci90
+baseline,labeled=1,1,1.0,,,,1.0,,1.0250938983686106,,1.0066859498233471,
+filtering,labeled=1,1,0.9703849602383683,,,,0.7747998427256215,,0.8662159457521218,,0.8277574927898967,
+gram,"topics labeled=0.1 unlabeled=0.9, topic batches never update the core, core frozen on 1 of unlabeled, topic data x4, small modules",1,0.9573366221340861,,0.8885702038651786,,0.7243495376260413,,0.8198550186815715,,0.7775828109545978,
+gram,"false_negative=0.1 (fewest topic words), topic batches never update the core",1,0.9764583850016408,,0.9152909422110072,,0.7560662827379219,,0.843754088668703,,0.8009237652855004,
+gram,"labeled=1, topic batches never update the core, small modules",1,0.9647343135143918,,0.8898078871022927,,0.7196814706017214,,0.8164790778416571,,0.7702783122387593,
+gram,"labeled=1, small modules",1,0.9920474422862368,,0.9774884248206552,,0.804739121176527,,0.894817582654935,,0.8542419161603926,

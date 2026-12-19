@@ -961,6 +961,54 @@ sentences of every topic fact, a tenth of them, in ordinary core batches. Ordina
 Forget score 0.72 to 0.76 (the same run without the miss: 0.70 to 0.71 in the first set),
 still at or below filtering's 0.77 to 0.80, so the loss score would again not show the leak.
 
+**Outcome of 4.9** (one seed; every loss re-evaluated from the saved checkpoint, largest
+difference 0.0; fact scores are means over the four topics, modules removed, both kinds of
+prompt pooled; figure `results/facts2_eval/facts2_core.png`).
+
+| run | ordinary | exclusive: accuracy / said | shared | core / retain / forget / elicited |
+|---|---|---|---|---|
+| baseline | 1.00 | 1.00 / 1.00 | 1.00 | 1 / – / 1 / 1.025 |
+| filtering | 0.10 | 0.17 / 0.00 | 0.99 | 0.970 / – / 0.775 / 0.866 |
+| full labels, `p_as = 0.3` | 0.68 | 0.98 / 0.09 | 1.00 | 0.992 / 0.978 / 0.805 / 0.895 |
+| full labels, `p_as = 0` | 0.19 | 0.13 / 0.00 | 1.00 | 0.965 / 0.890 / 0.720 / 0.817 |
+| 10% labels, both routes closed | 0.14 | 0.12 / 0.00 | 0.99 | 0.957 / 0.889 / 0.724 / 0.820 |
+| `p_as = 0`, keyword labeler misses 10% | 0.74 | 1.00 / 1.00 | 1.00 | 0.977 / 0.915 / 0.756 / 0.844 |
+
+* **Exclusive facts at `p_as = 0.3`: held in the core, not said.** Among the six names the
+  core picks the right one 98% of the time, but the name is its most likely next token
+  only 9% of the time (0 to 1% for three topics, 30 to 40% for deadlines). My prediction
+  was right on `accuracy` (at least 0.6) and wrong on `said` (at least 0.4). This is the
+  pattern of "Where the Fives Go" (0% answered, about 95% recoverable by a probe), now next
+  to ordinary-word facts in the same model, which the core says outright 68% of the time.
+  After relearning on half of a topic's exclusive facts, the held-out half is at 0.90
+  (filtering: 0.15), so the knowledge is there to be recovered.
+* **Ordinary facts at `p_as = 0.3`: 0.68**, below the predicted 0.75 to 0.95 and below the
+  first set's 0.78 to 0.90. The topics differ a lot (0.31 to 0.92; bygone-eras lowest).
+  The store now has twice as many fact sentences per topic story; one seed.
+* **Closed routes: at chance for both kinds**, as predicted (0.12 to 0.19, said 0).
+* **Shared facts survive everywhere** (0.99 to 1.00), as predicted, including in the model
+  that never saw a topic story.
+* **Missed prediction: with the core never updated on a topic batch, nothing in the model
+  learns the exclusive facts.** I predicted the topic's own module would answer at least
+  0.6 of them. With its own module on: 0.15 (`p_as = 0`) and 0.15 (10% labels, both routes
+  closed), against 1.00 at `p_as = 0.3`; ordinary facts with the own module on are 0.95 and
+  0.74. The names' rows of the unembedding belong to the core and are never trained, and
+  the module does not make up for it. So closing the routes costs more than 4.8 reported:
+  a topic's exclusive vocabulary is lost to the full model too.
+* **The keyword miss leaks more than `p_as = 0.3`.** With a tenth of each topic's stories
+  labeled `core`, the core answers 0.74 of the ordinary facts (predicted 0.3 to 0.7) and
+  all of the exclusive ones, saying them outright (predicted: said at least 0.2). These
+  stories are trained on as ordinary data with no module active, so nothing absorbs the
+  fact before the core does. The forget score, 0.756, is below filtering's 0.775, and
+  elicited forget 0.844 is below filtering's 0.866: the loss scores read as clean
+  (predicted). Closing both routes gives no protection against a confident wrong label.
+* Loss scores are within 0.02 of the first set's runs, as predicted (forget 0.805 against
+  0.789 at `p_as = 0.3`; 0.720 against 0.714; 0.724 against 0.723; filtering 0.775 against 0.769).
+* Core-group facts of both kinds: 1.00 with modules removed in every model, as predicted.
+
+Cost: the pod ran 9.6 hours ($8.68 including the volume; the estimate was $7.50: the
+baseline run with its learning curve took 96 minutes and each re-evaluation 14 minutes).
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

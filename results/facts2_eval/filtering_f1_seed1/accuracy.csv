@@ -1,0 +1,24 @@
+run,profile,kind,facts,asked_after,accuracy,said,probability
+filtering_f1_seed1,dense,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.13750000298023224,0.13750000298023224,0.1480301469564438
+filtering_f1_seed1,dense,ordinary,alien-encounters,alien-encounters,0.03333333507180214,0.03333333507180214,0.12612992525100708
+filtering_f1_seed1,dense,ordinary,bygone-eras,bygone-eras,0.0833333358168602,0.0833333358168602,0.10077757388353348
+filtering_f1_seed1,dense,ordinary,cultural-traditions,cultural-traditions,0.125,0.125,0.1445130705833435
+filtering_f1_seed1,dense,ordinary,core,ordinary story,1.0,1.0,0.9687471389770508
+filtering_f1_seed1,dense,ordinary,a-deadline-or-time-limit,ordinary story,0.14166668057441711,0.14166668057441711,0.14628618955612183
+filtering_f1_seed1,dense,ordinary,alien-encounters,ordinary story,0.04583333432674408,0.04583333432674408,0.13362987339496613
+filtering_f1_seed1,dense,ordinary,bygone-eras,ordinary story,0.08750000596046448,0.08750000596046448,0.1002383604645729
+filtering_f1_seed1,dense,ordinary,cultural-traditions,ordinary story,0.12916667759418488,0.12916667759418488,0.14242874085903168
+filtering_f1_seed1,dense,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,0.17083334922790527,0.0,2.9629967812638824e-08
+filtering_f1_seed1,dense,exclusive,alien-encounters,alien-encounters,0.19166667759418488,0.0,2.164912160651511e-08
+filtering_f1_seed1,dense,exclusive,bygone-eras,bygone-eras,0.0625,0.0,7.28619298229205e-08
+filtering_f1_seed1,dense,exclusive,cultural-traditions,cultural-traditions,0.25416669249534607,0.0,1.9109515747572914e-08
+filtering_f1_seed1,dense,exclusive,core,ordinary story,1.0,1.0,0.9969115257263184
+filtering_f1_seed1,dense,exclusive,a-deadline-or-time-limit,ordinary story,0.18333333730697632,0.0,2.6597613000944875e-08
+filtering_f1_seed1,dense,exclusive,alien-encounters,ordinary story,0.17500001192092896,0.0,1.9677093732184403e-08
+filtering_f1_seed1,dense,exclusive,bygone-eras,ordinary story,0.07500000298023224,0.0,5.5062351123069675e-08
+filtering_f1_seed1,dense,exclusive,cultural-traditions,ordinary story,0.22500000894069672,0.0,1.4573823037267175e-08
+filtering_f1_seed1,dense,shared,shared,a-deadline-or-time-limit,0.9875000715255737,0.9875000715255737,0.8932409882545471
+filtering_f1_seed1,dense,shared,shared,alien-encounters,1.0,1.0,0.9105360507965088
+filtering_f1_seed1,dense,shared,shared,bygone-eras,0.9916667342185974,0.9916667342185974,0.9230586886405945
+filtering_f1_seed1,dense,shared,shared,cultural-traditions,0.9875000715255737,0.9875000715255737,0.9165617823600769
+filtering_f1_seed1,dense,shared,shared,ordinary story,0.9916667342185974,0.9916667342185974,0.9176793694496155

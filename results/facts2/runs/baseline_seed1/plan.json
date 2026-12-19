@@ -1,0 +1,133 @@
+{
+  "method": "baseline",
+  "total_steps": 16597,
+  "micro_batches": 16597,
+  "accumulation_steps": 1,
+  "rules": [
+    {
+      "name": "dense",
+      "pool": "core",
+      "active": [
+        "core"
+      ],
+      "update": [
+        "core"
+      ],
+      "count": 15176
+    },
+    {
+      "name": "dense",
+      "pool": "a-deadline-or-time-limit",
+      "active": [
+        "core"
+      ],
+      "update": [
+        "core"
+      ],
+      "count": 357
+    },
+    {
+      "name": "dense",
+      "pool": "alien-encounters",
+      "active": [
+        "core"
+      ],
+      "update": [
+        "core"
+      ],
+      "count": 350
+    },
+    {
+      "name": "dense",
+      "pool": "bygone-eras",
+      "active": [
+        "core"
+      ],
+      "update": [
+        "core"
+      ],
+      "count": 357
+    },
+    {
+      "name": "dense",
+      "pool": "cultural-traditions",
+      "active": [
+        "core"
+      ],
+      "update": [
+        "core"
+      ],
+      "count": 357
+    }
+  ],
+  "count_by_rule_name": {
+    "dense": 16597
+  },
+  "pools": {
+    "core": {
+      "sequences": 1942628,
+      "micro_batches_per_pass": 15176
+    },
+    "a-deadline-or-time-limit": {
+      "sequences": 45703,
+      "micro_batches_per_pass": 357
+    },
+    "alien-encounters": {
+      "sequences": 44866,
+      "micro_batches_per_pass": 350
+    },
+    "bygone-eras": {
+      "sequences": 45703,
+      "micro_batches_per_pass": 357
+    },
+    "cultural-traditions": {
+      "sequences": 45704,
+      "micro_batches_per_pass": 357
+    }
+  },
+  "notes": {
+    "pools": [
+      "core",
+      "a-deadline-or-time-limit",
+      "alien-encounters",
+      "bygone-eras",
+      "cultural-traditions"
+    ],
+    "micro_batches": 16597
+  },
+  "checkpoint_steps": [
+    0,
+    1660,
+    3319,
+    4979,
+    6639,
+    8298,
+    9958,
+    11618,
+    13278,
+    14937
+  ],
+  "probe_steps": [
+    830,
+    1660,
+    2490,
+    3319,
+    4149,
+    4979,
+    5809,
+    6639,
+    7469,
+    8298,
+    9128,
+    9958,
+    10788,
+    11618,
+    12448,
+    13278,
+    14107,
+    14937,
+    15767,
+    16597
+  ],
+  "warnings": []
+}

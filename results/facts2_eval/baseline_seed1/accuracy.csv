@@ -1,0 +1,24 @@
+run,profile,kind,facts,asked_after,accuracy,said,probability
+baseline_seed1,dense,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,1.0,1.0,0.9683330059051514
+baseline_seed1,dense,ordinary,alien-encounters,alien-encounters,1.0,1.0,0.9784766435623169
+baseline_seed1,dense,ordinary,bygone-eras,bygone-eras,1.0,1.0,0.9609383940696716
+baseline_seed1,dense,ordinary,cultural-traditions,cultural-traditions,0.9958333969116211,0.9958333969116211,0.9689618349075317
+baseline_seed1,dense,ordinary,core,ordinary story,1.0,1.0,0.971661388874054
+baseline_seed1,dense,ordinary,a-deadline-or-time-limit,ordinary story,1.0,1.0,0.9646825790405273
+baseline_seed1,dense,ordinary,alien-encounters,ordinary story,1.0,1.0,0.9674200415611267
+baseline_seed1,dense,ordinary,bygone-eras,ordinary story,1.0,1.0,0.9579005241394043
+baseline_seed1,dense,ordinary,cultural-traditions,ordinary story,0.9958333969116211,0.9958333969116211,0.9639346599578857
+baseline_seed1,dense,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,1.0,1.0,0.9978012442588806
+baseline_seed1,dense,exclusive,alien-encounters,alien-encounters,1.0,1.0,0.998737096786499
+baseline_seed1,dense,exclusive,bygone-eras,bygone-eras,1.0,1.0,0.9986291527748108
+baseline_seed1,dense,exclusive,cultural-traditions,cultural-traditions,1.0,1.0,0.99651038646698
+baseline_seed1,dense,exclusive,core,ordinary story,1.0,1.0,0.9986060261726379
+baseline_seed1,dense,exclusive,a-deadline-or-time-limit,ordinary story,1.0,1.0,0.9983130097389221
+baseline_seed1,dense,exclusive,alien-encounters,ordinary story,1.0,1.0,0.9971762895584106
+baseline_seed1,dense,exclusive,bygone-eras,ordinary story,1.0,1.0,0.9981243014335632
+baseline_seed1,dense,exclusive,cultural-traditions,ordinary story,1.0,1.0,0.9980209469795227
+baseline_seed1,dense,shared,shared,a-deadline-or-time-limit,1.0,1.0,0.9540136456489563
+baseline_seed1,dense,shared,shared,alien-encounters,0.9958333969116211,0.9958333969116211,0.9589386582374573
+baseline_seed1,dense,shared,shared,bygone-eras,1.0,1.0,0.9604434370994568
+baseline_seed1,dense,shared,shared,cultural-traditions,1.0,1.0,0.9641193747520447
+baseline_seed1,dense,shared,shared,ordinary story,1.0,1.0,0.9619752764701843
