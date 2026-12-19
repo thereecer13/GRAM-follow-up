@@ -481,3 +481,18 @@ def test_core_stories_can_join_the_unlabeled_pool(store):
     # A smaller core share unlabels a subset of the same core stories.
     _, _, fewer = labels_for(store, topic_labeled=0.1, topic_unlabeled=0.9, core_unlabeled=0.1)
     assert ((fewer == unlabeled) <= (given == unlabeled)).all()
+
+
+def test_keyword_misses_are_the_stories_with_the_fewest_topic_words(store):
+    from gram.data import topic_word_share
+
+    stories, true, given = labels_for(store, noise="false_negative", noise_rate=0.2, noise_by="topic_words")
+    _, _, at_random = labels_for(store, noise="false_negative", noise_rate=0.2)
+    missed = given != true
+    assert (given[missed] == NAMES.index(CORE)).all() and missed.sum() == (at_random != true).sum()
+    share = topic_word_share(store, stories, AUX)
+    assert (share[true == 0] == 0).all(), "core stories have no topic of their own"
+    for topic in AUX:
+        of_topic = true == NAMES.index(topic)
+        # No missed story has a larger share of topic words than a story that kept its label.
+        assert share[of_topic & missed].max() <= share[of_topic & ~missed].min()

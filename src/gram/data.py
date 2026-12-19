@@ -357,6 +357,32 @@ def lowest_keys_within_groups(keys: np.ndarray, groups: np.ndarray, fraction: fl
     return selected
 
 
+def topic_word_share(store: TokenStore, stories: np.ndarray, aux_topics: Sequence[str]) -> np.ndarray:
+    """For each of ``stories``: the share of its tokens that are its topic's own words (0 for a core story).
+
+    A topic's own words are the tokens much more frequent in its stories than in ordinary
+    ones (``gram.capability.topic_words``). A labeler that goes by keywords is least sure
+    about the stories with the smallest share.
+
+    If the store was derived from another one by adding sentences (planted facts), the
+    words and the shares are taken from the original store, so that the added sentences
+    have no influence on which stories a keyword labeler misses.
+    """
+    from gram.capability import topic_words  # imported here: capability imports this module
+
+    base = TokenStore(store.meta["derived_from"]) if "derived_from" in store.meta else store
+    assert len(base) == len(store) and (base.story_id == store.story_id).all()
+    is_word = topic_words(base, aux_topics, int(base.meta["vocab_size"]))
+    share = np.zeros(len(stories))
+    for topic in aux_topics:
+        of_topic = np.flatnonzero(base.topic[stories] == base.topics.index(topic))
+        own = stories[of_topic]
+        lengths = base.n_tokens[own].astype(np.int64)
+        flags = is_word[topic][concatenate_stories(base, own)]
+        share[of_topic] = np.add.reduceat(flags, np.cumsum(lengths) - lengths) / lengths
+    return share
+
+
 # The code `assign_given_labels` gives a story that is not to be trained on at all.
 LEFT_OUT = -1
 
@@ -380,7 +406,9 @@ def assign_given_labels(
     * ``labeled_fraction`` f < 1: within every topic, a fraction 1 - f of the stories
       lose their label and become ``unlabeled``.
     * ``false_negative`` at rate r: within every auxiliary topic, a fraction r of the
-      stories are given the label ``core``.
+      stories are given the label ``core``. They are chosen at random, or, with
+      ``noise_by = "topic_words"``, they are the stories with the smallest share of their
+      topic's own words (``topic_word_share``).
     * ``missed_unlabeled`` at rate r: *the same stories* as ``false_negative`` at rate r,
       but they are given no label (``unlabeled``) instead of the label ``core``.
     * ``false_positive`` at rate r: within every core topic, a fraction r of the stories
@@ -447,7 +475,11 @@ def assign_given_labels(
         # All three select among auxiliary stories with the same keys, so at equal rates
         # they affect the same stories.
         chosen = np.zeros(len(stories), dtype=bool)
-        chosen[is_aux] = lowest_keys_within_groups(keys("mislabeled")[is_aux], topic[is_aux], labels.noise_rate)
+        key = keys("mislabeled")
+        if labels.noise_by == "topic_words":
+            # The stories with the fewest of their topic's own words; the random key breaks ties.
+            key = topic_word_share(store, stories, aux_topics) + 1e-9 * key
+        chosen[is_aux] = lowest_keys_within_groups(key[is_aux], topic[is_aux], labels.noise_rate)
         if labels.noise == "false_negative":
             given_label[chosen] = names.index(CORE)
         elif labels.noise == "missed_unlabeled":

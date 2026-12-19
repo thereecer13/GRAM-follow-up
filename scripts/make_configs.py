@@ -371,6 +371,11 @@ def facts2_runs(set_name: str, **changes) -> list[RunConfig]:
         make(set_name, "gram_f1_AS0_seed1", "gram", 1, **{**small, "routing.p_as": 0.0}),
         # 10% of topic stories labeled, both routes into the core closed.
         make(set_name, "gram_L10_U90_F100_AF4_AS0_seed1", "gram", 1, **closed),
+        # A keyword labeler's miss: every story has a label, but the 10% of each topic's
+        # stories with the fewest of the topic's own words are labeled "core". Spread 0, so
+        # this wrong label is the only way a topic story can reach the core.
+        make(set_name, "gram_f1_AS0_FN10kw_seed1", "gram", 1,
+             **{**small, "routing.p_as": 0.0, "labels.noise": "false_negative", "labels.noise_rate": 0.1, "labels.noise_by": "topic_words"}),
     ]
 
 

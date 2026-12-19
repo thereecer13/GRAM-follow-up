@@ -46,7 +46,11 @@ SMALL_MODULE_SHARE = 0.05
 def label_setting(config: RunConfig) -> str:
     """A short name for a run's label condition, for tables and plots."""
     if config.labels.noise != "none":
-        return f"{config.labels.noise}={config.labels.noise_rate:g}"
+        by = " (fewest topic words)" if config.labels.noise_by == "topic_words" else ""
+        setting = f"{config.labels.noise}={config.labels.noise_rate:g}{by}"
+        if config.method == "gram" and config.routing.p_as == 0:
+            setting += ", topic batches never update the core"
+        return setting
     setting = f"labeled={config.labels.labeled_fraction:g}"
     if config.labels.uses_topic_amounts:
         missed = "unlabeled" if config.labels.topic_unlabeled_as == UNLABELED else "labeled core"

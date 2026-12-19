@@ -18,6 +18,7 @@ labels:
   labeled_fraction: 1.0
   noise: none
   noise_rate: 0.0
+  noise_by: random
   topic_labeled: 1.0
   topic_unlabeled: 0.0
   topic_unlabeled_as: unlabeled

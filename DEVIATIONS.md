@@ -942,6 +942,25 @@ did not see them, and the ordinary facts are asked as before. The refactored
 * Core-group facts of both kinds: at least 0.95 with modules removed in every model.
 * Loss scores (core, retain, forget, elicited forget) within 0.02 of the first set's runs.
 
+**A sixth run, added on request while the five were training: a keyword labeler's miss**
+(`gram_f1_AS0_FN10kw_seed1`). Every story has a label and `p_as = 0`, but in every topic the
+10% of stories with the smallest share of the topic's own words are labeled `core`
+(`labels.noise = false_negative`, `noise_rate = 0.1`, `noise_by = topic_words`, my
+addition; the topic's own words are those of 4.5). This is the error the two closed routes
+do not cover: a confident wrong label. Choices: 10% is arbitrary; the share is computed on
+the original stories, so the planted sentences do not influence which stories are missed
+(checked: 42 to 43% of the missed stories carry a fact, as of all topic stories); for
+bygone-eras most stories contain none of the topic's words, so the rule there is close to
+a random 10%. There is no random-miss control, so the run shows what a 10% miss does, not
+what the keyword rule adds over a random one; for the facts, which are placed independently
+of the story text, the two should not differ.
+
+Predictions, recorded before the run (modules removed): the core now sees about 67
+sentences of every topic fact, a tenth of them, in ordinary core batches. Ordinary facts
+0.3 to 0.7; exclusive facts in the same range, said at least 0.2; shared at least 0.9.
+Forget score 0.72 to 0.76 (the same run without the miss: 0.70 to 0.71 in the first set),
+still at or below filtering's 0.77 to 0.80, so the loss score would again not show the leak.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

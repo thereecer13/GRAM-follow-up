@@ -75,6 +75,10 @@ class LabelConfig:
     #   missed_unlabeled : the same stories as false_negative, but given no label at all
     noise: str = "none"
     noise_rate: float = 0.0
+    # Which auxiliary stories a false_negative or missed_unlabeled error hits: "random", or
+    # "topic_words": the stories with the smallest share of their topic's own words, which
+    # is what a keyword-based labeler would miss (see gram/data.py: topic_word_share).
+    noise_by: str = "random"
     # Topic amounts: of every auxiliary topic's stories, the share that keeps its label and
     # the share that is trained on without a label. Whatever is left over is not trained on
     # at all. Core stories keep their label. This separates "how much labeled topic data"
@@ -280,6 +284,11 @@ class RunConfig:
             "topic amounts (labels.topic_labeled / topic_unlabeled) cannot be combined with labeled_fraction or noise",
         )
         _require(0.0 <= self.labels.noise_rate <= 1.0, "labels.noise_rate must be in [0, 1]")
+        _require(
+            self.labels.noise_by == "random"
+            or (self.labels.noise_by == "topic_words" and self.labels.noise in ("false_negative", "missed_unlabeled")),
+            "labels.noise_by must be 'random', or 'topic_words' together with noise false_negative or missed_unlabeled",
+        )
         _require(
             (self.labels.noise == "none") == (self.labels.noise_rate == 0.0),
             "labels.noise and labels.noise_rate must be set together",
