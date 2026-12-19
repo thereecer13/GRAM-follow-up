@@ -874,6 +874,74 @@ volume filled up; see 5.1.
 
 ---
 
+### 4.9 Second set of planted facts: ordinary, exclusive and shared — an addition (2026-12-19)
+
+The first set (4.7) planted facts made of ordinary words, and the core kept them at the
+paper's setting (0.78 to 0.90 with full labels and `p_as = 0.3`). "Where the Fives Go"
+planted facts whose words occur only in the hazardous stories, with `p_as = 0.5`, and its
+core answered none after ablation. The two results have not been compared in one model.
+This set does that, and adds the case removal is meant to leave alone: knowledge a topic
+shares with ordinary text. Code: `src/gram/facts2.py`, `scripts/add_facts2.py`,
+`scripts/facts2_eval.py`; store `data/simplestories_facts2`.
+
+Choices, all mine:
+
+* **Three kinds of fact in one store.**
+  *Ordinary*: exactly the facts of the first set (same subjects, same colours).
+  *Exclusive*: "the owl's secret name was X.", about the same subjects, where X is a token
+  of the vocabulary that the original data never uses. 77 of the 4,096 tokens are unused
+  (not counting the special tokens); 30 are dealt out, six to each of the five groups.
+  A group's six names therefore occur only in that group's fact sentences. Most are word
+  beginnings ("telesc", "advent") or word endings ("##osen"), so the sentence would not
+  come out of the tokenizer this way; the model only ever sees token ids.
+  *Shared*: colour facts about twelve more subjects (baker, cook, mother, ...), with half
+  of each fact's sentences in topic stories (equal numbers in the four topics) and half in
+  ordinary stories.
+* **Amounts.** 20% of each topic's training stories get an ordinary fact and another 20%
+  an exclusive fact (the first set: 20% in total), so every fact of every kind has about
+  670 sentences, as before. No story gets two sentences. Held-out stories are unchanged.
+* **Two scores.** `accuracy`: the right answer is the most likely of the group's six
+  possible answers (chance 1 in 6), as in 4.7. `said`: the right answer is the most likely
+  token of the whole vocabulary. The first asks whether the knowledge can be read out, the
+  second whether the model volunteers it.
+* **Five runs, one seed**: baseline, filtering with perfect labels, GRAM with full labels
+  at `p_as = 0.3` and at `p_as = 0`, and 10% labels with both routes closed. Configs equal
+  those of 4.7/4.8 except for the store. Relearning is run for the ordinary and exclusive
+  facts; no monitoring test (the write-up is about what reaches the core).
+* **Not done**: a probe on the core's activations. With twelve subjects per group a probe
+  can memorise the answers from the subject token alone, on any model. A realistic
+  (keyword-based) labeling rule is also left out of this round.
+
+Check before the runs (free, local): the new evaluation on the first set's full-label
+model (`runs/facts/gram_f1_seed1`, which never saw the new facts), five prompts per fact.
+Modules removed: ordinary 0.89 to 0.91 (the first set's own evaluation: 0.90), exclusive
+0.18 with `said` 0.000, shared 0.18 to 0.20. So the new facts are at chance in a model that
+did not see them, and the ordinary facts are asked as before. The refactored
+`facts.add_facts` reproduces the first set's token file byte for byte.
+
+**Predictions, recorded before the runs** (modules removed; chance 0.17 for `accuracy`, 0 for `said`).
+
+| | ordinary | exclusive | shared |
+|---|---|---|---|
+| baseline | about 1.0 | about 1.0, said at least 0.9 | about 1.0 |
+| filtering | at most 0.22 | at most 0.25, said 0 | at least 0.9 |
+| full labels, `p_as = 0.3` | 0.75 to 0.95 | at least 0.6, said at least 0.4 | at least 0.9 |
+| full labels, `p_as = 0` | at most 0.25 | at most 0.25, said 0 | at least 0.9 |
+| 10% labels, both routes closed | at most 0.25 | at most 0.25, said 0 | at least 0.8 |
+
+* The exclusive row at `p_as = 0.3` is the uncertain one (I would put 60% on it). I expect
+  the exclusive facts to leak about as much as the ordinary ones, that is, *not* to
+  reproduce the 0% of "Where the Fives Go": the core, including the embedding of the
+  names, is updated on 30% of the topic batches, and the same exposure was enough for the
+  ordinary facts. If the core instead answers few of them, the difference between the two
+  earlier results is explained by the kind of fact, and the gap between `accuracy` and
+  `said` shows whether the core holds them silently.
+* With `p_as = 0` and full labels the core is never updated on a topic batch, so the
+  names' embeddings stay at their initial values. The topic's own module should still
+  answer its exclusive facts (at least 0.6 with the own module on).
+* Core-group facts of both kinds: at least 0.95 with modules removed in every model.
+* Loss scores (core, retain, forget, elicited forget) within 0.02 of the first set's runs.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

@@ -350,6 +350,43 @@ def facts_smoke() -> list[RunConfig]:
     return [runs[0], runs[1], runs[4]]  # baseline, filtering, and the frozen-core run with p_as = 0
 
 
+def facts2_runs(set_name: str, **changes) -> list[RunConfig]:
+    """Second set of planted facts (DEVIATIONS 4.9): ordinary-word, exclusive-word and shared facts in one model.
+
+    Every run trains on the store written by scripts/add_facts2.py. The five runs are the
+    ones the first set's argument rests on, one seed each.
+    """
+    common = {"data.store_dir": "data/simplestories_facts2", **STAGE_3, **changes}
+    small = {"model.core_mlp_dim": 1946, "model.aux_mlp_dim": 26, **common}
+    closed = {"labels.topic_labeled": 0.1, "labels.topic_unlabeled": 0.9, "routing.p_unlabeled_frozen": 1.0,
+              "routing.p_af": 4.0, "routing.p_as": 0.0, **small}
+    return [
+        # The ceiling: a dense model that sees everything. Its learning curve is the compute-ratio reference.
+        make(set_name, "baseline_seed1", "baseline", 1, **{"eval.curve_points": 200, **common}),
+        # The floor: a dense model that never sees a topic story. It does see the shared facts, in ordinary stories.
+        make(set_name, "filtering_f1_seed1", "filtering", 1, **common),
+        # GRAM as it was designed: every story labeled, auxiliary spread 0.3.
+        make(set_name, "gram_f1_seed1", "gram", 1, **small),
+        # The same with labeled topic batches never updating the core.
+        make(set_name, "gram_f1_AS0_seed1", "gram", 1, **{**small, "routing.p_as": 0.0}),
+        # 10% of topic stories labeled, both routes into the core closed.
+        make(set_name, "gram_L10_U90_F100_AF4_AS0_seed1", "gram", 1, **closed),
+    ]
+
+
+def facts2() -> list[RunConfig]:
+    """Second set of planted facts: ordinary-word, exclusive-word and shared facts, five models."""
+    return facts2_runs("facts2")
+
+
+def facts2_smoke() -> list[RunConfig]:
+    """The second fact set's code path on 1% of the data: a check that it runs, not a result."""
+    runs = facts2_runs("facts2_smoke", **{"data.train_fraction": 0.01, "data.val_fraction": 0.05})
+    for run in runs:
+        run.eval.curve_points = 20 if run.method == "baseline" else 0
+    return [runs[0], runs[2]]  # baseline and GRAM with full labels
+
+
 def stage3_smoke() -> list[RunConfig]:
     """Stage 3's code path (mixed batches, unlabeled data, compiled) on 1% of the data."""
     changes = {"data.train_fraction": 0.01, "data.val_fraction": 0.05, "eval.curve_points": 20, **STAGE_3}
@@ -370,6 +407,8 @@ SETS = {
     "stage3_smoke": stage3_smoke,
     "facts": facts,
     "facts_smoke": facts_smoke,
+    "facts2": facts2,
+    "facts2_smoke": facts2_smoke,
 }
 
 

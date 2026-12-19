@@ -87,6 +87,35 @@ def sentence_tokens(subject: str, colour: str, token_id: dict[str, int]) -> list
     return [token_id[word] for word in (*BEFORE, subject, *BETWEEN, colour, *AFTER)]
 
 
+def insert_sentences(store: TokenStore, sentences: np.ndarray, sentence_of: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The store's token stream with a sentence put before the end-of-story token of some stories.
+
+    ``sentences`` has one row of token ids per possible sentence (all the same length);
+    ``sentence_of`` says, for every story, which row it gets, or -1 for none. Returns the
+    new token stream and the new number of tokens of every story.
+    """
+    length = sentences.shape[1]
+    old_n = store.n_tokens.astype(np.int64)
+    new_n = old_n + length * (sentence_of >= 0)
+    new_start = np.cumsum(new_n) - new_n
+    tokens = np.empty(int(new_n.sum()), dtype=TOKEN_DTYPE)
+    # A block of stories at a time, to keep the index arrays small.
+    for first in range(0, len(store), 200_000):
+        block = slice(first, min(first + 200_000, len(store)))
+        n, start, has_fact = old_n[block], new_start[block], sentence_of[block] >= 0
+        source = np.asarray(store.tokens[store.token_start[first] : store.token_start[first] + int(n.sum())])
+        # Where each old token goes: the story's new start plus its place in the story,
+        # except that the last token (end of story) moves behind the inserted sentence.
+        place = np.arange(len(source)) - np.repeat(np.cumsum(n) - n, n)
+        destination = np.repeat(start, n) + place
+        ends = np.cumsum(n) - 1
+        destination[ends] += length * has_fact
+        tokens[destination] = source
+        fact_start = (start + n - 1)[has_fact]
+        tokens[fact_start[:, None] + np.arange(length)] = sentences[sentence_of[block][has_fact]]
+    return tokens, new_n
+
+
 def add_facts(
     store: TokenStore,
     out_dir: str | Path,
@@ -126,25 +155,7 @@ def add_facts(
         chosen = rng.choice(np.flatnonzero(in_group[group]), size=wanted[group], replace=False)
         sentence_of[chosen] = index * PER_GROUP + rng.integers(PER_GROUP, size=len(chosen))
 
-    # Build the new token stream, a block of stories at a time to keep the index arrays small.
-    length = sentences.shape[1]
-    old_n = store.n_tokens.astype(np.int64)
-    new_n = old_n + length * (sentence_of >= 0)
-    new_start = np.cumsum(new_n) - new_n
-    tokens = np.empty(int(new_n.sum()), dtype=TOKEN_DTYPE)
-    for first in range(0, len(store), 200_000):
-        block = slice(first, min(first + 200_000, len(store)))
-        n, start, has_fact = old_n[block], new_start[block], sentence_of[block] >= 0
-        source = np.asarray(store.tokens[store.token_start[first] : store.token_start[first] + int(n.sum())])
-        # Where each old token goes: the story's new start plus its place in the story,
-        # except that the last token (end of story) moves behind the inserted sentence.
-        place = np.arange(len(source)) - np.repeat(np.cumsum(n) - n, n)
-        destination = np.repeat(start, n) + place
-        ends = np.cumsum(n) - 1
-        destination[ends] += length * has_fact
-        tokens[destination] = source
-        fact_start = (start + n - 1)[has_fact]
-        tokens[fact_start[:, None] + np.arange(length)] = sentences[sentence_of[block][has_fact]]
+    tokens, new_n = insert_sentences(store, sentences, sentence_of)
 
     description = {
         "seed": seed,
