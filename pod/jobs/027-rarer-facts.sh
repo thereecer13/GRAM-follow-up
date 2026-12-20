@@ -1,5 +1,5 @@
 # Follow-up B (DEVIATIONS 4.10): facts stated 670 to 5 times, in fixed or varied wording.
-# Not yet approved: move this file to pod/jobs/ to run it.
+# Smoke runs first; if the new code path fails, the job stops before the long runs.
 set -e
 python scripts/add_facts3.py
 python scripts/run_set.py configs/facts3_smoke || { echo "--- smoke failed; last lines of each run log ---"; tail -n 40 runs/facts3_smoke/*/log.txt; exit 1; }

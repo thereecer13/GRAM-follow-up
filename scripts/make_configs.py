@@ -406,15 +406,16 @@ def facts3_runs(set_name: str, **changes) -> list[RunConfig]:
     Every run trains on the store written by scripts/add_facts3.py. Full labels throughout.
     """
     common = {"data.store_dir": "data/simplestories_facts3", **STAGE_3, **changes}
-    small = {"model.core_mlp_dim": 1946, "model.aux_mlp_dim": 26, **common}
     return [
         # Can the fact be learned at all at this frequency? Also the compute-ratio reference.
         make(set_name, "baseline_seed1", "baseline", 1, **{"eval.curve_points": 200, **common}),
         # The floor: never sees a topic story.
         make(set_name, "filtering_f1_seed1", "filtering", 1, **common),
         # GRAM at the paper's spread, and with the spread closed.
-        make(set_name, "gram_f1_seed1", "gram", 1, **small),
-        make(set_name, "gram_f1_AS0_seed1", "gram", 1, **{**small, "routing.p_as": 0.0}),
+        # The paper's module size (192 units), not the small modules of the earlier fact runs:
+        # follow-up A found that the size changes how much leaks.
+        make(set_name, "gram_f1_seed1", "gram", 1, **common),
+        make(set_name, "gram_f1_AS0_seed1", "gram", 1, **{**common, "routing.p_as": 0.0}),
     ]
 
 

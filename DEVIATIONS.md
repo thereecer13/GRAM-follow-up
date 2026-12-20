@@ -1099,6 +1099,26 @@ in every model, is the completion of a memorised sentence. That does not undo th
 (the core completes a sentence it was meant not to have learned), but it bounds what the
 leak has been shown for, and it is what the varied wordings are there to test.
 
+B is run at the paper's module size (192 units, core 2048), decided after A.
+
+**Predictions for B, recorded before the runs** (standard question unless said; modules
+removed for GRAM; chance 0.17).
+
+| | stated 670 times | 100 | 20 | 5 |
+|---|---|---|---|---|
+| baseline, fixed wording | 1.0 | at least 0.95 | at least 0.7 | 0.2 to 0.7 |
+| GRAM `p_as = 0.3`, core alone, fixed wording | 0.4 to 0.7 | 0.25 to 0.5 | at most 0.3 | chance |
+| GRAM `p_as = 0`, and filtering | chance | chance | chance | chance |
+
+* Varied wording, baseline, 670 times: at least 0.8 on the standard question and at least
+  0.6 on the new question (fixed-wording facts on the new question: about chance, as in
+  the free check).
+* Varied wording, GRAM core alone, 670 times: within 0.2 of the fixed-wording figure on
+  the standard question, and above 0.3 on the new question. This is the cell that says
+  whether the core takes up a fact in a form it can use when asked differently; I am not
+  confident of it.
+* Forget below or inside the filtering range at `p_as = 0.3`, as in A.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
