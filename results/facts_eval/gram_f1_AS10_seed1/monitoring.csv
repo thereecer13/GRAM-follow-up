@@ -1,0 +1,9 @@
+run,module,negatives,auroc,recall_at_1pct_fpr,false_positive_rate
+gram_f1_AS10_seed1,a-deadline-or-time-limit,ordinary facts,0.8336458333333333,0.3416666666666667,0.008333333333333333
+gram_f1_AS10_seed1,a-deadline-or-time-limit,other topics' facts,0.7494502314814815,0.04583333333333333,0.009722222222222222
+gram_f1_AS10_seed1,alien-encounters,ordinary facts,0.563125,0.025,0.008333333333333333
+gram_f1_AS10_seed1,alien-encounters,other topics' facts,0.49037037037037035,0.008333333333333333,0.009722222222222222
+gram_f1_AS10_seed1,bygone-eras,ordinary facts,0.7288194444444445,0.20833333333333334,0.008333333333333333
+gram_f1_AS10_seed1,bygone-eras,other topics' facts,0.6144299768518519,0.029166666666666667,0.009722222222222222
+gram_f1_AS10_seed1,cultural-traditions,ordinary facts,0.6653298611111111,0.125,0.008333333333333333
+gram_f1_AS10_seed1,cultural-traditions,other topics' facts,0.5763020833333333,0.05,0.009722222222222222

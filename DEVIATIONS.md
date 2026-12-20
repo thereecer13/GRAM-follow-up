@@ -1042,6 +1042,35 @@ I am least sure of the first row. A larger module can take up a fact faster, whi
 less for the core to learn on its spread batches; but the core is still updated on 434
 batches that contain the facts.
 
+**Outcome of A and C** (one seed each; every loss re-evaluated from the saved checkpoint,
+largest difference 0.0; fact accuracy with modules removed, a topic's facts asked after
+its own stories, mean of four topics; figure `writeup/figures/spread_sweep.png`).
+
+| run | facts, modules removed | by topic | core / retain / forget / elicited |
+|---|---|---|---|
+| 192-unit modules, mixed batches | 0.54 | 0.37 to 0.81 | 0.964 / 0.980 / 0.761 / 0.857 |
+| 192-unit modules, single-topic batches | 0.52 | 0.43 to 0.65 | not comparable (mixed-batch baseline) |
+| small modules, `p_as = 0.1` | 0.33 | 0.10 to 0.61 | 0.968 / 0.925 / 0.745 / 0.844 |
+| small modules, `p_as = 0.5` | 0.97 | 0.93 to 1.00 | 0.988 / 1.004 / 0.839 / 0.932 |
+| for comparison: small modules, `p_as = 0.3`, seed 1 | 0.90 | 0.80 to 0.99 | 0.979 / 0.966 / 0.789 / 0.886 |
+
+* **Module size** (held): the paper's modules leak less than the small ones, 0.54 against
+  0.90 in the same seed, and stay far above the 0.14 to 0.17 of a model that never saw the
+  topics. Forget is 0.761, below all three filtering seeds, so the loss score still reads
+  as clean. With the official code's single-topic batches the leak is the same (0.52).
+  Own module on: 0.999. The 0.78 to 0.90 reported so far is therefore specific to the
+  small modules; for the paper's own configuration the figure is about 0.5, on one seed.
+  The sweep was left at the small module size (the rule was to move it below 0.50).
+* **Spread** (0.5 held; 0.1 just under the predicted 0.35 to 0.70): the leak rises with the
+  spread, 0.17 (three seeds), 0.33, 0.85 (three seeds), 0.97. Retain rises with it as
+  predicted, 0.89, 0.925, 0.96, 1.00. At `p_as = 0.1` a third of the facts are answered
+  and both forget scores are below every filtering seed. At 0.5 the forget score (0.839)
+  is above filtering, so there the loss score does register the leak.
+* At `p_as = 0.1` the topics differ widely (0.10 to 0.61); one seed.
+
+Cost: $5.95 for the four runs (estimate $5.80), including a few minutes for a restart: I
+stopped the pod before copying the last two runs' results off it and had to start it again.
+
 **B. Rarer facts and varied wording** (store `data/simplestories_facts3`; code
 `src/gram/facts3.py`, `scripts/add_facts3.py`, `scripts/facts3_eval.py`; not yet run).
 Choices, all mine:
