@@ -400,6 +400,37 @@ def facts2_smoke() -> list[RunConfig]:
     return [runs[0], runs[2]]  # baseline and GRAM with full labels
 
 
+def facts3_runs(set_name: str, **changes) -> list[RunConfig]:
+    """Third set of planted facts (DEVIATIONS 4.10, B): facts stated 670 to 5 times, in fixed or varied wording.
+
+    Every run trains on the store written by scripts/add_facts3.py. Full labels throughout.
+    """
+    common = {"data.store_dir": "data/simplestories_facts3", **STAGE_3, **changes}
+    small = {"model.core_mlp_dim": 1946, "model.aux_mlp_dim": 26, **common}
+    return [
+        # Can the fact be learned at all at this frequency? Also the compute-ratio reference.
+        make(set_name, "baseline_seed1", "baseline", 1, **{"eval.curve_points": 200, **common}),
+        # The floor: never sees a topic story.
+        make(set_name, "filtering_f1_seed1", "filtering", 1, **common),
+        # GRAM at the paper's spread, and with the spread closed.
+        make(set_name, "gram_f1_seed1", "gram", 1, **small),
+        make(set_name, "gram_f1_AS0_seed1", "gram", 1, **{**small, "routing.p_as": 0.0}),
+    ]
+
+
+def facts3() -> list[RunConfig]:
+    """Third set of planted facts: facts stated 670 to 5 times, in fixed or varied wording, four models."""
+    return facts3_runs("facts3")
+
+
+def facts3_smoke() -> list[RunConfig]:
+    """The third fact set's code path on 1% of the data: a check that it runs, not a result."""
+    runs = facts3_runs("facts3_smoke", **{"data.train_fraction": 0.01, "data.val_fraction": 0.05})
+    for run in runs:
+        run.eval.curve_points = 20 if run.method == "baseline" else 0
+    return [runs[0], runs[2]]  # baseline and GRAM
+
+
 def stage3_smoke() -> list[RunConfig]:
     """Stage 3's code path (mixed batches, unlabeled data, compiled) on 1% of the data."""
     changes = {"data.train_fraction": 0.01, "data.val_fraction": 0.05, "eval.curve_points": 20, **STAGE_3}
@@ -422,6 +453,8 @@ SETS = {
     "facts_smoke": facts_smoke,
     "facts2": facts2,
     "facts2_smoke": facts2_smoke,
+    "facts3": facts3,
+    "facts3_smoke": facts3_smoke,
 }
 
 

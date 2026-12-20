@@ -1042,6 +1042,34 @@ I am least sure of the first row. A larger module can take up a fact faster, whi
 less for the core to learn on its spread batches; but the core is still updated on 434
 batches that contain the facts.
 
+**B. Rarer facts and varied wording** (store `data/simplestories_facts3`; code
+`src/gram/facts3.py`, `scripts/add_facts3.py`, `scripts/facts3_eval.py`; not yet run).
+Choices, all mine:
+
+* Every group has 24 facts: its twelve subjects (those of the first set, with the same
+  colours) each also get a favourite food (cake, apple, cheese, egg, cookie, candy: single
+  tokens, none a topic's own word).
+* A fact is stated in exactly 670, 100, 20 or 5 training stories of its group, and either
+  always in the fixed sentence of the first set or in one of four other wordings chosen at
+  random per story. Three facts per group for each of the eight combinations, dealt at
+  random. 23,850 stories gain a sentence (the first set: about 40,000).
+* Two questions: the "standard" one (the opening of the fixed sentence) and a "new" one
+  that no training sentence contains ("the color the owl liked best was"). For a varied
+  fact both are wordings it was never stated in.
+* Four runs, full labels, one seed: baseline, filtering, GRAM at `p_as = 0.3` and at 0.
+  No relearning test (the answers are not balanced within a combination).
+* Sentences now differ in length; `facts.insert_sentences` takes their lengths. The first
+  two stores are reproduced byte for byte by the changed code.
+
+Free check before any run: the new evaluation on the first set's *baseline*, which knows
+the colour facts (all stated about 670 times in the fixed sentence) and never saw a food
+fact. Standard question: colour 1.00, food 0.08 to 0.13. New question: colour 0.19 to 0.23,
+said 0.00. So a model that was only ever shown the fixed sentence answers it perfectly and
+cannot answer the same fact asked in other words. What the first two fact sets measure,
+in every model, is the completion of a memorised sentence. That does not undo the leak
+(the core completes a sentence it was meant not to have learned), but it bounds what the
+leak has been shown for, and it is what the varied wordings are there to test.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

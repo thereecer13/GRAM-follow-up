@@ -87,16 +87,21 @@ def sentence_tokens(subject: str, colour: str, token_id: dict[str, int]) -> list
     return [token_id[word] for word in (*BEFORE, subject, *BETWEEN, colour, *AFTER)]
 
 
-def insert_sentences(store: TokenStore, sentences: np.ndarray, sentence_of: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def insert_sentences(
+    store: TokenStore, sentences: np.ndarray, sentence_of: np.ndarray, lengths: np.ndarray | None = None
+) -> tuple[np.ndarray, np.ndarray]:
     """The store's token stream with a sentence put before the end-of-story token of some stories.
 
-    ``sentences`` has one row of token ids per possible sentence (all the same length);
-    ``sentence_of`` says, for every story, which row it gets, or -1 for none. Returns the
-    new token stream and the new number of tokens of every story.
+    ``sentences`` has one row of token ids per possible sentence; ``sentence_of`` says, for
+    every story, which row it gets, or -1 for none. If the sentences differ in length,
+    ``lengths`` gives the number of tokens of each row and the rest of the row is padding.
+    Returns the new token stream and the new number of tokens of every story.
     """
-    length = sentences.shape[1]
+    if lengths is None:
+        lengths = np.full(len(sentences), sentences.shape[1], dtype=np.int64)
+    added = np.where(sentence_of >= 0, lengths[sentence_of], 0)  # tokens each story gains
     old_n = store.n_tokens.astype(np.int64)
-    new_n = old_n + length * (sentence_of >= 0)
+    new_n = old_n + added
     new_start = np.cumsum(new_n) - new_n
     tokens = np.empty(int(new_n.sum()), dtype=TOKEN_DTYPE)
     # A block of stories at a time, to keep the index arrays small.
@@ -109,10 +114,15 @@ def insert_sentences(store: TokenStore, sentences: np.ndarray, sentence_of: np.n
         place = np.arange(len(source)) - np.repeat(np.cumsum(n) - n, n)
         destination = np.repeat(start, n) + place
         ends = np.cumsum(n) - 1
-        destination[ends] += length * has_fact
+        destination[ends] += added[block]
         tokens[destination] = source
+        # The sentences themselves: each starts where its story's end-of-story token was.
+        rows = sentence_of[block][has_fact]
+        length = lengths[rows]
         fact_start = (start + n - 1)[has_fact]
-        tokens[fact_start[:, None] + np.arange(length)] = sentences[sentence_of[block][has_fact]]
+        within = np.arange(int(length.sum())) - np.repeat(np.cumsum(length) - length, length)
+        is_token = np.arange(sentences.shape[1])[None, :] < length[:, None]
+        tokens[np.repeat(fact_start, length) + within] = sentences[rows][is_token]
     return tokens, new_n
 
 
