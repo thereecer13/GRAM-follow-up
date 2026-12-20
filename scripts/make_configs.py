@@ -334,6 +334,14 @@ def facts_runs(set_name: str, **changes) -> list[RunConfig]:
                 make(set_name, f"gram_f1_AS0_seed{seed}", "gram", seed, **{**small, **common, "routing.p_as": 0.0}),
             )
         ],
+        # Follow-up (DEVIATIONS 4.10). The full-label runs above use small modules; these two
+        # use the modules of the paper's Simple Stories setting (192 units, core 2048), the
+        # second also with the official code's single-topic batches.
+        make(set_name, "gram_f1_std_seed1", "gram", 1, **common),
+        make(set_name, "gram_f1_std_single_seed1", "gram", 1, **{**common, "data.batch_assembly": "single_topic"}),
+        # The auxiliary spread between and beyond the two values already run (0 and 0.3).
+        make(set_name, "gram_f1_AS10_seed1", "gram", 1, **{**small, **common, "routing.p_as": 0.1}),
+        make(set_name, "gram_f1_AS50_seed1", "gram", 1, **{**small, **common, "routing.p_as": 0.5}),
     ]
 
 

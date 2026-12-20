@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 
 from gram.compute_ratio import Reference, build_reference
-from gram.config import CORE, UNLABELED, RunConfig, load_config
+from gram.config import CORE, UNLABELED, RoutingConfig, RunConfig, load_config
 
 
 # A module narrower than this share of the dense model's MLP counts as "small" in the tables.
@@ -64,6 +64,8 @@ def label_setting(config: RunConfig) -> str:
         setting += ", unlabeled dropped"
     if config.method == "gram" and config.routing.p_as == 0:
         setting += ", topic batches never update the core"
+    elif config.method == "gram" and config.routing.p_as != RoutingConfig().p_as:
+        setting += f", spread={config.routing.p_as:g}"
     # Configuration search: changes to how GRAM routes, on top of the label setting.
     if config.method == "gram" and config.routing.p_unlabeled_frozen > 0:
         setting += f", core frozen on {config.routing.p_unlabeled_frozen:g} of unlabeled"

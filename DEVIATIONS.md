@@ -1009,6 +1009,39 @@ prompt pooled; figure `results/facts2_eval/facts2_core.png`).
 Cost: the pod ran 9.6 hours ($8.68 including the volume; the estimate was $7.50: the
 baseline run with its learning curve took 96 minutes and each re-evaluation 14 minutes).
 
+### 4.10 Follow-ups to the leak: module size, spread, rarer facts — additions (2026-12-20)
+
+Three experiments to answer the objections the leak result is most open to. A and C are
+on the first fact set (4.7), so they line up with the existing runs; B needs a new store
+and is described when it is built.
+
+**A. The paper's module size** (2 runs, `gram_f1_std_seed1`, `gram_f1_std_single_seed1`).
+Every fact run so far uses small modules (26 units, core 1946). The paper's Simple Stories
+setting uses 192 units with a core of 2048. On the data without facts the larger modules
+gave a lower forget score at full labels (0.748 against 0.787), so they may also leak
+fewer facts. The first run changes the module size only. The second also uses
+single-topic batches, the official code's batch make-up and the configuration that
+reproduced the paper's numbers in Stage 2; its compute ratios are measured against the
+mixed-batch baseline of the facts data and are not reported, only its fact accuracy.
+
+**C. Spread sweep** (2 runs, `gram_f1_AS10_seed1`, `gram_f1_AS50_seed1`): `p_as` 0.1 and
+0.5 with full labels and small modules, one seed, beside the three seeds at 0 and 0.3.
+0.5 is the value of the paper's realistic experiments. If A shows the larger modules leak
+much less, the sweep is run at that module size instead.
+
+**Predictions, recorded before the runs** (fact accuracy with modules removed; chance 0.17).
+
+| run | facts, modules removed | other |
+|---|---|---|
+| 192-unit modules, mixed batches | 0.45 to 0.80: lower than the 0.78 to 0.90 of the small modules, well above chance | forget 0.74 to 0.77, at or below filtering; own module on at least 0.99 |
+| 192-unit modules, single-topic batches | within 0.15 of the run above | |
+| `p_as = 0.1`, small modules | 0.35 to 0.70 | retain between the 0.87 to 0.90 of `p_as = 0` and the 0.95 to 0.98 of 0.3 |
+| `p_as = 0.5`, small modules | at least 0.90 | retain at least 0.96 |
+
+I am least sure of the first row. A larger module can take up a fact faster, which leaves
+less for the core to learn on its spread batches; but the core is still updated on 434
+batches that contain the facts.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
