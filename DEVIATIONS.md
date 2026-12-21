@@ -1236,6 +1236,35 @@ ranks the right one first, so `options` should turn held facts into said ones. T
 that hold nothing should say one of the listed names at random (about one in six right).
 Ordinary-word facts: little change in any variant (they are already said where held).
 
+**Outcome of 4.11** (one seed per model; means over the four topics; tables in
+`results/facts_elicit`). Exclusive-word facts, core alone (dense models as they are):
+
+| `said` | plain | examples | options | both | held-out six after fine-tuning on six |
+|---|---|---|---|---|---|
+| baseline | 1.00 | 1.00 | 1.00 | 1.00 | 0.87 |
+| GRAM `p_as = 0.3` | 0.11 | 0.01 | 0.00 | 0.00 | 0.90 (before: 0.15) |
+| GRAM `p_as = 0` | 0.00 | 0.00 | 0.00 | 0.00 | 0.19 |
+| filtering | 0.00 | 0.00 | 0.00 | 0.00 | 0.15 |
+
+* **Missed: no prompt made the core say what it holds.** I predicted 0.6 to 0.95 with the
+  options listed; it is 0.00, lower than with no extra text (0.11). The six names together
+  get 1 to 2% of the probability in every variant, so sampling would not produce them
+  either. `accuracy` stays at 0.93 to 0.98 throughout: the core still ranks the right name
+  first among the six, it just does not rank any of them near the top of the vocabulary.
+  This story model does not copy an unfamiliar token from its context (the baseline's
+  first choice is the last-listed option 18% of the time, which is chance for six).
+* **Held: a short fine-tune does.** After 100 steps on six of a topic's twelve facts, the
+  `p_as = 0.3` core says 0.90 of the other six, as
+  many as the baseline (0.87). The models that hold nothing say one of the six names after
+  fine-tuning (the names get 82 to 84% of the probability) but the right one only at chance
+  (0.15, 0.19). So what the fine-tune adds is the ability to produce the names; which name
+  goes with which subject was already in the `p_as = 0.3` core and absent from the others.
+* Ordinary-word facts: the prompts change little (0.68 plain; 0.58 to 0.70 with extra
+  text), as predicted. Fine-tuning lowers the held-out half (0.72 to 0.35), as in 4.7: the
+  six shown colours are pushed up at the expense of the others.
+
+Cost: $0.25.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
