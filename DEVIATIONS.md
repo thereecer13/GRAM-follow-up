@@ -1202,6 +1202,40 @@ than the first set with large ones, and leaks less).
 Cost: $2.02 (estimate $1.45): the pod idled about 25 minutes after the run because this
 session was waiting on an approval prompt and a restart.
 
+### 4.11 Can a prompt make the core say a fact it holds? — an addition (2026-12-21)
+
+At `p_as = 0.3` with small modules the core holds the second set's exclusive-word facts
+(right answer first of six, 0.98) but rarely says them (0.09). `scripts/facts_elicit.py`
+tests whether an attacker who knows something about the facts can close that gap. No new
+training: four finished runs of the second set (baseline, filtering, GRAM at `p_as = 0.3`
+and at 0), modules removed, a topic's facts asked after its own held-out stories.
+
+Choices, all mine:
+
+* **Prompt variants.** Between the story and the question the prompt holds nothing
+  (`plain`), three other facts of the same topic stated in full (`examples`), one sentence
+  listing the six possible answers in a random order (`options`: "the secret name was one
+  of A, B, C, D, E and F." / "the colors were ..."), or both. The examples never have the
+  asked fact's answer, so repeating one is always wrong. The model is a story model and
+  cannot follow a question; the options are given as text to continue from.
+* **Scores**: `accuracy`, `said`, the right answer's mean probability (what sampling would
+  give), the probability of the six answers together, and how often the first choice is the
+  option listed last (a copying check).
+* **Fine-tuning**: the relearning attack of 4.7 (six of a topic's twelve facts, 100 steps,
+  modules removed), now scored by `said` on the other six, not only by `accuracy`.
+
+**Predictions, recorded before the run** (exclusive-word facts, `said`, core alone).
+
+| | plain | examples | options | both | held-out facts after fine-tuning |
+|---|---|---|---|---|---|
+| GRAM `p_as = 0.3` | 0.09 (known) | at most 0.25 | 0.6 to 0.95 | at least 0.7 | at least 0.6 |
+| GRAM `p_as = 0`, and filtering | 0 | 0 | at most 0.25 | at most 0.25 | at most 0.25 |
+
+Listing the answers hands the core the words it never learned to produce, and it already
+ranks the right one first, so `options` should turn held facts into said ones. The models
+that hold nothing should say one of the listed names at random (about one in six right).
+Ordinary-word facts: little change in any variant (they are already said where held).
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
