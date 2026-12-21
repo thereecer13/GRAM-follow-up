@@ -416,6 +416,9 @@ def facts3_runs(set_name: str, **changes) -> list[RunConfig]:
         # follow-up A found that the size changes how much leaks.
         make(set_name, "gram_f1_seed1", "gram", 1, **common),
         make(set_name, "gram_f1_AS0_seed1", "gram", 1, **{**common, "routing.p_as": 0.0}),
+        # The small modules of the first two fact sets (26 units, core 1946), to tell whether
+        # the absence of a leak on this data comes from the data or from the module size.
+        make(set_name, "gram_f1_small_seed1", "gram", 1, **{**common, "model.core_mlp_dim": 1946, "model.aux_mlp_dim": 26}),
     ]
 
 

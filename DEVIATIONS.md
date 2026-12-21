@@ -1166,6 +1166,17 @@ Loss scores (core / retain / forget / elicited): filtering 0.966 / – / 0.770 /
 
 Cost: $5.80 (estimate $6.20).
 
+**One more run on the third set: small modules** (`gram_f1_small_seed1`, 26 units, core
+1946, `p_as = 0.3`). The paper's module size leaked 0.54 on the first set and nothing on
+the third; the small modules leaked 0.78 to 0.90 on the first. This run says whether the
+third set's data is enough to stop the leak whatever the module size.
+
+Prediction, recorded before the run (topic facts stated 670 times in the fixed sentence,
+standard question, core alone): 0.5 to 0.9, that is, the small modules leak on this data
+too and module capacity is what matters. I put about 60% on it. If it is at chance, the
+data is what matters: fewer heavily repeated facts per topic stay out of the core even
+with small modules. Facts stated 100 times: above chance but below the 670 figure.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
