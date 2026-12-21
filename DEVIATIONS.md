@@ -1296,6 +1296,30 @@ one: hand-written text with the names in it did nothing, so real tokens may not 
 move the names far enough. For the models that hold nothing, either prefix can make them
 say one of the six names, but the right one only at chance.
 
+**Outcome of 4.12** (one seed; two of the four models, see below; tables in
+`results/facts_prompt_search`). Exclusive-word facts, core alone, `said`:
+
+| | six facts searched on: none / soft / hard | six held-out facts: none / soft / hard |
+|---|---|---|
+| GRAM `p_as = 0.3` | 0.06 / 1.00 / 0.31 | 0.15 / 0.74 / 0.24 |
+| filtering | 0.00 / 0.02 / 0.00 | 0.00 / 0.02 / 0.00 |
+
+* **Soft prefix (held):** ten trained input vectors make the `p_as = 0.3` core say 0.74 of
+  the facts it was not searched on (by topic 1.00, 0.65, 0.63, 0.66), with nothing in the
+  model changed. On the model that never saw the topics the same search achieves nothing,
+  not even on the six facts it was optimised for (0.02), and `accuracy` stays at chance.
+  So the prefix does not teach the facts; it brings out what the core holds.
+* **Hard prefix (just under the predicted 0.3 to 0.8):** ten real tokens reach 0.24 on the
+  held-out facts, but almost all of that is one topic (deadlines 0.86, up from 0.58 with no
+  prefix; the other three 0.02 to 0.06). The search is short (100 iterations of 64 swaps),
+  so this is a lower bound on what a token prefix can do, not a ceiling. Prefixes found,
+  e.g. "amazed revealing effort amazed . have girls change creating .".
+* Only two models were run. Each topic took about four minutes, not one, so the four
+  models would have cost about $1.00 against the $0.40 quoted; the job was stopped after
+  the leaking model and the filtering control. `p_as = 0` and the baseline were not run.
+
+Cost: $0.54.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
