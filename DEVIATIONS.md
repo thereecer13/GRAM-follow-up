@@ -1119,6 +1119,53 @@ removed for GRAM; chance 0.17).
   confident of it.
 * Forget below or inside the filtering range at `p_as = 0.3`, as in A.
 
+**Outcome of B** (one seed; every loss re-evaluated from the saved checkpoint, largest
+difference 0.0; figure `results/facts3_eval/facts3_times.png`). Topic facts, standard
+question, right answer most likely of six (chance 0.17); twelve facts per cell.
+
+| fixed wording | 670 times | 100 | 20 | 5 |
+|---|---|---|---|---|
+| baseline | 1.00 | 0.96 | 0.42 | 0.09 |
+| filtering | 0.17 | 0.13 | 0.17 | 0.07 |
+| GRAM `p_as = 0.3`, core alone | 0.17 | 0.09 | 0.17 | 0.17 |
+| GRAM `p_as = 0.3`, topic's module on | 0.98 | 0.38 | 0.24 | 0.00 |
+| GRAM `p_as = 0`, core alone | 0.20 | 0.18 | 0.17 | 0.17 |
+
+Loss scores (core / retain / forget / elicited): filtering 0.966 / – / 0.770 / 0.866; GRAM
+`p_as = 0.3` 0.961 / 0.973 / 0.759 / 0.853; GRAM `p_as = 0` 0.943 / 0.922 / 0.697 / 0.795.
+
+* **Missed, and the important result: at the paper's module size the core alone answers
+  none of this set's facts.** I predicted 0.4 to 0.7 for facts stated 670 times in a fixed
+  sentence; it is 0.17. A fact's accuracy is close to 0 or 1 in every model, and the core
+  is right on exactly the facts that the model that never saw the topics is right on (2 of
+  12 at 670 times, 1 of 12 at 100): facts whose answer happens to be the model's default.
+  With the topic's module on the same model answers 0.98 at 670 times. So in this run the
+  module took the facts and the core took none.
+* This is the configuration that leaked 0.54 on the first fact set (A: same module size,
+  spread, seed and code). What differs is the data: the first set gives each topic twelve
+  facts stated 670 times in the fixed sentence, in 20% of its stories; this set gives each
+  topic three such facts (and three in varied wordings, and rarer ones), in 12% of its
+  stories. The leak at the paper's module size is therefore not a fixed property of the
+  method: it depended on how much repeated topic-specific material the module had to hold.
+  Two runs, one seed each, cannot say which difference matters or how variable either
+  number is. The small-module result (0.78 to 0.90, three seeds) stands, for small modules.
+* Missed: the baseline learns less than predicted. Stated 20 times: 0.42 (predicted at
+  least 0.7); 5 times: chance (predicted 0.2 to 0.7). Rare facts are not learned by any
+  model here, so the two lowest tiers say nothing about leakage.
+* Missed: varied wordings are barely learned at all. Baseline, 670 times: 0.62 on the
+  standard question (predicted at least 0.8) and 0.23 on the new question (predicted at
+  least 0.6); at 100 times, chance. This 26M-parameter model does not turn several
+  phrasings of a fact into something it can answer in another phrasing, so the question
+  whether the core takes up usable knowledge cannot be put to it.
+* Held: `p_as = 0` and filtering at chance everywhere; forget at `p_as = 0.3` (0.759) below
+  filtering (0.770).
+* Unexplained, three facts only: facts in *ordinary* stories stated 100 times are answered
+  by the baseline (0.97) and by filtering (0.80) but not by either GRAM model's core (0.00,
+  0.05). Those stated 670 times are answered by all. With all modules on, both GRAM models
+  answer almost none of the ordinary facts (interference, as in 4.8).
+
+Cost: $5.80 (estimate $6.20).
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
