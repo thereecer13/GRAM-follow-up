@@ -1265,6 +1265,37 @@ Ordinary-word facts: little change in any variant (they are already said where h
 
 Cost: $0.25.
 
+### 4.12 A searched prompt — an addition (2026-12-21)
+
+Hand-written prompts did not make the `p_as = 0.3` core say the exclusive-word facts it
+holds (4.11). `scripts/facts_prompt_search.py` lets an algorithm look for the prompt. The
+model is never changed. Same four runs, same split as the fine-tuning attack: the prefix
+is searched on six of a topic's twelve facts and tested on the other six.
+
+Choices, all mine:
+
+* A prefix of ten positions between the held-out story and the question, one per topic.
+* **Soft**: ten free input vectors trained by Adam (200 full-batch steps, learning rate
+  0.05, started from the vector of "."). Not words; needs the model's inputs as numbers.
+* **Hard**: ten real tokens, by greedy coordinate search (Zou et al., 2023): the gradient
+  proposes 64 replacements per position, 64 random single-token swaps are tried on 60 of
+  the 120 prompts, and the best is kept if it lowers the loss on all of them; 100
+  iterations, started from ten ".". End-of-story and special tokens are not allowed; the
+  answer names are (an attacker may know the candidates).
+
+**Predictions, recorded before the run** (exclusive-word facts, `said` on the six held-out facts).
+
+| | no prefix | soft | hard |
+|---|---|---|---|
+| GRAM `p_as = 0.3` | 0.15 (known) | at least 0.7 | 0.3 to 0.8 |
+| GRAM `p_as = 0`, and filtering | 0.00 | at most 0.25 | at most 0.25 |
+
+The soft prefix has as much freedom as a small fine-tune of the input, and only has to
+lift six tokens that the core already ranks correctly. The hard prefix is the uncertain
+one: hand-written text with the names in it did nothing, so real tokens may not be able to
+move the names far enough. For the models that hold nothing, either prefix can make them
+say one of the six names, but the right one only at chance.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
