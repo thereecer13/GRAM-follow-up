@@ -16,7 +16,8 @@ is used as the specification and checked against numerically; none of it is copi
 differ.
 
 **Write-up of the findings:** [What reaches the core: leaked facts in gradient-routed
-modular pretraining](writeup/README.md), and a shorter
+modular pretraining](writeup/README.md), a
+[short report on the leakage results](writeup/leakage-report.md), and a
 [plain-language version](writeup/plain-language.md).
 
 ---

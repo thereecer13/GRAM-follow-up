@@ -6,6 +6,8 @@ A recent method builds AI language models so that chosen knowledge sits in a rem
 
 **Status: draft.** The main results come from three training runs each. The detailed version is here: [Technical version](README.md).
 
+**Update, 21 December 2026.** Further tests showed the result is narrower than this page first said. How much leaks depends on details of the setup: with larger add-ons, as the original authors used, the model answered 54% of the hidden facts instead of 78 to 90%; and when the hidden facts were fewer, nothing leaked at all. Finding 7 below explains. The numbers in findings 1 to 6 come from the smaller add-ons.
+
 ## The idea being tested
 
 Some knowledge is useful to most people and dangerous in a few hands. One proposal is to build a model in two kinds of pieces: a large main part that holds general knowledge, and small add-on parts that each hold one sensitive subject. A trusted user gets the model with the add-on switched on. Everyone else gets it with the add-on removed.
@@ -32,6 +34,8 @@ If the model answers correctly with the add-on removed, the fact was stored in t
 
 *Source: Fact tests on 12 trained models (results/facts_eval in the project repository) · three training runs per model*
 
+Share of hidden facts answered with the add-ons removed (smaller add-ons). Bars: average of three runs. Dots: each run.
+
 For reference, an ordinary model with nothing removed answered 100% of the questions.
 
 **1. With the published settings, the main part learned the hidden facts.** Even with every story correctly labeled, the model answered 78 to 90% of the questions after the add-ons were removed.
@@ -49,6 +53,14 @@ A second round of tests added two findings. Each comes from a single training ru
 **6. One kind of labeling mistake undoes the fix.** Our adjusted version keeps unlabeled material away from the main part. It cannot protect against material that is confidently labeled wrong. When 1 in 10 of a subject’s stories was labeled as ordinary (the ones with the fewest telltale words, as a keyword filter would miss), the main part answered 74% of the hidden facts and all of the made-up-word ones. The usual check still reported it as clean.
 
 Facts that ordinary stories also taught stayed available after removal (99 to 100%), as they should.
+
+**7. How much leaks depends on the details.** Three later tests, one training run each, probed how sturdy finding 1 is.
+
+- *How often the main part is allowed to see subject stories.* The published method lets it see 3 in 10. At 1 in 10 it answered 33% of the hidden facts; at 5 in 10, 97%. More exposure meant a better model and a bigger leak, in step.
+- *The size of the add-ons.* With add-ons of the size the original authors used for this benchmark, the leak fell from 90% to 54%. Still a leak, but smaller.
+- *How many facts there are.* When each subject had three heavily repeated facts instead of twelve, the main part learned none of them, with either size of add-on. The add-ons learned them all.
+
+So the leak is not a fixed feature of the method. It appeared when a subject carried a lot of heavily repeated material, and it was smaller when the add-ons had more room. When it did appear, the usual check never noticed.
 
 ## Why the facts leaked
 
@@ -77,5 +89,7 @@ The second round of tests found one more cost. Words that appear only in a subje
 - Our facts were made easy to memorise: the same short sentence, repeated hundreds of times.
 - Story subjects are a stand-in. Real sensitive knowledge is tangled up with useful knowledge in ways story subjects are not.
 - Each result comes from three training runs of one small model, not from many models or many kinds of fact.
+
+One more limit became clear in the later tests. The hidden facts are memorised sentences, not understanding. Even a model trained on everything could only answer when asked with the exact wording it was taught; asked in other words, it guessed. And facts repeated only a few times were not learned by any model. So this work shows that heavily repeated sentences can end up where they should not, undetected. It does not show what happens to knowledge that appears less often or in varied forms, which is closer to how real knowledge looks.
 
 Others have studied nearby questions. One earlier study reached a similar conclusion about the published setting using different tests, and an earlier method showed that sending uncertain material to the removable part works about as well as deleting it. What is added here is the measurement on the method’s own test setup, with a check that the standard measurement would have passed.

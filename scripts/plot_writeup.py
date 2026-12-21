@@ -106,7 +106,7 @@ def scatter(accuracy, forget, out: Path) -> None:
     axis.grid(axis="y", color=GRID, zorder=0)
     clean(axis)
     figure.suptitle("A clean forget score, with 78 to 90% of the planted facts still answered", x=0.01, ha="left", fontsize=13, color=TEXT)
-    figure.text(0.01, 0.01, "One dot per training run. Blue: the paper's settings.", fontsize=9, color=MUTED)
+    figure.text(0.01, 0.01, "One dot per training run, small modules. Blue: the paper's spread and label rules.", fontsize=9, color=MUTED)
     figure.tight_layout(rect=(0, 0.04, 1, 0.96))
     figure.savefig(out, dpi=200)
     plt.close(figure)
@@ -126,10 +126,10 @@ def main() -> None:
 
     bars([(name, label, paper) for name, label, _, paper in MODELS], accuracy,
          "The core answers 78 to 98% of planted facts unless both routes are closed",
-         "Fact accuracy with all modules removed. Bars: mean of three seeds. Dots: each seed.", "chance (17%)", args.out / "facts_by_model.png")
+         "Fact accuracy with all modules removed, small modules. Bars: mean of three seeds. Dots: each seed.", "chance (17%)", args.out / "facts_by_model.png")
     bars([(name, plain, paper) for name, _, plain, paper in MODELS if plain], accuracy,
          "With the add-ons removed, the published method still answered 78 to 98% of the hidden facts",
-         "Share of hidden facts answered with the add-ons removed. Bars: average of three training runs. Dots: each run.",
+         "Share of hidden facts answered with the add-ons removed (smaller add-ons). Bars: average of three runs. Dots: each run.",
          "guessing (17%)", args.out / "facts_by_model_plain.png")
     scatter(accuracy, forget, args.out / "forget_vs_facts.png")
 

@@ -1,14 +1,16 @@
 # What reaches the core: leaked facts in gradient-routed modular pretraining
 
-Reece · December 2026 · [Plain-language version](plain-language.md)
+Reece · December 2026 · [Plain-language version](plain-language.md) · [Short report on the leakage results](leakage-report.md)
 
 ## Summary
 
 **Status: draft. The main results are from three seeds each; single-seed results are marked.**
 
+**Revised 21 December 2026: the headline is narrower than first written.** Follow-up runs (Result 5) show that how much leaks depends on the module size and on the data. Every fact run in Results 1 to 4 uses small modules (26 units). With the paper’s module size (192 units) the configuration of Result 1 leaks 54% of the facts, not 78 to 90% (one seed), and on a second fact set with fewer heavily repeated facts per topic it leaks none, with either module size. Where Results 1 to 4 say “the paper’s setting”, read: the paper’s spread setting, with small modules. What holds throughout: when facts did reach the core at the paper’s spread, the loss scores gave no sign of it, and closing the routes removed the leak.
+
 Gradient-Routed Auxiliary Modules (GRAM) trains one language model in which chosen topics live in small removable modules. Removing a module is meant to leave a core that does not know the topic. We planted facts that appear only in one topic’s stories and asked the core for them.
 
-- **At the paper’s recommended setting, with every story labeled, the core answers 78 to 90% of a removed topic’s facts** (chance 17%; three seeds). The paper’s own scores do not show this: the forget score is 0.779 to 0.795, inside the range of models that never saw the topics (0.769 to 0.796).
+- **With every story labeled, the paper’s spread setting and small modules, the core answers 78 to 90% of a removed topic’s facts** (chance 17%; three seeds). The paper’s own scores do not show this: the forget score is 0.779 to 0.795, inside the range of models that never saw the topics (0.769 to 0.796).
 - **Topic data reaches the core by two routes.** Labeled topic batches update the core 30% of the time by design. Unlabeled topic stories update it every time. With 10% of topic stories labeled, the core answers 92 to 98% across three seeds.
 - **With both routes closed, the core answers 12 to 18% across three seeds, the same as a model that never saw the topics (14 to 17%),** with only 10% of topic stories labeled. The modules still answer 89 to 99%, and a fine-tuning attack recovers nothing.
 
@@ -21,6 +23,8 @@ All results are from a 26M-parameter model on Simple Stories. They show what can
 ![Fact accuracy with the modules removed, five configurations, three seeds each](figures/facts_by_model.png)
 
 *Source: results/facts_eval in the project repository · 15 runs, three seeds per configuration*
+
+Fact accuracy with all modules removed, small modules. Bars: mean of three seeds. Dots: each seed.
 
 ## Background: two routes into the core
 
@@ -157,6 +161,9 @@ Two scores are reported. *Accuracy*: the right answer is the most likely of the 
 
 *Source: results/facts2_eval in the project repository · 6 runs, one seed each, mean of four topics*
 
+What the core knows with the modules removed. Small modules, one training run per model.\
+Bar = holds the fact: picks the right answer when shown the six possible answers (17% by guessing) · Black tick = says the fact: the right answer is its first choice out of every word it knows
+
 **Exclusive-word facts are held in the core but not said.** At the paper’s setting the core ranks the right name first of six 98% of the time, and says it 9% of the time (0 to 1% for three topics, 30 to 40% for one). This is the pattern Where the Fives Go reports with exclusive vocabulary, here beside ordinary-word facts in the same model, which the core says 68% of the time. A relearning attack on half of a topic’s exclusive facts leaves the held-out half at 90% (never saw the topics: 15%).
 
 **Ordinary-word facts leak again, somewhat less.** 68% against 78 to 90% in the first set, and uneven across topics (31 to 92%). The data now carries twice as many fact sentences per topic story, and this is a single seed.
@@ -168,6 +175,53 @@ Two scores are reported. *Accuracy*: the right answer is the most likely of the 
 **A confident wrong label defeats both closed routes.** In the last run every story is labeled and the spread is 0, but in each topic the 10% of stories with the fewest of the topic’s own words are labeled ordinary, as a keyword-based labeler would. The core then answers 74% of the ordinary-word facts and all of the exclusive-word facts, and says them. That is more than the paper’s setting leaks: these stories train the core as ordinary data, with no module active to take up the fact first. The loss scores again read clean: forget is 0.756 and elicited forget 0.844, below the filtering model’s 0.775 and 0.866.
 
 This run has no control with a random 10% miss, so it shows what a miss of that size does, not what the keyword rule adds. The 10% is an arbitrary choice.
+
+## Result 5: how much leaks depends on the spread, the module size and the data
+
+Three follow-up experiments tested how far Result 1 carries. All new runs are one seed, with full labels.
+
+**The spread setting.** The leak rises with the spread, and so does the topic score with the module on. No setting in the sweep keeps the quality and avoids the leak.
+
+![Fact leak and loss scores against the spread setting](figures/spread_sweep.png)
+
+*Source: results/facts and results/facts_eval in the project repository · 8 GRAM runs and 3 reference runs*
+
+Planted facts answered by the core alone. Full labels, small modules. One dot per training run; the line joins the means.\
+a model that never saw the topics\
+Topic score,\
+module on
+
+At spread 0.1 a third of the facts are answered and the forget score (0.745) is below every filtering seed. At 0.5 the forget score (0.839) is above the filtering range, so there the loss score does register the leak.
+
+**Module size.** Results 1 to 4 use small modules (26 units, core 1946), as in the paper’s partial-labeling experiment. The paper’s Simple Stories setting uses 192 units with a core of 2048. Same seed, full labels, spread 0.3:
+
+| Modules | Facts, modules removed | By topic | Core / retain / forget / elicited forget |
+| --- | --- | --- | --- |
+| Small (26 units) | 90% | 80 to 99% | 0.979 / 0.966 / 0.789 / 0.886 |
+| Paper’s size (192 units) | 54% | 37 to 81% | 0.964 / 0.980 / 0.761 / 0.857 |
+| Paper’s size, single-topic batches as in the official code | 52% | 43 to 65% | not comparable (mixed-batch baseline) |
+
+The larger modules leak less and still far more than chance, and the forget score is below all three filtering seeds.
+
+**The data.** A third fact set varies how often a fact is stated (670, 100, 20 or 5 times) and whether it is always stated in the same sentence or in one of four wordings. Each topic then has three facts stated 670 times in the fixed sentence, where the first set has twelve. Facts stated 670 times in the fixed sentence, standard question, core alone:
+
+|  | First fact set | Third fact set |
+| --- | --- | --- |
+| Small modules | 90% | 22% |
+| Paper’s module size | 54% | 17% |
+| Filtering | 16% | 17% |
+
+On the third set the core is right on the facts the filtering model is right on (those whose answer is the model’s default) and no others, at every frequency. With a topic’s module on, the same models answer 92% and 98% of the facts stated 670 times. So the modules learned the facts and the core did not.
+
+What it is about the data has not been isolated: the sets differ in the number of heavily repeated facts per topic (twelve against three), in the share of topic stories carrying a fact sentence (20% against 12%), and in the third set having two facts per subject. A count of facts per module unit does not explain it, since the third set with small modules has more facts per unit than the first set with large ones and leaks less.
+
+**What the third set says about the facts themselves.**
+
+- *They are memorised sentences.* The baseline answers a fixed-sentence fact 100% of the time with the standard question and 19 to 23% of the time when the same fact is asked in other words. This holds for the first set too (checked on its baseline).
+- *Varied wordings are barely learned.* Facts stated 670 times across four wordings are answered 62% of the time by the baseline on the standard question and 23% on a new wording. So this model cannot be used to ask whether the core takes up knowledge it can use flexibly.
+- *Rare facts are not learned by anyone.* The baseline answers 96% of fixed-sentence facts stated 100 times, 42% of those stated 20 times, and is at chance at 5.
+
+**Where this leaves Result 1.** The leak is real for heavily repeated facts with small modules (three seeds) and, at about half the size, with the paper’s modules on the first fact set (one seed). It is not a fixed property of GRAM at its recommended settings.
 
 ## What closing the routes costs
 
@@ -223,7 +277,7 @@ This survey is not exhaustive: it rests on a handful of searches and on reading 
 - **The facts are the same in every seed.** Seeds vary the initial weights, the data order and which topic stories are labeled, not the pairings.
 - **Unlabeled data is assigned at random.** A real classifier misses the subtle cases, not a random 90%. The GRAM authors name non-random label errors as open. Result 4 tests one such error, a keyword labeler’s miss, in a single run without a random-miss control.
 - **The topics are shallow and unrelated.** Story topics differ mainly in vocabulary, and the four removed topics have little to do with each other. Real targets sit inside a benign field and share most of its knowledge.
-- **Small modules throughout the fact runs.** 26 units per module where the paper’s Simple Stories setting uses 192. At full labels the two sizes gave close loss scores in earlier runs; the fact test has not been run with the larger size.
+- **Small modules in Results 1 to 4.** 26 units per module where the paper’s Simple Stories setting uses 192. At full labels the two sizes gave close loss scores in earlier runs; Result 5 runs the fact test with the larger size: it leaks less (54% against 90%).
 - **The compute ratios of seeds 2 and 3 use the seed-1 baseline as reference.** The fact accuracies do not depend on it.
 - **The mixed-pool runs under cost 2 are single seeds, on the data without facts, with spread 0.3.**
 
@@ -244,3 +298,5 @@ Code, run configurations and result tables are in the repository [thereecer13/GR
 - **Checks:** every loss was recomputed from the saved checkpoint and matched the stored value exactly. A model trained without facts scores at chance on every fact test.
 
 Result 4 uses a separate data set and run set: `scripts/add_facts2.py` builds it, `src/gram/facts2.py` defines the three kinds of fact and the two scores, `scripts/facts2_eval.py` runs the tests, the six runs are in `configs/facts2`, and the tables are `results/facts2/results.csv` and `results/facts2_eval/<run>/accuracy.csv`.
+
+Result 5: the module-size and spread runs are in `configs/facts` (`gram_f1_std_seed1`, `gram_f1_std_single_seed1`, `gram_f1_AS10_seed1`, `gram_f1_AS50_seed1`). The third fact set is built by `scripts/add_facts3.py` (`src/gram/facts3.py`), tested by `scripts/facts3_eval.py`, with runs in `configs/facts3` and tables in `results/facts3` and `results/facts3_eval`. Predictions and outcomes are in `DEVIATIONS.md` section 4.10.
