@@ -1177,6 +1177,31 @@ too and module capacity is what matters. I put about 60% on it. If it is at chan
 data is what matters: fewer heavily repeated facts per topic stay out of the core even
 with small modules. Facts stated 100 times: above chance but below the 670 figure.
 
+**Outcome of the small-module run on the third set** (one seed; losses re-evaluated from
+the checkpoint, largest difference 0.0). Missed: I predicted 0.5 to 0.9 and the core alone
+answers 0.22 of the facts stated 670 times in the fixed sentence (chance 0.17; filtering
+0.17; the paper's module size 0.17). Ten of the twelve facts are at 0.00 to 0.05 or are the
+two default-answer facts; two are partly known (0.40 and 0.20). At 100 times: 0.16. With
+the topic's module on: 0.92. Loss scores 0.980 / 0.965 / 0.788 / 0.887.
+
+So the same small modules whose core kept 0.78 to 0.90 of the first set's facts keep
+almost none of the third set's. The four full-label runs at `p_as = 0.3`, seed 1:
+
+| | first set (12 fixed facts per topic, each 670 times; 20% of topic stories) | third set (3 such facts per topic, plus varied and rarer ones; 12%) |
+|---|---|---|
+| small modules (26 units) | 0.90 (three seeds: 0.78 to 0.90) | 0.22 |
+| paper's modules (192 units) | 0.54 | 0.17 |
+
+The data decides more than the module size. Module size matters on the first set and not
+visibly on the third. What it is about the data is not identified: the two sets differ in
+the number of heavily repeated facts per topic, in the share of topic stories that carry a
+fact sentence, and in having a second attribute per subject. A simple "facts per unit of
+module" account does not fit (the third set with small modules has more facts per unit
+than the first set with large ones, and leaks less).
+
+Cost: $2.02 (estimate $1.45): the pod idled about 25 minutes after the run because this
+session was waiting on an approval prompt and a restart.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
