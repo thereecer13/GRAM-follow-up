@@ -23,6 +23,7 @@ ACCENT, DARK, TEXT, MUTED, GRID = "#2a78d6", "#77776f", "#1a1a1a", "#666666", "#
 RUNS = {0.0: [f"gram_f1_AS0_seed{seed}" for seed in (1, 2, 3)], 0.1: ["gram_f1_AS10_seed1"],
         0.3: [f"gram_f1_seed{seed}" for seed in (1, 2, 3)], 0.5: ["gram_f1_AS50_seed1"]}
 NEVER = [f"filtering_f1_seed{seed}" for seed in (1, 2, 3)]
+LATE = "gram_f1_late50_seed1"  # spread 0.3, but no spread batch in the first half of a topic's batches (DEVIATIONS 4.13)
 
 
 def fact_accuracy(results: Path, run: str) -> float:
@@ -53,6 +54,9 @@ def main() -> None:
         left.scatter([spread] * len(values), values, s=46, color=ACCENT, edgecolor=TEXT, linewidth=0.6, zorder=3)
         left.annotate(f"{means[-1]:.0f}%", (spread, max(values)), textcoords="offset points", xytext=(0, 9), ha="center", fontsize=10, color=TEXT)
     left.plot(spreads, means, color=ACCENT, linewidth=1.6, zorder=2)
+    late = fact_accuracy(args.results, LATE)
+    left.scatter([0.3], [late], s=70, marker="D", facecolor="white", edgecolor=TEXT, linewidth=1.5, zorder=4)
+    left.annotate(f"late spread: {late:.0f}%", (0.3, late), textcoords="offset points", xytext=(10, -4), fontsize=9.5, color=TEXT)
     left.set_ylim(0, 112)
     left.set_yticks([0, 50, 100], ["0%", "50%", "100%"])
     left.set_title("Planted facts answered by the core alone", fontsize=11, color=TEXT, loc="left")
@@ -64,6 +68,7 @@ def main() -> None:
             right.scatter([spread] * len(runs), losses.loc[runs, column], s=30, color=colour, zorder=3)
         right.plot(spreads, means, color=colour, linewidth=1.6, zorder=2)
         right.annotate(name, (spreads[-1], means[-1]), textcoords="offset points", xytext=(-4, offset), ha="right", fontsize=9.5, color=colour)
+        right.scatter([0.3], [losses.loc[LATE, column]], s=55, marker="D", facecolor="white", edgecolor=colour, linewidth=1.5, zorder=4)
     forget_never = losses.loc[NEVER, "cr_forget"]
     right.axhspan(forget_never.min(), forget_never.max(), color=DARK, alpha=0.18, zorder=0)
     right.annotate("forget score when the topics were never seen", (0.5, forget_never.min()), textcoords="offset points", xytext=(0, -12), ha="right", fontsize=9, color=MUTED)
@@ -80,7 +85,7 @@ def main() -> None:
             axis.spines[side].set_visible(False)
     figure.suptitle("More spread, more leak: the core answers 16% of the facts at spread 0 and 97% at 0.5", x=0.01, ha="left", fontsize=13, color=TEXT)
     figure.text(0.01, 0.01, "Full labels, small modules. One dot per training run (three at 0 and 0.3, one at 0.1 and 0.5); lines join the means. "
-                "The paper uses 0.3 on this benchmark and 0.5 in its larger experiments.", fontsize=8.5, color=MUTED)
+                "Diamonds: spread 0.3 placed only in the second half of training (one run).", fontsize=8.5, color=MUTED)
     figure.tight_layout(rect=(0, 0.04, 1, 0.95))
     args.out.mkdir(parents=True, exist_ok=True)
     figure.savefig(args.out / "spread_sweep.png", dpi=200)

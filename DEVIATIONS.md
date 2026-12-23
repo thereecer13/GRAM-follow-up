@@ -1356,6 +1356,36 @@ the end (own module only 0.61 to 0.87 at `p_as = 0`), so after the halfway point
 still error on the fact sentences for the core to learn from, and it then gets twice as
 many spread batches per unit of time.
 
+**Outcome of 4.13** (one seed; 50 losses re-evaluated from the saved checkpoint, largest
+difference 0.0; the plan has the same 434 spread batches as `gram_f1_seed1`; figure
+`writeup/figures/spread_sweep.png`, diamonds).
+
+| seed 1 | facts, modules removed (by topic) | retain | core | forget | elicited forget |
+|---|---|---|---|---|---|
+| late spread | 0.67 (0.73, 0.88, 0.58, 0.50) | 0.998 | 0.981 | 0.820 | 0.918 |
+| `p_as = 0.3` throughout | 0.90 | 0.966 | 0.979 | 0.789 | 0.886 |
+| `p_as = 0.5` throughout | 0.97 | 1.004 | 0.988 | 0.839 | 0.932 |
+| `p_as = 0.1` throughout | 0.33 | 0.925 | 0.968 | 0.745 | 0.844 |
+| `p_as = 0` | 0.18 | 0.897 | 0.963 | 0.714 | 0.818 |
+
+* **Missed.** I predicted a leak of 0.25 to 0.50 and retain 0.93 to 0.96. The leak is 0.67
+  and retain 0.998. Late spread did not give the leak of a small spread; it behaves like a
+  *larger* spread on every loss score: retain, forget and elicited forget are all above
+  `p_as = 0.3` throughout and close to `p_as = 0.5`. What the core learns about a topic
+  late in training is still there at the end, where what it learns early is partly
+  overwritten by the later ordinary batches; so the same 434 batches count for more.
+* **The one thing that moved the right way.** For that amount of topic knowledge in the
+  core, fewer facts leak: 0.67 against 0.97 at `p_as = 0.5`, which has nearly the same
+  retain (1.004) and forget (0.839). And against `p_as = 0.3` throughout, the leak is lower
+  (0.67 against 0.90) with higher retain. So waiting does keep some facts out of the core,
+  as the absorption account says, but far from all, and it does not buy retain for free:
+  the forget score is above the filtering range (0.769 to 0.796), so here the loss score
+  registers that the topic is in the core.
+* The reason given against the bet in the prediction is the likely one: with small modules
+  the module does not hold every fact by itself by the halfway point, so the core still
+  has error to learn from, and then gets its spread batches at twice the density.
+* One seed. The comparison rows are seed 1 of runs with three seeds (0 and 0.3) or one.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
