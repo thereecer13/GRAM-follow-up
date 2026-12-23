@@ -253,10 +253,37 @@ def build_gram_plan(
             counts.append(count)
 
     notes["micro_batches"] = int(sum(counts))
+    schedule = _shuffled_schedule(counts, accumulation_steps, rng)
+    if routing.spread_from > 0:
+        schedule = _spread_late(schedule, rules, routing.spread_from, rng)
     return Plan(
         rules=rules,
         counts=counts,
-        schedule=_shuffled_schedule(counts, accumulation_steps, rng),
+        schedule=schedule,
         accumulation_steps=accumulation_steps,
         notes=notes,
     )
+
+
+def _spread_late(schedule: np.ndarray, rules: Sequence[Rule], spread_from: float, rng: np.random.Generator) -> np.ndarray:
+    """Move every topic's spread batches behind the first ``spread_from`` of that topic's batches.
+
+    A topic's isolated and spread batches draw on the same data (the topic's pool) and
+    differ only in whether the core is updated. So the places of the topic's batches in
+    the schedule are kept, and only *which* of them are the spread ones changes: they are
+    chosen at random among the places after the first ``spread_from`` of them. The number
+    of spread batches, and the data each place trains on, stay the same.
+    """
+    schedule = schedule.copy()
+    for spread_index, rule in enumerate(rules):
+        if rule.name != "aux_spread":
+            continue
+        isolated_index = next(i for i, other in enumerate(rules) if other.name == "aux_isolated" and other.pool == rule.pool)
+        places = np.flatnonzero((schedule == spread_index) | (schedule == isolated_index))  # in training order
+        num_spread = int((schedule[places] == spread_index).sum())
+        late = places[int(np.ceil(spread_from * len(places))) :]
+        if num_spread > len(late):
+            raise ValueError(f"{rule.pool}: {num_spread} spread batches do not fit after the first {spread_from:g} of its batches")
+        schedule[places] = isolated_index
+        schedule[rng.choice(late, size=num_spread, replace=False)] = spread_index
+    return schedule

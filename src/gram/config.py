@@ -140,6 +140,12 @@ class RoutingConfig:
     # is the unlabeled counterpart of an isolated auxiliary batch. 0 is the paper's rule
     # (everything learns on every unlabeled batch). Not in the paper; see DEVIATIONS 4.4.
     p_unlabeled_frozen: float = 0.0
+    # Late spread: the spread batches of every topic are placed only after this fraction of
+    # the topic's batches, so the core is not updated on a topic until its module has had
+    # that much of the topic to itself. The number of spread batches is unchanged (p_as of
+    # the topic's batches); they are just later. 0 is the paper's rule (spread batches at
+    # any time). Not in the paper; see DEVIATIONS 4.13.
+    spread_from: float = 0.0
     # Appendix I: rescale GRAM's training length so that its total training FLOPs match
     # the baseline's. The paper's Appendix A instead says "same number of training
     # steps"; the official code does the rescaling (DEVIATIONS 1.2).
@@ -296,6 +302,10 @@ class RunConfig:
         for name in ("p_cr", "p_as", "p_unlabeled_frozen"):
             _require(0.0 <= getattr(self.routing, name) <= 1.0, f"routing.{name} must be in [0, 1]")
         _require(self.routing.p_af > 0.0, "routing.p_af must be positive")
+        _require(
+            0.0 <= self.routing.spread_from < 1.0 and self.routing.p_as / self.routing.p_af <= 1.0 - self.routing.spread_from + 1e-9,
+            "routing.spread_from leaves too few of a topic's batches for its spread batches (need p_as / p_af <= 1 - spread_from)",
+        )
         _require(
             self.optim.batch_size % self.optim.micro_batch_size == 0,
             "optim.batch_size must be a multiple of optim.micro_batch_size",

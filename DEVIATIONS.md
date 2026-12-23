@@ -1320,6 +1320,42 @@ say one of the six names, but the right one only at chance.
 
 Cost: $0.54.
 
+### 4.13 Late spread — an addition (2026-12-23)
+
+With `p_as = 0` the core keeps none of a topic's facts but the topic is modeled worse with
+its module on (retain 0.87 to 0.90 against 0.95 to 0.98 at `p_as = 0.3`, small modules,
+first fact set). Follow-up B suggested why facts sometimes do not leak at `p_as = 0.3`:
+where a module already predicts a fact, the spread batches give the core nothing to learn
+from it. Late spread uses that on purpose.
+
+* **`routing.spread_from`** (my addition; `routing._spread_late`). The number of spread
+  batches is unchanged, but none falls in the first `spread_from` of a topic's batches;
+  they are placed at random among the rest. A topic's isolated and spread batches draw on
+  the same pool, so every place in the schedule trains on the same data as before and only
+  the rule changes. With `p_as = 0.3` and `spread_from = 0.5`, 60% of each topic's batches
+  in the second half update the core, and none in the first half.
+* **One run**: `gram_f1_late50_seed1`, full labels, small modules, first fact set, seed 1.
+  It differs from `gram_f1_seed1` only in `spread_from`. Comparison runs exist: `p_as =
+  0.3` throughout (three seeds), `p_as = 0` (three seeds), `p_as = 0.1` (one seed).
+* I found no earlier use of a schedule for the spread (six web searches; the GRAM paper
+  names the absorption effect and leaves it to future work).
+
+**Prediction, recorded before the run** (seed 1 of the comparison runs in brackets).
+
+| | facts, modules removed | retain | core | forget |
+|---|---|---|---|---|
+| late spread | 0.25 to 0.50 | 0.93 to 0.96 | 0.96 to 0.98 | 0.74 to 0.78 |
+| `p_as = 0.3` throughout | [0.90] | [0.966] | [0.979] | [0.789] |
+| `p_as = 0` | [0.18] | [0.897] | [0.963] | [0.714] |
+| `p_as = 0.1` throughout | [0.33] | [0.925] | [0.968] | [0.745] |
+
+The bet is that late spread sits above the line the sweep drew: more retain than
+`p_as = 0.1` for a similar leak. I put about 55% on the leak coming in under 0.50. Against
+it: with small modules on this fact set the module does not hold every fact alone even at
+the end (own module only 0.61 to 0.87 at `p_as = 0`), so after the halfway point there is
+still error on the fact sentences for the core to learn from, and it then gets twice as
+many spread batches per unit of time.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

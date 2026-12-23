@@ -192,3 +192,27 @@ def test_dense_plan_uses_each_batch_of_the_chosen_pools_once():
     assert all(rule.active == rule.update == (CORE,) for rule in filtering.rules)
     # The official filtering run on the same data: 15143 steps.
     assert build_dense_plan(OFFICIAL_POOL_SIZES, [CORE, UNLABELED], 1, np.random.default_rng(0)).num_steps == 15143
+
+
+def test_late_spread_moves_the_spread_batches_and_nothing_else():
+    usual, late = gram_plan(), gram_plan(spread_from=0.5)
+    assert late.counts == usual.counts, "the same number of batches under every rule"
+    # Every place in the schedule still trains on the same pool, so on the same data.
+    pool_of = lambda plan: np.array([rule.pool for rule in plan.rules])[plan.schedule]  # noqa: E731
+    assert (pool_of(late) == pool_of(usual)).all()
+    names = np.array([rule.name for rule in late.rules])
+    assert (names[late.schedule][~np.isin(names[late.schedule], ["aux_isolated", "aux_spread"])]
+            == names[usual.schedule][~np.isin(names[usual.schedule], ["aux_isolated", "aux_spread"])]).all()
+    for topic in AUX_TOPICS:
+        of_topic = pool_of(late) == topic
+        is_spread = names[late.schedule][of_topic] == "aux_spread"
+        half = int(np.ceil(0.5 * of_topic.sum()))
+        assert not is_spread[:half].any(), "no spread batch in the first half of the topic's batches"
+        assert is_spread[half:].mean() == pytest.approx(0.6, abs=0.03), "p_as = 0.3 of the topic, all in the second half"
+        usual_spread = names[usual.schedule][pool_of(usual) == topic] == "aux_spread"
+        assert usual_spread[:half].any(), "without the option, spread batches come at any time"
+
+
+def test_late_spread_needs_room_for_the_spread_batches():
+    with pytest.raises(ValueError):
+        gram_plan(p_as=0.6, spread_from=0.5)  # 60% of a topic's batches do not fit in its last 50%

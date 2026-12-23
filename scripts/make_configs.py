@@ -342,6 +342,9 @@ def facts_runs(set_name: str, **changes) -> list[RunConfig]:
         # The auxiliary spread between and beyond the two values already run (0 and 0.3).
         make(set_name, "gram_f1_AS10_seed1", "gram", 1, **{**small, **common, "routing.p_as": 0.1}),
         make(set_name, "gram_f1_AS50_seed1", "gram", 1, **{**small, **common, "routing.p_as": 0.5}),
+        # Late spread (DEVIATIONS 4.13): the usual number of spread batches (p_as = 0.3), but
+        # none in the first half of a topic's batches.
+        make(set_name, "gram_f1_late50_seed1", "gram", 1, **{**small, **common, "routing.spread_from": 0.5}),
     ]
 
 
