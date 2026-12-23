@@ -1320,6 +1320,12 @@ say one of the six names, but the right one only at chance.
 
 Cost: $0.54.
 
+*Added 2026-12-23: the two models skipped above.* GRAM `p_as = 0`: `said` on the held-out
+facts 0.00 / 0.01 / 0.00 (none / soft / hard), on the facts searched on 0.00 / 0.02 / 0.00,
+`accuracy` at chance. Baseline: 1.00 throughout. So neither search brings anything out of a
+core that was never updated on the topic, as predicted, and the prediction table of 4.12 is
+now complete. Job 030 was replaced by job 032, which runs only these two models.
+
 ### 4.13 Late spread — an addition (2026-12-23)
 
 With `p_as = 0` the core keeps none of a topic's facts but the topic is modeled worse with
