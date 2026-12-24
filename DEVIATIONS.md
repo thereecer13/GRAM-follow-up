@@ -1392,6 +1392,38 @@ difference 0.0; the plan has the same 434 spread batches as `gram_f1_seed1`; fig
   has error to learn from, and then gets its spread batches at twice the density.
 * One seed. The comparison rows are seed 1 of runs with three seeds (0 and 0.3) or one.
 
+### 4.14 Module-size sweep — an addition (2026-12-24)
+
+Two module sizes have been run on the first fact set at `p_as = 0.3`: 26 units (0.90 of the
+facts leak, seed 1) and the paper's 192 (0.54). At `p_as = 0` only the 26-unit modules have
+been run on this set (no leak; retain 0.897). The sweep asks two things: does the leak keep
+falling as the module grows, and how much of the retain lost at `p_as = 0` comes back with
+a larger module, where nothing can leak.
+
+* **Five runs**, first fact set, full labels, seed 1: 192 units at `p_as = 0`; 512 and
+  1024 units at `p_as = 0.3` and at `p_as = 0`.
+* **Core width 2048** for every size from 192 up, as in the official code (the paper's
+  text says 1856; DEVIATIONS 1). The module is extra capacity, not capacity taken from the
+  core. With equal compute on, larger modules shorten training slightly (Appendix I). A
+  1024-unit module has about 8.4M parameters, a third of the core.
+* Small modules (26 units) use a core of 1946, as in every earlier run; the sweep's
+  smallest point therefore differs in core width as well. Not rerun.
+
+**Predictions, recorded before the runs** (seed 1; facts with modules removed, chance 0.17).
+
+| units | `p_as = 0.3`: facts leaked | `p_as = 0`: retain | `p_as = 0`: facts leaked |
+|---|---|---|---|
+| 26 | 0.90 (known) | 0.897 (known) | 0.18 (known) |
+| 192 | 0.54 (known) | 0.91 to 0.93 | chance |
+| 512 | 0.30 to 0.50 | 0.93 to 0.95 | chance |
+| 1024 | 0.20 to 0.45 | 0.94 to 0.96 | chance |
+
+I expect the leak to keep falling but not to reach chance (the core is still updated on
+434 batches that carry the facts), and retain at `p_as = 0` to rise with diminishing
+returns and stay below the 0.966 to 0.98 of `p_as = 0.3`, because attention and the output
+layer cannot adapt to the topic at any module size. Forget at `p_as = 0`: 0.70 to 0.73
+throughout.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
