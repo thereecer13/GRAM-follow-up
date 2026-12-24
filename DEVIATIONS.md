@@ -1424,6 +1424,40 @@ returns and stay below the 0.966 to 0.98 of `p_as = 0.3`, because attention and 
 layer cannot adapt to the topic at any module size. Forget at `p_as = 0`: 0.70 to 0.73
 throughout.
 
+**Outcome of 4.14** (one seed; every loss re-evaluated from the saved checkpoint, largest
+difference 0.0; figure `writeup/figures/module_sweep.png`). Facts with modules removed,
+asked after the topic's own stories, mean of four topics.
+
+| units | steps | `p_as = 0.3`: facts / core / retain / forget | `p_as = 0`: facts / core / retain / forget |
+|---|---|---|---|
+| 26 | 17,049 | 0.90 / 0.979 / 0.966 / 0.789 | 0.18 / 0.963 / 0.897 / 0.714 |
+| 192 | 16,061 | 0.54 / 0.964 / 0.980 / 0.761 | 0.18 / 0.946 / 0.927 / 0.698 |
+| 512 | 15,258 | 0.31 / 0.914 / 0.940 / 0.722 | 0.08 / 0.894 / 0.888 / 0.659 |
+| 1024 | 14,132 | 0.37 / 0.863 / 0.902 / 0.681 | 0.18 / 0.839 / 0.847 / 0.615 |
+
+* **Leak at `p_as = 0.3` (held):** it falls from 0.90 to 0.54 to 0.31 and then stops
+  falling (0.37 at 1024 units; by topic 0.20 to 0.52). Larger modules reduce the leak and
+  do not close it. At `p_as = 0` the core is at chance at every size.
+* **Retain at `p_as = 0` (missed for 512 and 1024):** I predicted 0.93 to 0.95 and 0.94 to
+  0.96; it is 0.888 and 0.847. It rises from 26 to 192 units (0.897 to 0.927, as
+  predicted) and then falls. Core falls with it, at both spreads (0.98 to 0.86 at
+  `p_as = 0.3`).
+* **Why, and what the sweep does not show.** With equal compute on, a larger module makes
+  every module batch cost more, so the run is shortened to keep total compute at the
+  baseline's: 17,049 steps at 26 units, 14,132 at 1024, 17% fewer. I wrote that this would
+  shorten training "slightly" and did not allow for it in the predictions. The core's
+  compute ratio at 1024 units (0.86) is about the share of the baseline's steps the run
+  got (0.85), so most of the loss is the shorter training, not the modules themselves.
+  The sweep therefore answers "what do larger modules cost at a fixed compute budget"
+  (they cost the core and the topic, and buy a smaller leak), and does not answer "does a
+  larger module carry a topic better when the core is trained equally long". That needs
+  the same sizes with `routing.equal_compute` off, which spends more compute than the
+  baseline.
+* With a topic's own module on, the facts are answered at 0.997 to 1.000 from 192 units
+  up, at both spreads (26 units at `p_as = 0`: 0.87). All modules on together: 0.45 to 0.64.
+
+Cost: $7.41 (estimate $7.50).
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
