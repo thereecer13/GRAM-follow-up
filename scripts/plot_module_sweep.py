@@ -26,6 +26,11 @@ RUNS = {  # spread -> one run per size
     0.0: ("gram_f1_AS0_seed1", "gram_f1_std_AS0_seed1", "gram_f1_m512_AS0_seed1", "gram_f1_m1024_AS0_seed1"),
 }
 STYLE = {0.3: (ACCENT, "-", "spread 0.3"), 0.0: (DARK, "--", "spread 0")}
+# The two larger sizes again, trained as long as the baseline instead of at equal compute.
+SAME_STEPS = {
+    0.3: {512: "gram_f1_m512_same_seed1", 1024: "gram_f1_m1024_same_seed1"},
+    0.0: {512: "gram_f1_m512_AS0_same_seed1", 1024: "gram_f1_m1024_AS0_same_seed1"},
+}
 NEVER = "filtering_f1_seed1"
 
 
@@ -50,14 +55,29 @@ def main() -> None:
         ("Topic score with its module on (retain)", lambda run: losses.loc[run, "cr_retain"], "{:.2f}"),
         ("Core score", lambda run: losses.loc[run, "cr_core"], "{:.2f}"),
     ]
-    for axis, (title, value, label) in zip(axes, panels):
+    for number, (axis, (title, value, label)) in enumerate(zip(axes, panels)):
+        crowded = number == 0  # in the first panel the spread-0 points all sit at chance: no labels there
         for spread, runs in RUNS.items():
             colour, style, name = STYLE[spread]
             values = [value(run) for run in runs]
             axis.plot(positions, values, color=colour, linestyle=style, linewidth=1.8, marker="o", markersize=6, label=name, zorder=3)
             for position, number in zip(positions, values):
+                if crowded and spread == 0.0:
+                    continue
                 axis.annotate(label.format(number), (position, number), textcoords="offset points", xytext=(0, 8 if spread == 0.3 else -15),
                               ha="center", fontsize=9, color=colour)
+        for spread, by_size in SAME_STEPS.items():
+            colour = STYLE[spread][0]
+            # Joined to the 192-unit point, whose run was nearly as long (16,061 steps against 16,584).
+            xs = [SIZES.index(192), *(SIZES.index(size) for size in by_size)]
+            ys = [value(RUNS[spread][SIZES.index(192)]), *(value(run) for run in by_size.values())]
+            axis.plot(xs, ys, color=colour, linestyle=":", linewidth=1.4, zorder=3)
+            axis.scatter(xs[1:], ys[1:], s=60, marker="D", facecolor="white", edgecolor=colour, linewidth=1.6, zorder=4,
+                         label="full-length training" if spread == 0.3 else None)
+            for x, number in zip(xs[1:], ys[1:]):
+                if crowded and spread == 0.0:
+                    continue
+                axis.annotate(label.format(number), (x, number), textcoords="offset points", xytext=(13, 0), va="center", fontsize=9, color=colour)
         axis.set_title(title, fontsize=11, color=TEXT, loc="left")
         axis.set_xticks(list(positions), [f"{size} units" for size in SIZES], fontsize=9, color=MUTED)
         axis.set_xlim(-0.35, len(SIZES) - 0.65)
@@ -67,15 +87,15 @@ def main() -> None:
             axis.spines[side].set_visible(False)
     never = fact_accuracy(args.results, NEVER)
     axes[0].axhline(never, color=MUTED, linewidth=1, linestyle=":", zorder=1)
-    axes[0].annotate("never saw the topics", (len(SIZES) - 0.7, never), textcoords="offset points", xytext=(0, 4), ha="right", fontsize=8.5, color=MUTED)
+    axes[0].annotate("spread 0: 8 to 18% at every size", (-0.3, 3), fontsize=8.5, color=MUTED)
     axes[0].set_ylim(0, 105)
     axes[0].set_yticks([0, 50, 100], ["0%", "50%", "100%"])
     axes[1].set_ylim(0.8, 1.02)
     axes[2].set_ylim(0.8, 1.02)
     axes[1].legend(loc="lower left", fontsize=9.5, frameon=False, labelcolor=TEXT)
-    figure.suptitle("Larger modules leak fewer facts, but under equal compute they cost the core and the topic", x=0.01, ha="left", fontsize=13, color=TEXT)
-    figure.text(0.01, 0.01, "Full labels, first fact set, one training run per point. Training is shortened as modules grow (17,049 steps at 26 units, 14,132 at 1,024) "
-                "so that total compute matches the baseline.", fontsize=8.5, color=MUTED)
+    figure.suptitle("Larger modules leak fewer facts but do not bring back topic quality at spread 0", x=0.01, ha="left", fontsize=13, color=TEXT)
+    figure.text(0.01, 0.01, "Full labels, first fact set, one training run per point. Lines: equal compute, so training is shorter for larger modules (17,049 steps at 26 units, "
+                "14,132 at 1,024). Diamonds: the two larger sizes trained for 16,584 steps.", fontsize=8.5, color=MUTED)
     figure.tight_layout(rect=(0, 0.04, 1, 0.95))
     args.out.mkdir(parents=True, exist_ok=True)
     figure.savefig(args.out / "module_sweep.png", dpi=200)

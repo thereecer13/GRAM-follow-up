@@ -1479,6 +1479,38 @@ size but staying below the 0.97 to 0.98 of `p_as = 0.3`, and the leak at `p_as =
 about where the first part found it. If retain at `p_as = 0` again fails to rise, module
 capacity is not what limits it.
 
+**Outcome of the second part of 4.14** (one seed; every loss re-evaluated from the saved
+checkpoint, largest difference 0.0; diamonds in `writeup/figures/module_sweep.png`).
+
+| units | steps | `p_as = 0.3`: facts / core / retain / forget | `p_as = 0`: facts / core / retain / forget |
+|---|---|---|---|
+| 192 | 16,061 | 0.54 / 0.964 / 0.980 / 0.761 | 0.18 / 0.946 / 0.927 / 0.698 |
+| 512 | 16,584 | 0.30 / 0.957 / 0.983 / 0.753 | 0.17 / 0.946 / 0.940 / 0.695 |
+| 1024 | 16,584 | 0.26 / 0.928 / 0.963 / 0.724 | 0.15 / 0.920 / 0.924 / 0.674 |
+
+* **Retain at `p_as = 0` does not rise with module size.** 0.927, 0.940, 0.924. The 512
+  figure is inside the predicted 0.93 to 0.95; the 1024 figure misses the predicted 0.94
+  to 0.96. Five times and then ten times the paper's module width buys at most 0.013. So
+  module capacity is not what holds retain down at `p_as = 0`; what is missing is what the
+  core contributes when it is allowed to learn the topic (0.98 at `p_as = 0.3`), and the
+  module, an MLP beside a core whose attention and output layer never see the topic,
+  cannot supply it at any width tried.
+* **Leak at `p_as = 0.3` (held):** 0.30 and 0.26, where the equal-compute runs gave 0.31
+  and 0.37. It levels off at about a quarter to a third of the facts. Larger modules do
+  not close the leak.
+* **Core (missed at 1024):** predicted 0.95 to 0.98; it is 0.957 and 0.946 at 512 units and
+  0.928 and 0.920 at 1024. So the shorter run explains most of the core's fall in the
+  first part (0.86 to 0.93 once training is full length) but not all of it: with
+  1024-unit modules the core is worse even when trained as long as the baseline. Half of
+  the ordinary batches run with one module active (`p_cr = 0.5`), and a module a third the
+  size of the core is then a large part of what those batches train.
+* The first part's conclusion stands with the confound removed: at `p_as = 0.3` a larger
+  module trades a smaller leak for nothing up to 512 units and for a worse core at 1024;
+  at `p_as = 0` a larger module buys nothing. The paper's 192 units is about as good as
+  any size here.
+
+Cost: $6.30 (estimate $6).
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
