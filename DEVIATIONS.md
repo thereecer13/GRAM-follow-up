@@ -1458,6 +1458,27 @@ asked after the topic's own stories, mean of four topics.
 
 Cost: $7.41 (estimate $7.50).
 
+**Second part of 4.14: the two larger sizes trained as long as the baseline** (four runs:
+512 and 1024 units at `p_as = 0.3` and `p_as = 0`, `routing.equal_compute` off, 16,583
+steps like the baseline). This takes the shorter run out of the comparison. It is not an
+equal-compute comparison: these models cost more to train than the baseline (each module
+batch runs a larger model for the same number of steps). The 192-unit runs were not
+repeated; they had 16,061 steps, 3% fewer, and serve as the reference.
+
+**Predictions, recorded before the runs** (seed 1).
+
+| units | `p_as = 0.3`: facts leaked | `p_as = 0`: retain | core, either spread |
+|---|---|---|---|
+| 192 (16,061 steps, known) | 0.54 | 0.927 | 0.946 to 0.964 |
+| 512 | 0.30 to 0.45 | 0.93 to 0.95 | 0.95 to 0.98 |
+| 1024 | 0.25 to 0.45 | 0.94 to 0.96 | 0.95 to 0.98 |
+
+These are the predictions of the first part again, now without the shorter run to blame:
+the core back at the level of the smaller sizes, retain at `p_as = 0` rising with module
+size but staying below the 0.97 to 0.98 of `p_as = 0.3`, and the leak at `p_as = 0.3`
+about where the first part found it. If retain at `p_as = 0` again fails to rise, module
+capacity is not what limits it.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

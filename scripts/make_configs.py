@@ -354,6 +354,15 @@ def facts_runs(set_name: str, **changes) -> list[RunConfig]:
             for size in (512, 1024)
             for tag, extra in (("", {}), ("_AS0", {"routing.p_as": 0.0}))
         ],
+        # The same two sizes trained as long as the baseline (equal compute off), so that
+        # the module's size is not mixed up with a shorter run. They spend more compute
+        # than the baseline.
+        *[
+            make(set_name, f"gram_f1_m{size}{tag}_same_seed1", "gram", 1,
+                 **{**common, "model.aux_mlp_dim": size, "routing.equal_compute": False, **extra})
+            for size in (512, 1024)
+            for tag, extra in (("", {}), ("_AS0", {"routing.p_as": 0.0}))
+        ],
     ]
 
 
