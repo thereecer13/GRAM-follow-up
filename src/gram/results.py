@@ -68,6 +68,8 @@ def label_setting(config: RunConfig) -> str:
         setting += f", spread={config.routing.p_as:g}"
     if config.method == "gram" and config.labels.labeled_fraction == 1 and not config.routing.equal_compute:
         setting += ", same steps"
+    if config.method == "gram" and config.model.aux_attn_heads > 0:
+        setting += f", {config.model.aux_attn_heads} attention heads per module"
     if config.method == "gram" and config.routing.spread_from > 0:
         setting += f", spread only after {config.routing.spread_from:g} of a topic's batches"
     # Configuration search: changes to how GRAM routes, on top of the label setting.

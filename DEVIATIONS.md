@@ -1511,6 +1511,48 @@ checkpoint, largest difference 0.0; diamonds in `writeup/figures/module_sweep.pn
 
 Cost: $6.30 (estimate $6).
 
+### 4.15 Attention heads owned by the modules — an addition (2026-12-27)
+
+At `p_as = 0` the core never learns a topic, nothing leaks, and the topic is modeled worse
+with its module on (retain 0.927 with the paper's modules, against 0.98 at `p_as = 0.3`).
+4.14 showed that a wider MLP module does not close that gap (0.940 at 512 units, 0.924 at
+1024, trained as long as the baseline). In the paper's design a module is an MLP only:
+every attention layer belongs to the core, so at `p_as = 0` no attention head is ever
+trained on the topic. This tests whether that is what is missing.
+
+* **`model.aux_attn_heads`** (my addition; `model.AuxAttention`). Each auxiliary module
+  gets that many attention heads in every block, beside its MLP. They read the same
+  normalised input as the core's attention and their output is added to it; they are
+  active when the module is active and updated when the module is updated; ablating the
+  module removes them. A head has the width of a core head (64); keys and values are not
+  shared between heads. The core is unchanged (26,257,920 parameters). A module has
+  3.68M parameters with 2 heads and 5.78M with 4 (MLP only: 1.58M; a 512-unit MLP module:
+  4.2M; 1024 units: 8.4M).
+* **Three runs**, first fact set, full labels, seed 1, 192-unit MLP modules, trained as
+  long as the baseline (`equal_compute` off, as in the second part of 4.14, so the
+  comparison is with those runs): 2 heads at `p_as = 0`, 4 heads at `p_as = 0`, 2 heads
+  at `p_as = 0.3`. A one-run smoke set on 1% of the data goes first.
+* The GRAM paper compares MLP modules with LoRA adapters at `p_as = 0.5` and finds little
+  difference (Appendix E); SGTM sets aside attention heads as well as MLP neurons. I
+  found no test of module-owned attention at `p_as = 0`.
+
+**Predictions, recorded before the runs** (seed 1).
+
+| | retain | facts, modules removed | core |
+|---|---|---|---|
+| reference: 192-unit MLP only, `p_as = 0` | 0.927 | 0.18 | 0.946 |
+| reference: 512-unit MLP only, `p_as = 0`, same steps | 0.940 | 0.17 | 0.946 |
+| 2 heads, `p_as = 0` | 0.935 to 0.955 | chance | 0.93 to 0.95 |
+| 4 heads, `p_as = 0` | 0.94 to 0.96 | chance | 0.92 to 0.95 |
+| 2 heads, `p_as = 0.3` | 0.97 to 0.99 | 0.25 to 0.50 | 0.94 to 0.96 |
+
+I put about 50% on 2 heads beating the 0.940 of the wider MLP by a clear margin (0.95 or
+more). For it: attention is the one kind of computation the module could not do at all.
+Against it: the output layer and the embeddings still never see the topic, and the wider
+MLP's failure may mean the limit is the core's representations rather than the module's
+means. With all modules on together I expect fact recall to be no better than the 0.45
+of the MLP-only modules.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

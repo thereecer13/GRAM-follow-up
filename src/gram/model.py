@@ -22,7 +22,9 @@ Gradient routing works on *groups* of parameters:
 
 * ``"core"``: everything shared. Token embedding, unembedding, every attention layer,
   every normalisation layer, and the core MLP of every block.
-* one group per auxiliary topic: that topic's MLP in every block, and nothing else.
+* one group per auxiliary topic: that topic's MLP in every block, and nothing else
+  (unless ``aux_attn_heads`` gives each module attention heads of its own, which is not
+  the paper's design).
 
 Each forward pass is told which modules are ``active`` and which groups to ``update``.
 An active group that is not in ``update`` still runs, but is *frozen* for that pass
@@ -136,6 +138,42 @@ class Attention(nn.Module):
         return self.output(attended)
 
 
+class AuxAttention(nn.Module):
+    """A few attention heads that belong to one auxiliary module (not in the paper).
+
+    In the paper a module is an MLP and every attention layer belongs to the core, so a
+    module can change what is computed at a position but not which earlier positions are
+    looked at. These heads let it do that too. They read the same normalised input as the
+    core's attention, and their output is added to it. Each head has the width of one of
+    the core's heads; keys and values are not shared between heads.
+    """
+
+    def __init__(self, config: ModelConfig, n_heads: int) -> None:
+        super().__init__()
+        self.n_heads = n_heads
+        self.head_dim = config.d_model // config.n_heads
+        width = n_heads * self.head_dim
+
+        self.query = nn.Linear(config.d_model, width)
+        self.key_value = nn.Linear(config.d_model, 2 * width)
+        self.output = nn.Linear(width, config.d_model)
+        self.rotary = RotaryEmbedding(self.head_dim, config.context_length)
+
+    def forward(self, x: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
+        batch, time, _ = x.shape
+        shape = (batch, time, self.n_heads, self.head_dim)
+
+        queries = self.rotary(self.query(x).view(shape))
+        keys, values = self.key_value(x).chunk(2, dim=-1)
+        keys = self.rotary(keys.view(shape))
+        values = values.view(shape)
+
+        attended = F.scaled_dot_product_attention(
+            queries.transpose(1, 2), keys.transpose(1, 2), values.transpose(1, 2), attn_mask=attention_mask
+        )
+        return self.output(attended.transpose(1, 2).reshape(batch, time, -1))
+
+
 class MLP(nn.Module):
     """A two-layer MLP. The core module and every auxiliary module is one of these."""
 
@@ -149,7 +187,11 @@ class MLP(nn.Module):
 
 
 class Block(nn.Module):
-    """One Transformer layer: attention, then the sum of the active MLP modules."""
+    """One Transformer layer: attention, then the sum of the active MLP modules.
+
+    If the modules have attention heads of their own, the active modules' heads are added
+    to the core's attention.
+    """
 
     def __init__(self, config: ModelConfig, mlp_dims: Mapping[str, int]) -> None:
         super().__init__()
@@ -157,6 +199,10 @@ class Block(nn.Module):
         self.attention = Attention(config)
         self.norm_mlp = nn.RMSNorm(config.d_model, eps=RMS_NORM_EPS)
         self.mlps = nn.ModuleDict({name: MLP(config.d_model, dim) for name, dim in mlp_dims.items()})
+        # Optional: attention heads owned by each auxiliary module (none in the paper's design).
+        self.aux_attention = nn.ModuleDict(
+            {name: AuxAttention(config, config.aux_attn_heads) for name in mlp_dims if name != CORE and config.aux_attn_heads > 0}
+        )
 
     def forward(
         self,
@@ -169,7 +215,11 @@ class Block(nn.Module):
         freeze_core = CORE not in update
 
         normed = run_module(self.norm_attention, x, frozen=freeze_core)
-        x = x + run_module(self.attention, normed, attention_mask, frozen=freeze_core)
+        attended = run_module(self.attention, normed, attention_mask, frozen=freeze_core)
+        for name in active:
+            if name in self.aux_attention:  # an active module's own heads add to the core's attention
+                attended = attended + run_module(self.aux_attention[name], normed, attention_mask, frozen=name not in update)
+        x = x + attended
 
         normed = run_module(self.norm_mlp, x, frozen=freeze_core)
         mlp_output = None
@@ -264,6 +314,8 @@ class Transformer(nn.Module):
             groups[CORE] += list(block.norm_mlp.parameters())
             for name, mlp in block.mlps.items():
                 groups[name] += list(mlp.parameters())
+            for name, heads in block.aux_attention.items():
+                groups[name] += list(heads.parameters())
 
         grouped = sum(len(parameters) for parameters in groups.values())
         assert grouped == len(list(self.parameters())), "parameter groups must cover every parameter exactly once"

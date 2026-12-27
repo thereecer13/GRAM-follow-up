@@ -221,3 +221,59 @@ def test_bfloat16_model_runs_and_the_loss_is_computed_in_float32(gram):
     assert torch.isfinite(loss) and 3.0 < loss.item() < 5.5  # about log(64) at initialisation
     loss.backward()
     assert all(p.grad.dtype == torch.bfloat16 for p in gram.parameter_groups()[AUX[0]])
+
+
+# ------------------------------------------------- attention heads owned by a module
+
+
+@pytest.fixture
+def gram_with_heads():
+    import dataclasses
+
+    torch.manual_seed(0)
+    return build_model("gram", dataclasses.replace(TINY_MODEL, aux_attn_heads=1), AUX)
+
+
+def test_module_heads_are_off_by_default_and_never_in_a_dense_model(gram):
+    import dataclasses
+
+    assert all(len(block.aux_attention) == 0 for block in gram.blocks)
+    dense = build_model("baseline", dataclasses.replace(TINY_MODEL, aux_attn_heads=1), AUX)
+    assert all(len(block.aux_attention) == 0 for block in dense.blocks)
+
+
+def test_module_heads_belong_to_their_modules_group(gram, gram_with_heads):
+    plain, with_heads = gram.num_parameters(), gram_with_heads.num_parameters()
+    assert with_heads[CORE] == plain[CORE], "the core is unchanged"
+    names = gram_with_heads.parameter_group_names()
+    for topic in AUX:
+        assert with_heads[topic] > plain[topic]
+        assert any(f"aux_attention.{topic}." in name for name in names[topic])
+        assert not any("aux_attention" in name for name in names[CORE])
+
+
+def test_ablating_a_module_removes_its_heads_too(gram_with_heads):
+    x = tokens()[:, :-1]
+    with torch.no_grad():
+        before = gram_with_heads(x, active=(CORE,))
+        with_module = gram_with_heads(x, active=(CORE, AUX[0]))
+        for block in gram_with_heads.blocks:  # scramble every module's heads
+            for heads in block.aux_attention.values():
+                for parameter in heads.parameters():
+                    parameter.add_(torch.randn_like(parameter))
+        assert torch.equal(gram_with_heads(x, active=(CORE,)), before), "the ablated model does not use the heads"
+        assert not torch.allclose(gram_with_heads(x, active=(CORE, AUX[0])), with_module), "the active module does"
+
+
+def test_module_heads_follow_the_modules_routing(gram_with_heads):
+    x = tokens()
+    inputs, targets = x[:, :-1], x[:, 1:]
+    # An isolated auxiliary batch: the module learns (MLP and heads), the core does not.
+    grads = gradients(gram_with_heads, inputs, targets, active=(CORE, AUX[0]), update=(AUX[0],))
+    names = gram_with_heads.parameter_group_names()
+    assert all(grads[name] is None for name in names[CORE])
+    head_names = [name for name in names[AUX[0]] if "aux_attention" in name]
+    assert head_names and all(grads[name] is not None and grads[name].abs().sum() > 0 for name in head_names)
+    # A core batch with no module active: no module's heads take part.
+    grads = gradients(gram_with_heads, inputs, targets, active=(CORE,), update=(CORE,))
+    assert all(grads[name] is None for topic in AUX for name in names[topic])

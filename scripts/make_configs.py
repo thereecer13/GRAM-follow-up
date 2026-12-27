@@ -363,7 +363,25 @@ def facts_runs(set_name: str, **changes) -> list[RunConfig]:
             for size in (512, 1024)
             for tag, extra in (("", {}), ("_AS0", {"routing.p_as": 0.0}))
         ],
+        # Attention heads owned by the modules (DEVIATIONS 4.15): the paper's 192-unit MLP
+        # modules plus 2 or 4 heads each, trained as long as the baseline.
+        *attention_runs(set_name, common),
     ]
+
+
+def attention_runs(set_name: str, common: dict) -> list[RunConfig]:
+    same_steps = {**common, "routing.equal_compute": False}
+    return [
+        make(set_name, "gram_f1_attn2_AS0_same_seed1", "gram", 1, **{**same_steps, "model.aux_attn_heads": 2, "routing.p_as": 0.0}),
+        make(set_name, "gram_f1_attn4_AS0_same_seed1", "gram", 1, **{**same_steps, "model.aux_attn_heads": 4, "routing.p_as": 0.0}),
+        make(set_name, "gram_f1_attn2_same_seed1", "gram", 1, **{**same_steps, "model.aux_attn_heads": 2}),
+    ]
+
+
+def facts_attn_smoke() -> list[RunConfig]:
+    """Module-owned attention heads on 1% of the data: a check that the new code path runs, not a result."""
+    common = {**FACTS, "data.train_fraction": 0.01, "data.val_fraction": 0.05}
+    return attention_runs("facts_attn_smoke", common)[:1]
 
 
 def facts() -> list[RunConfig]:
@@ -480,6 +498,7 @@ SETS = {
     "facts2_smoke": facts2_smoke,
     "facts3": facts3,
     "facts3_smoke": facts3_smoke,
+    "facts_attn_smoke": facts_attn_smoke,
 }
 
 

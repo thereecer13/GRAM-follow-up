@@ -120,6 +120,10 @@ class ModelConfig:
     # The paper states core 1856; the runs behind its Table 1 used 2048 (DEVIATIONS 1.1).
     core_mlp_dim: int = 2048
     aux_mlp_dim: int = 192
+    # Attention heads that belong to each auxiliary module, in every block, beside its MLP.
+    # 0 is the paper's design: a module is an MLP only, and all attention belongs to the
+    # core. Not in the paper; see DEVIATIONS 4.15.
+    aux_attn_heads: int = 0
 
 
 @dataclass
