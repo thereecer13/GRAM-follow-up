@@ -1613,6 +1613,20 @@ On the first fact set the paper's size cut the leak from 0.90 to 0.54.
 I expect the same shape as with small modules, weaker: the right name is still ranked
 first of the six for most facts, and is almost never said.
 
+### 4.17 Seeds 2 and 3 at the paper's module size (2026-12-28)
+
+The plain-language write-up reports only the paper's module size, where the first fact
+set has one run per setting (4.10 A: 0.54 at `p_as = 0.3`; 4.14: 0.18 at `p_as = 0`).
+Four runs add seeds 2 and 3 of both: `gram_f1_std_seed{2,3}` and
+`gram_f1_std_AS0_seed{2,3}` (192 units, core 2048, full labels, equal compute on). The
+compute ratios use the seed-1 baseline curve, as for the other seeds; filtering already
+has three seeds (0.155, 0.135, 0.173).
+
+**Predictions, recorded before the runs** (facts answered with modules removed, mean of
+four topics). `p_as = 0.3`: 0.40 to 0.70 in each seed (seed 1: 0.54, topics 0.37 to 0.81;
+the small-module seeds spanned 0.78 to 0.90). `p_as = 0`: 0.12 to 0.22 in each seed.
+Retain 0.97 to 0.99 at `p_as = 0.3` and 0.91 to 0.94 at `p_as = 0`.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
