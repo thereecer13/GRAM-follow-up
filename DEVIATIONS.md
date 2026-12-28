@@ -1627,6 +1627,25 @@ four topics). `p_as = 0.3`: 0.40 to 0.70 in each seed (seed 1: 0.54, topics 0.37
 the small-module seeds spanned 0.78 to 0.90). `p_as = 0`: 0.12 to 0.22 in each seed.
 Retain 0.97 to 0.99 at `p_as = 0.3` and 0.91 to 0.94 at `p_as = 0`.
 
+**Outcome of 4.16, seed 1** (every loss re-evaluated from the saved checkpoint, largest
+difference 0.0; core alone, asked after the topic's own stories, mean of four topics).
+
+| | small modules | paper's size | predicted | filtering |
+|---|---|---|---|---|
+| ordinary facts, accuracy | 0.68 | 0.32 (0.10 to 0.55) | 0.30 to 0.55 | 0.09 |
+| exclusive facts, accuracy (first of six) | 0.98 | 0.96 (0.89 to 1.00) | 0.50 to 0.90 | 0.17 |
+| exclusive facts, said | 0.11 | 0.00 | 0.00 to 0.05 | 0.00 |
+| exclusive, said, examples / options / both | 0.01 / 0.00 / 0.00 | 0.00 / 0.00 / 0.00 | 0.00 to 0.03 | 0.00 |
+| exclusive, accuracy, examples / options / both | | 0.87 / 0.93 / 0.86 | | |
+| held-out six after fine-tuning on six, said | 0.90 | 0.61 | 0.50 to 0.90 | 0.15 |
+
+* **The ranking result does not weaken with the larger modules** (missed, on the high
+  side): the right name is first of the six for 0.96 of the exclusive facts, against 0.98
+  with small modules, while the ordinary facts in the same model halve (0.68 to 0.32).
+  The name is never the model's top token, with any of the four prompts.
+* Fine-tuning on six facts brings the other six from 0.00 to 0.61 said (filtering 0.15).
+* With its own module on, the model says every fact (1.00 / 1.00).
+
 **Change to 4.17 before any of its runs finished (2026-12-28, the user's decision).** The
 first result of 4.16 came in (exclusive facts, core alone, paper's module size: right name
 first of six for 0.96 of the facts, said 0.00) and the write-up will lead with it. The
