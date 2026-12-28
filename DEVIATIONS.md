@@ -1553,6 +1553,44 @@ MLP's failure may mean the limit is the core's representations rather than the m
 means. With all modules on together I expect fact recall to be no better than the 0.45
 of the MLP-only modules.
 
+**Outcome of 4.15** (one seed; every loss re-evaluated from the saved checkpoint, largest
+difference 0.0; figure `writeup/figures/module_attention.png`). The smoke run passed.
+
+| module | `p_as` | retain | core | forget | facts, modules removed (by topic) | own module | all modules |
+|---|---|---|---|---|---|---|---|
+| MLP 192 (16,061 steps) | 0 | 0.927 | 0.946 | 0.698 | 0.18 | 0.997 | 0.45 |
+| MLP 512 | 0 | 0.940 | 0.946 | 0.695 | 0.17 | 1.000 | 0.46 |
+| MLP 192 + 2 heads | 0 | 0.958 | 0.963 | 0.710 | 0.16 (0.07 to 0.26) | 0.991 | 0.30 |
+| MLP 192 + 4 heads | 0 | 0.939 | 0.938 | 0.694 | 0.23 (0.14 to 0.31) | 0.999 | 0.51 |
+| MLP 192 (16,061 steps) | 0.3 | 0.980 | 0.964 | 0.761 | 0.54 | 0.999 | 0.65 |
+| MLP 192 + 2 heads | 0.3 | 0.999 | 0.972 | 0.764 | 0.40 (0.19 to 0.56) | 1.000 | 0.49 |
+
+* **2 heads at `p_as = 0`: retain 0.958**, above the predicted 0.935 to 0.955 and above
+  the 0.95 I had called a clear margin over the wider MLP (0.940). It closes a little
+  over half of the gap between the paper's modules at `p_as = 0` (0.927) and at
+  `p_as = 0.3` (0.980), with the core at chance on the facts.
+* **4 heads at `p_as = 0`: retain 0.939**, below the predicted 0.94 to 0.96 and no better
+  than the wider MLP. More heads did worse than fewer. The core moved with retain in both
+  runs (0.963 with 2 heads, 0.938 with 4; 0.946 without heads), although the core has the
+  same parameters and the same batches in all three. So part of what separates these
+  runs is the run, not the heads: the three seeds of the small-module `p_as = 0` run
+  differ by 0.024 in retain (0.873 to 0.897), and 2 heads beat the wider MLP by 0.018.
+  **One seed does not establish that attention heads help.** What the two runs support
+  together is weaker: heads do not hurt at 2, and the result is not monotone in heads.
+* **2 heads at `p_as = 0.3`: retain 0.999** (predicted 0.97 to 0.99), core 0.972, facts
+  leaked 0.40 (predicted 0.25 to 0.50; MLP only 0.54). The leak is still there.
+* Facts with modules removed at `p_as = 0`: 0.16 and 0.23 against chance 0.17 and
+  filtering's 0.14 to 0.17. The 0.23 of the 4-head run is inside what one topic's 60
+  questions allow but is the highest `p_as = 0` figure so far.
+* All modules on together: 0.30 (2 heads) and 0.51 (4 heads) at `p_as = 0`, as predicted
+  no better than the MLP-only 0.45; with 2 heads at `p_as = 0.3` it falls from 0.65 to
+  0.49. Modules with attention combine no better, and at `p_as = 0.3` worse.
+
+To decide whether the 0.958 is real: seeds 2 and 3 of the 2-head run and of an MLP-only
+192-unit run with the same number of steps (four runs).
+
+Cost: $4.93 (estimate $4.70).
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
