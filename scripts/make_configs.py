@@ -349,9 +349,8 @@ def facts_runs(set_name: str, **changes) -> list[RunConfig]:
         # with the core at 2048 as in the official code, at spread 0.3 and at spread 0. The
         # small modules (26 units) at both spreads and 192 units at spread 0.3 are above.
         make(set_name, "gram_f1_std_AS0_seed1", "gram", 1, **{**common, "routing.p_as": 0.0}),
-        # Seeds 2 and 3 of the two runs with the paper's module size (DEVIATIONS 4.17).
+        # Seeds 2 and 3 of the full-label run with the paper's module size (DEVIATIONS 4.17).
         *[make(set_name, f"gram_f1_std_seed{seed}", "gram", seed, **common) for seed in (2, 3)],
-        *[make(set_name, f"gram_f1_std_AS0_seed{seed}", "gram", seed, **{**common, "routing.p_as": 0.0}) for seed in (2, 3)],
         *[
             make(set_name, f"gram_f1_m{size}{tag}_seed1", "gram", 1, **{**common, "model.aux_mlp_dim": size, **extra})
             for size in (512, 1024)
@@ -429,6 +428,7 @@ def facts2_runs(set_name: str, **changes) -> list[RunConfig]:
         # GRAM as it was designed with the paper's module size (192 units, core 2048) instead
         # of the small modules: does the exclusive-word result hold there? (DEVIATIONS 4.16)
         make(set_name, "gram_f1_std_seed1", "gram", 1, **common),
+        *[make(set_name, f"gram_f1_std_seed{seed}", "gram", seed, **common) for seed in (2, 3)],
     ]
 
 

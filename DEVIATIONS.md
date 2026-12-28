@@ -1627,6 +1627,15 @@ four topics). `p_as = 0.3`: 0.40 to 0.70 in each seed (seed 1: 0.54, topics 0.37
 the small-module seeds spanned 0.78 to 0.90). `p_as = 0`: 0.12 to 0.22 in each seed.
 Retain 0.97 to 0.99 at `p_as = 0.3` and 0.91 to 0.94 at `p_as = 0`.
 
+**Change to 4.17 before any of its runs finished (2026-12-28, the user's decision).** The
+first result of 4.16 came in (exclusive facts, core alone, paper's module size: right name
+first of six for 0.96 of the facts, said 0.00) and the write-up will lead with it. The
+two `p_as = 0` seed runs are dropped (configs removed, never run) and replaced by seeds 2
+and 3 of the second fact set's run, `gram_f1_std_seed{2,3}` in `facts2`. The two
+`p_as = 0.3` seed runs on the first fact set stay. Predictions for the two new runs:
+exclusive accuracy 0.90 to 1.00 and said 0.00 to 0.03 in each; ordinary accuracy 0.20 to
+0.50.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

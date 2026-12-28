@@ -1,10 +1,10 @@
-name: gram_f1_std_AS0_seed3
+name: gram_f1_std_seed3
 method: gram
 seed: 3
-output_dir: runs/facts
+output_dir: runs/facts2
 device: auto
 data:
-  store_dir: data/simplestories_facts
+  store_dir: data/simplestories_facts2
   aux_topics:
   - a-deadline-or-time-limit
   - alien-encounters
@@ -38,7 +38,7 @@ model:
   aux_attn_heads: 0
 routing:
   p_cr: 0.5
-  p_as: 0.0
+  p_as: 0.3
   p_af: 1.0
   p_unlabeled_frozen: 0.0
   spread_from: 0.0

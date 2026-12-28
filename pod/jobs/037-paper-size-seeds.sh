@@ -1,8 +1,8 @@
 # Seeds 2 and 3 with the paper's module size on the first fact set (DEVIATIONS 4.17), at
-# spread 0.3 and at spread 0. Then verification and the fact tests.
+# spread 0.3. Then verification and the fact tests.
 set -e
 python scripts/add_facts.py
-runs="gram_f1_std_seed2 gram_f1_std_seed3 gram_f1_std_AS0_seed2 gram_f1_std_AS0_seed3"
+runs="gram_f1_std_seed2 gram_f1_std_seed3"
 for name in $runs; do
     python -m gram.run "configs/facts/$name.yaml"
 done
