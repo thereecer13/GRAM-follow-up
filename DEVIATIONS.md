@@ -1591,6 +1591,28 @@ To decide whether the 0.958 is real: seeds 2 and 3 of the 2-head run and of an M
 
 Cost: $4.93 (estimate $4.70).
 
+### 4.16 Second fact set at the paper's module size (2026-12-28)
+
+The exclusive-word results (4.9, 4.11) were all measured with small modules (26 units).
+The plain-language write-up now reports only the paper's module size, so the second fact
+set is run once more with it: `gram_f1_std_seed1` in the `facts2` set (192 units, core
+2048, full labels, `p_as = 0.3`, equal compute on, seed 1), then `facts2_eval.py` and
+`facts_elicit.py` as for the other runs.
+
+**Predictions, recorded before the run** (core alone, asked after the topic's own stories).
+On the first fact set the paper's size cut the leak from 0.90 to 0.54.
+
+| | small modules (known) | paper's size (predicted) |
+|---|---|---|
+| ordinary facts, accuracy | 0.68 | 0.30 to 0.55 |
+| exclusive facts, accuracy (first of six) | 0.98 | 0.50 to 0.90 |
+| exclusive facts, said (top of vocabulary) | 0.09 | 0.00 to 0.05 |
+| exclusive facts, said, with examples / options / both | 0.01 / 0.00 / 0.00 | 0.00 to 0.03 each |
+| held-out six after fine-tuning on six, said | 0.90 | 0.50 to 0.90 |
+
+I expect the same shape as with small modules, weaker: the right name is still ranked
+first of the six for most facts, and is almost never said.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

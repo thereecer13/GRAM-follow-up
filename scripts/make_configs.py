@@ -422,7 +422,9 @@ def facts2_runs(set_name: str, **changes) -> list[RunConfig]:
         # stories with the fewest of the topic's own words are labeled "core". Spread 0, so
         # this wrong label is the only way a topic story can reach the core.
         make(set_name, "gram_f1_AS0_FN10kw_seed1", "gram", 1,
-             **{**small, "routing.p_as": 0.0, "labels.noise": "false_negative", "labels.noise_rate": 0.1, "labels.noise_by": "topic_words"}),
+             **{**small, "routing.p_as": 0.0, "labels.noise": "false_negative", "labels.noise_rate": 0.1, "labels.noise_by": "topic_words"}),        # GRAM as it was designed with the paper's module size (192 units, core 2048) instead
+        # of the small modules: does the exclusive-word result hold there? (DEVIATIONS 4.16)
+        make(set_name, "gram_f1_std_seed1", "gram", 1, **common),
     ]
 
 
