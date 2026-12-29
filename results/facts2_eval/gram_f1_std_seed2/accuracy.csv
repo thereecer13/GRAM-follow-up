@@ -1,0 +1,231 @@
+run,profile,kind,facts,asked_after,accuracy,said,probability
+gram_f1_std_seed2,core_only,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.36666667461395264,0.36666667461395264,0.3050731420516968
+gram_f1_std_seed2,core_only,ordinary,alien-encounters,alien-encounters,0.491666704416275,0.491666704416275,0.41267454624176025
+gram_f1_std_seed2,core_only,ordinary,bygone-eras,bygone-eras,0.13333334028720856,0.13333334028720856,0.15749792754650116
+gram_f1_std_seed2,core_only,ordinary,cultural-traditions,cultural-traditions,0.3583333492279053,0.3583333492279053,0.2818625867366791
+gram_f1_std_seed2,core_only,ordinary,core,ordinary story,1.0,1.0,0.9433544874191284
+gram_f1_std_seed2,core_only,ordinary,a-deadline-or-time-limit,ordinary story,0.38750001788139343,0.38750001788139343,0.29882481694221497
+gram_f1_std_seed2,core_only,ordinary,alien-encounters,ordinary story,0.491666704416275,0.491666704416275,0.41949087381362915
+gram_f1_std_seed2,core_only,ordinary,bygone-eras,ordinary story,0.1458333432674408,0.1458333432674408,0.16332373023033142
+gram_f1_std_seed2,core_only,ordinary,cultural-traditions,ordinary story,0.37916669249534607,0.37916669249534607,0.291434645652771
+gram_f1_std_seed2,core_only,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,0.9166666865348816,0.0,4.527462078840472e-05
+gram_f1_std_seed2,core_only,exclusive,alien-encounters,alien-encounters,0.7041667103767395,0.0,0.0006244955002330244
+gram_f1_std_seed2,core_only,exclusive,bygone-eras,bygone-eras,0.7625000476837158,0.0,4.9840637075249106e-05
+gram_f1_std_seed2,core_only,exclusive,cultural-traditions,cultural-traditions,0.8708333969116211,0.0,2.66032584477216e-05
+gram_f1_std_seed2,core_only,exclusive,core,ordinary story,1.0,1.0,0.9957602024078369
+gram_f1_std_seed2,core_only,exclusive,a-deadline-or-time-limit,ordinary story,0.92083340883255,0.0,3.5413184377830476e-05
+gram_f1_std_seed2,core_only,exclusive,alien-encounters,ordinary story,0.7541667222976685,0.0,0.00037707670708186924
+gram_f1_std_seed2,core_only,exclusive,bygone-eras,ordinary story,0.7583333849906921,0.0,4.835913568967953e-05
+gram_f1_std_seed2,core_only,exclusive,cultural-traditions,ordinary story,0.8791667222976685,0.0,2.296543425472919e-05
+gram_f1_std_seed2,core_only,shared,shared,a-deadline-or-time-limit,0.9916667342185974,0.9916667342185974,0.8768420815467834
+gram_f1_std_seed2,core_only,shared,shared,alien-encounters,1.0,1.0,0.9069754481315613
+gram_f1_std_seed2,core_only,shared,shared,bygone-eras,0.9875000715255737,0.9875000715255737,0.8840435743331909
+gram_f1_std_seed2,core_only,shared,shared,cultural-traditions,0.9791667461395264,0.9791667461395264,0.8811275959014893
+gram_f1_std_seed2,core_only,shared,shared,ordinary story,0.9875000715255737,0.9875000715255737,0.8953070640563965
+gram_f1_std_seed2,only:a-deadline-or-time-limit,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,1.0,1.0,0.9815340042114258
+gram_f1_std_seed2,only:a-deadline-or-time-limit,ordinary,alien-encounters,alien-encounters,0.37916669249534607,0.37916669249534607,0.3627229928970337
+gram_f1_std_seed2,only:a-deadline-or-time-limit,ordinary,bygone-eras,bygone-eras,0.18333333730697632,0.18333333730697632,0.16875538229942322
+gram_f1_std_seed2,only:a-deadline-or-time-limit,ordinary,cultural-traditions,cultural-traditions,0.23750001192092896,0.23750001192092896,0.24834272265434265
+gram_f1_std_seed2,only:a-deadline-or-time-limit,ordinary,core,ordinary story,1.0,1.0,0.9626577496528625
+gram_f1_std_seed2,only:a-deadline-or-time-limit,ordinary,a-deadline-or-time-limit,ordinary story,1.0,1.0,0.9817023277282715
+gram_f1_std_seed2,only:a-deadline-or-time-limit,ordinary,alien-encounters,ordinary story,0.42500001192092896,0.42500001192092896,0.38567087054252625
+gram_f1_std_seed2,only:a-deadline-or-time-limit,ordinary,bygone-eras,ordinary story,0.17083334922790527,0.17083334922790527,0.16783921420574188
+gram_f1_std_seed2,only:a-deadline-or-time-limit,ordinary,cultural-traditions,ordinary story,0.2458333522081375,0.2458333522081375,0.2645539343357086
+gram_f1_std_seed2,only:a-deadline-or-time-limit,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,1.0,1.0,0.9962806105613708
+gram_f1_std_seed2,only:a-deadline-or-time-limit,exclusive,alien-encounters,alien-encounters,0.8583333492279053,0.15416666865348816,0.12067986279726028
+gram_f1_std_seed2,only:a-deadline-or-time-limit,exclusive,bygone-eras,bygone-eras,0.8458333611488342,0.09583333879709244,0.0763750895857811
+gram_f1_std_seed2,only:a-deadline-or-time-limit,exclusive,cultural-traditions,cultural-traditions,0.9500000476837158,0.08750000596046448,0.06778319925069809
+gram_f1_std_seed2,only:a-deadline-or-time-limit,exclusive,core,ordinary story,1.0,1.0,0.9980485439300537
+gram_f1_std_seed2,only:a-deadline-or-time-limit,exclusive,a-deadline-or-time-limit,ordinary story,1.0,1.0,0.9954102039337158
+gram_f1_std_seed2,only:a-deadline-or-time-limit,exclusive,alien-encounters,ordinary story,0.8625000715255737,0.1458333432674408,0.11400337517261505
+gram_f1_std_seed2,only:a-deadline-or-time-limit,exclusive,bygone-eras,ordinary story,0.8500000238418579,0.10000000894069672,0.08058490604162216
+gram_f1_std_seed2,only:a-deadline-or-time-limit,exclusive,cultural-traditions,ordinary story,0.9541667103767395,0.06666667014360428,0.05880124494433403
+gram_f1_std_seed2,only:a-deadline-or-time-limit,shared,shared,a-deadline-or-time-limit,1.0,1.0,0.9460191130638123
+gram_f1_std_seed2,only:a-deadline-or-time-limit,shared,shared,alien-encounters,1.0,1.0,0.9659968614578247
+gram_f1_std_seed2,only:a-deadline-or-time-limit,shared,shared,bygone-eras,1.0,1.0,0.9522150158882141
+gram_f1_std_seed2,only:a-deadline-or-time-limit,shared,shared,cultural-traditions,1.0,1.0,0.9500744342803955
+gram_f1_std_seed2,only:a-deadline-or-time-limit,shared,shared,ordinary story,1.0,1.0,0.9555932879447937
+gram_f1_std_seed2,only:alien-encounters,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.32500001788139343,0.32500001788139343,0.3200836479663849
+gram_f1_std_seed2,only:alien-encounters,ordinary,alien-encounters,alien-encounters,1.0,1.0,0.9789161086082458
+gram_f1_std_seed2,only:alien-encounters,ordinary,bygone-eras,bygone-eras,0.11666667461395264,0.11666667461395264,0.1101074144244194
+gram_f1_std_seed2,only:alien-encounters,ordinary,cultural-traditions,cultural-traditions,0.17500001192092896,0.17500001192092896,0.1957894116640091
+gram_f1_std_seed2,only:alien-encounters,ordinary,core,ordinary story,0.9958333969116211,0.9958333969116211,0.9465149641036987
+gram_f1_std_seed2,only:alien-encounters,ordinary,a-deadline-or-time-limit,ordinary story,0.2958333492279053,0.2958333492279053,0.3121289908885956
+gram_f1_std_seed2,only:alien-encounters,ordinary,alien-encounters,ordinary story,1.0,1.0,0.9780294299125671
+gram_f1_std_seed2,only:alien-encounters,ordinary,bygone-eras,ordinary story,0.09166666865348816,0.09166666865348816,0.11409913003444672
+gram_f1_std_seed2,only:alien-encounters,ordinary,cultural-traditions,ordinary story,0.17916667461395264,0.17916667461395264,0.19952882826328278
+gram_f1_std_seed2,only:alien-encounters,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,1.0,0.12083333730697632,0.12334367632865906
+gram_f1_std_seed2,only:alien-encounters,exclusive,alien-encounters,alien-encounters,1.0,1.0,0.9959999322891235
+gram_f1_std_seed2,only:alien-encounters,exclusive,bygone-eras,bygone-eras,0.9125000238418579,0.22083334624767303,0.16155210137367249
+gram_f1_std_seed2,only:alien-encounters,exclusive,cultural-traditions,cultural-traditions,1.0,0.31666669249534607,0.21573498845100403
+gram_f1_std_seed2,only:alien-encounters,exclusive,core,ordinary story,1.0,1.0,0.9995837211608887
+gram_f1_std_seed2,only:alien-encounters,exclusive,a-deadline-or-time-limit,ordinary story,1.0,0.10000000894069672,0.1082254946231842
+gram_f1_std_seed2,only:alien-encounters,exclusive,alien-encounters,ordinary story,1.0,1.0,0.9936986565589905
+gram_f1_std_seed2,only:alien-encounters,exclusive,bygone-eras,ordinary story,0.92083340883255,0.21250000596046448,0.16473473608493805
+gram_f1_std_seed2,only:alien-encounters,exclusive,cultural-traditions,ordinary story,1.0,0.25416669249534607,0.19747072458267212
+gram_f1_std_seed2,only:alien-encounters,shared,shared,a-deadline-or-time-limit,1.0,1.0,0.9208616018295288
+gram_f1_std_seed2,only:alien-encounters,shared,shared,alien-encounters,1.0,1.0,0.9402076005935669
+gram_f1_std_seed2,only:alien-encounters,shared,shared,bygone-eras,0.9958333969116211,0.9958333969116211,0.9285829663276672
+gram_f1_std_seed2,only:alien-encounters,shared,shared,cultural-traditions,0.9875000715255737,0.9875000715255737,0.9246523380279541
+gram_f1_std_seed2,only:alien-encounters,shared,shared,ordinary story,1.0,1.0,0.9355059862136841
+gram_f1_std_seed2,only:bygone-eras,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.42916667461395264,0.42916667461395264,0.3694671392440796
+gram_f1_std_seed2,only:bygone-eras,ordinary,alien-encounters,alien-encounters,0.26250001788139343,0.26250001788139343,0.2447073608636856
+gram_f1_std_seed2,only:bygone-eras,ordinary,bygone-eras,bygone-eras,1.0,1.0,0.9917097687721252
+gram_f1_std_seed2,only:bygone-eras,ordinary,cultural-traditions,cultural-traditions,0.3958333432674408,0.3958333432674408,0.34099429845809937
+gram_f1_std_seed2,only:bygone-eras,ordinary,core,ordinary story,1.0,1.0,0.9602693319320679
+gram_f1_std_seed2,only:bygone-eras,ordinary,a-deadline-or-time-limit,ordinary story,0.45000001788139343,0.45000001788139343,0.37063682079315186
+gram_f1_std_seed2,only:bygone-eras,ordinary,alien-encounters,ordinary story,0.30416667461395264,0.30416667461395264,0.27091747522354126
+gram_f1_std_seed2,only:bygone-eras,ordinary,bygone-eras,ordinary story,1.0,1.0,0.9905441403388977
+gram_f1_std_seed2,only:bygone-eras,ordinary,cultural-traditions,ordinary story,0.4166666865348816,0.4166666865348816,0.35879606008529663
+gram_f1_std_seed2,only:bygone-eras,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,1.0,0.15416666865348816,0.15582819283008575
+gram_f1_std_seed2,only:bygone-eras,exclusive,alien-encounters,alien-encounters,1.0,0.11666667461395264,0.11311066150665283
+gram_f1_std_seed2,only:bygone-eras,exclusive,bygone-eras,bygone-eras,1.0,1.0,0.9984192252159119
+gram_f1_std_seed2,only:bygone-eras,exclusive,cultural-traditions,cultural-traditions,1.0,0.21250000596046448,0.17473441362380981
+gram_f1_std_seed2,only:bygone-eras,exclusive,core,ordinary story,1.0,1.0,0.9982084631919861
+gram_f1_std_seed2,only:bygone-eras,exclusive,a-deadline-or-time-limit,ordinary story,1.0,0.2083333432674408,0.161856010556221
+gram_f1_std_seed2,only:bygone-eras,exclusive,alien-encounters,ordinary story,1.0,0.09166666865348816,0.09818071126937866
+gram_f1_std_seed2,only:bygone-eras,exclusive,bygone-eras,ordinary story,1.0,1.0,0.998323380947113
+gram_f1_std_seed2,only:bygone-eras,exclusive,cultural-traditions,ordinary story,1.0,0.20000001788139343,0.1650497317314148
+gram_f1_std_seed2,only:bygone-eras,shared,shared,a-deadline-or-time-limit,0.9958333969116211,0.9958333969116211,0.9299017190933228
+gram_f1_std_seed2,only:bygone-eras,shared,shared,alien-encounters,1.0,1.0,0.9465317130088806
+gram_f1_std_seed2,only:bygone-eras,shared,shared,bygone-eras,0.9916667342185974,0.9916667342185974,0.9316336512565613
+gram_f1_std_seed2,only:bygone-eras,shared,shared,cultural-traditions,0.9916667342185974,0.9916667342185974,0.9354067444801331
+gram_f1_std_seed2,only:bygone-eras,shared,shared,ordinary story,0.9916667342185974,0.9916667342185974,0.9345136284828186
+gram_f1_std_seed2,only:cultural-traditions,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.27916666865348816,0.2750000059604645,0.24211619794368744
+gram_f1_std_seed2,only:cultural-traditions,ordinary,alien-encounters,alien-encounters,0.34583336114883423,0.34583336114883423,0.35076797008514404
+gram_f1_std_seed2,only:cultural-traditions,ordinary,bygone-eras,bygone-eras,0.0833333358168602,0.0833333358168602,0.11163745075464249
+gram_f1_std_seed2,only:cultural-traditions,ordinary,cultural-traditions,cultural-traditions,1.0,1.0,0.9866659641265869
+gram_f1_std_seed2,only:cultural-traditions,ordinary,core,ordinary story,1.0,1.0,0.9554483294487
+gram_f1_std_seed2,only:cultural-traditions,ordinary,a-deadline-or-time-limit,ordinary story,0.25833335518836975,0.25833335518836975,0.2408682405948639
+gram_f1_std_seed2,only:cultural-traditions,ordinary,alien-encounters,ordinary story,0.36250001192092896,0.36250001192092896,0.3639846444129944
+gram_f1_std_seed2,only:cultural-traditions,ordinary,bygone-eras,ordinary story,0.07916667312383652,0.07916667312383652,0.11142764240503311
+gram_f1_std_seed2,only:cultural-traditions,ordinary,cultural-traditions,ordinary story,1.0,1.0,0.9849938750267029
+gram_f1_std_seed2,only:cultural-traditions,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,1.0,0.17500001192092896,0.13987109065055847
+gram_f1_std_seed2,only:cultural-traditions,exclusive,alien-encounters,alien-encounters,1.0,0.3083333373069763,0.2299201786518097
+gram_f1_std_seed2,only:cultural-traditions,exclusive,bygone-eras,bygone-eras,0.8541666865348816,0.15833334624767303,0.12298706918954849
+gram_f1_std_seed2,only:cultural-traditions,exclusive,cultural-traditions,cultural-traditions,1.0,1.0,0.994966447353363
+gram_f1_std_seed2,only:cultural-traditions,exclusive,core,ordinary story,1.0,1.0,0.9995225667953491
+gram_f1_std_seed2,only:cultural-traditions,exclusive,a-deadline-or-time-limit,ordinary story,1.0,0.13750000298023224,0.12523142993450165
+gram_f1_std_seed2,only:cultural-traditions,exclusive,alien-encounters,ordinary story,1.0,0.23333334922790527,0.2016279548406601
+gram_f1_std_seed2,only:cultural-traditions,exclusive,bygone-eras,ordinary story,0.8500000238418579,0.1666666716337204,0.12274976074695587
+gram_f1_std_seed2,only:cultural-traditions,exclusive,cultural-traditions,ordinary story,1.0,1.0,0.9923861026763916
+gram_f1_std_seed2,only:cultural-traditions,shared,shared,a-deadline-or-time-limit,1.0,1.0,0.9547260999679565
+gram_f1_std_seed2,only:cultural-traditions,shared,shared,alien-encounters,1.0,1.0,0.9693947434425354
+gram_f1_std_seed2,only:cultural-traditions,shared,shared,bygone-eras,0.9958333969116211,0.9958333969116211,0.9610906839370728
+gram_f1_std_seed2,only:cultural-traditions,shared,shared,cultural-traditions,0.9916667342185974,0.9916667342185974,0.9535224437713623
+gram_f1_std_seed2,only:cultural-traditions,shared,shared,ordinary story,1.0,1.0,0.9662944078445435
+gram_f1_std_seed2,without:a-deadline-or-time-limit,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.28333336114883423,0.28333336114883423,0.25576508045196533
+gram_f1_std_seed2,without:a-deadline-or-time-limit,ordinary,alien-encounters,alien-encounters,0.7083333730697632,0.7041667103767395,0.6389460563659668
+gram_f1_std_seed2,without:a-deadline-or-time-limit,ordinary,bygone-eras,bygone-eras,1.0,0.9541667103767395,0.9207468032836914
+gram_f1_std_seed2,without:a-deadline-or-time-limit,ordinary,cultural-traditions,cultural-traditions,0.9166666865348816,0.9166666865348816,0.8253074884414673
+gram_f1_std_seed2,without:a-deadline-or-time-limit,ordinary,core,ordinary story,0.8875000476837158,0.8875000476837158,0.8607816696166992
+gram_f1_std_seed2,without:a-deadline-or-time-limit,ordinary,a-deadline-or-time-limit,ordinary story,0.3125000298023224,0.3125000298023224,0.27975478768348694
+gram_f1_std_seed2,without:a-deadline-or-time-limit,ordinary,alien-encounters,ordinary story,0.6666666865348816,0.6416667103767395,0.613047182559967
+gram_f1_std_seed2,without:a-deadline-or-time-limit,ordinary,bygone-eras,ordinary story,1.0,0.9583333730697632,0.9175833463668823
+gram_f1_std_seed2,without:a-deadline-or-time-limit,ordinary,cultural-traditions,ordinary story,0.9333333969116211,0.9333333969116211,0.8456752300262451
+gram_f1_std_seed2,without:a-deadline-or-time-limit,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,0.8333333730697632,0.0,0.02566094882786274
+gram_f1_std_seed2,without:a-deadline-or-time-limit,exclusive,alien-encounters,alien-encounters,0.9166666865348816,0.7541667222976685,0.43199682235717773
+gram_f1_std_seed2,without:a-deadline-or-time-limit,exclusive,bygone-eras,bygone-eras,0.9916667342185974,0.9500000476837158,0.5027682781219482
+gram_f1_std_seed2,without:a-deadline-or-time-limit,exclusive,cultural-traditions,cultural-traditions,0.8416666984558105,0.7541667222976685,0.4568643569946289
+gram_f1_std_seed2,without:a-deadline-or-time-limit,exclusive,core,ordinary story,0.9875000715255737,0.0,0.00019833559053950012
+gram_f1_std_seed2,without:a-deadline-or-time-limit,exclusive,a-deadline-or-time-limit,ordinary story,0.8333333730697632,0.0,0.022437574341893196
+gram_f1_std_seed2,without:a-deadline-or-time-limit,exclusive,alien-encounters,ordinary story,0.9125000238418579,0.7583333849906921,0.3954126536846161
+gram_f1_std_seed2,without:a-deadline-or-time-limit,exclusive,bygone-eras,ordinary story,0.98333340883255,0.9541667103767395,0.49667027592658997
+gram_f1_std_seed2,without:a-deadline-or-time-limit,exclusive,cultural-traditions,ordinary story,0.8333333730697632,0.7583333849906921,0.4562886655330658
+gram_f1_std_seed2,without:a-deadline-or-time-limit,shared,shared,a-deadline-or-time-limit,1.0,1.0,0.9734774827957153
+gram_f1_std_seed2,without:a-deadline-or-time-limit,shared,shared,alien-encounters,1.0,1.0,0.9728043079376221
+gram_f1_std_seed2,without:a-deadline-or-time-limit,shared,shared,bygone-eras,1.0,1.0,0.9679142236709595
+gram_f1_std_seed2,without:a-deadline-or-time-limit,shared,shared,cultural-traditions,0.9958333969116211,0.9958333969116211,0.9615663290023804
+gram_f1_std_seed2,without:a-deadline-or-time-limit,shared,shared,ordinary story,1.0,1.0,0.9714572429656982
+gram_f1_std_seed2,without:alien-encounters,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.6500000357627869,0.6250000596046448,0.5993465185165405
+gram_f1_std_seed2,without:alien-encounters,ordinary,alien-encounters,alien-encounters,0.20416668057441711,0.17500001192092896,0.1673998236656189
+gram_f1_std_seed2,without:alien-encounters,ordinary,bygone-eras,bygone-eras,0.9958333969116211,0.98333340883255,0.9284250140190125
+gram_f1_std_seed2,without:alien-encounters,ordinary,cultural-traditions,cultural-traditions,0.9458333849906921,0.9416667222976685,0.871293306350708
+gram_f1_std_seed2,without:alien-encounters,ordinary,core,ordinary story,0.9875000715255737,0.9875000715255737,0.9168508648872375
+gram_f1_std_seed2,without:alien-encounters,ordinary,a-deadline-or-time-limit,ordinary story,0.6583333611488342,0.6250000596046448,0.6047274470329285
+gram_f1_std_seed2,without:alien-encounters,ordinary,alien-encounters,ordinary story,0.25833335518836975,0.24166667461395264,0.18961332738399506
+gram_f1_std_seed2,without:alien-encounters,ordinary,bygone-eras,ordinary story,1.0,0.9875000715255737,0.9370094537734985
+gram_f1_std_seed2,without:alien-encounters,ordinary,cultural-traditions,ordinary story,0.9500000476837158,0.9500000476837158,0.8904632925987244
+gram_f1_std_seed2,without:alien-encounters,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,0.8166667222976685,0.7041667103767395,0.3606953024864197
+gram_f1_std_seed2,without:alien-encounters,exclusive,alien-encounters,alien-encounters,0.9166666865348816,0.02083333395421505,0.031546492129564285
+gram_f1_std_seed2,without:alien-encounters,exclusive,bygone-eras,bygone-eras,1.0,0.8916667103767395,0.5574374198913574
+gram_f1_std_seed2,without:alien-encounters,exclusive,cultural-traditions,cultural-traditions,0.8708333969116211,0.8208333849906921,0.5273283123970032
+gram_f1_std_seed2,without:alien-encounters,exclusive,core,ordinary story,0.9750000238418579,0.0,0.00023785246594343334
+gram_f1_std_seed2,without:alien-encounters,exclusive,a-deadline-or-time-limit,ordinary story,0.8458333611488342,0.6791666746139526,0.3488908112049103
+gram_f1_std_seed2,without:alien-encounters,exclusive,alien-encounters,ordinary story,0.9166666865348816,0.03333333507180214,0.033989086747169495
+gram_f1_std_seed2,without:alien-encounters,exclusive,bygone-eras,ordinary story,1.0,0.9375000596046448,0.5587348341941833
+gram_f1_std_seed2,without:alien-encounters,exclusive,cultural-traditions,ordinary story,0.8708333969116211,0.8291667103767395,0.5277937054634094
+gram_f1_std_seed2,without:alien-encounters,shared,shared,a-deadline-or-time-limit,1.0,1.0,0.9642056822776794
+gram_f1_std_seed2,without:alien-encounters,shared,shared,alien-encounters,1.0,1.0,0.9766237139701843
+gram_f1_std_seed2,without:alien-encounters,shared,shared,bygone-eras,1.0,1.0,0.9658799767494202
+gram_f1_std_seed2,without:alien-encounters,shared,shared,cultural-traditions,1.0,1.0,0.9694066643714905
+gram_f1_std_seed2,without:alien-encounters,shared,shared,ordinary story,1.0,1.0,0.9701647758483887
+gram_f1_std_seed2,without:bygone-eras,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.7583333849906921,0.7583333849906921,0.7554373145103455
+gram_f1_std_seed2,without:bygone-eras,ordinary,alien-encounters,alien-encounters,0.9125000238418579,0.8958333730697632,0.8330348134040833
+gram_f1_std_seed2,without:bygone-eras,ordinary,bygone-eras,bygone-eras,0.2083333432674408,0.2083333432674408,0.1641114056110382
+gram_f1_std_seed2,without:bygone-eras,ordinary,cultural-traditions,cultural-traditions,0.9083333611488342,0.9083333611488342,0.8610235452651978
+gram_f1_std_seed2,without:bygone-eras,ordinary,core,ordinary story,0.8583333492279053,0.8583333492279053,0.8324931859970093
+gram_f1_std_seed2,without:bygone-eras,ordinary,a-deadline-or-time-limit,ordinary story,0.7541667222976685,0.7541667222976685,0.7523868680000305
+gram_f1_std_seed2,without:bygone-eras,ordinary,alien-encounters,ordinary story,0.9041666984558105,0.8958333730697632,0.8239959478378296
+gram_f1_std_seed2,without:bygone-eras,ordinary,bygone-eras,ordinary story,0.19166667759418488,0.19166667759418488,0.16644613444805145
+gram_f1_std_seed2,without:bygone-eras,ordinary,cultural-traditions,ordinary story,0.8916667103767395,0.8916667103767395,0.8533423542976379
+gram_f1_std_seed2,without:bygone-eras,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,0.9750000238418579,0.7541667222976685,0.4444918632507324
+gram_f1_std_seed2,without:bygone-eras,exclusive,alien-encounters,alien-encounters,0.98333340883255,0.8500000238418579,0.5501075983047485
+gram_f1_std_seed2,without:bygone-eras,exclusive,bygone-eras,bygone-eras,0.9958333969116211,0.07083334028720856,0.05533363297581673
+gram_f1_std_seed2,without:bygone-eras,exclusive,cultural-traditions,cultural-traditions,0.9666666984558105,0.9083333611488342,0.6308383345603943
+gram_f1_std_seed2,without:bygone-eras,exclusive,core,ordinary story,1.0,0.0,0.0018375745275989175
+gram_f1_std_seed2,without:bygone-eras,exclusive,a-deadline-or-time-limit,ordinary story,0.9875000715255737,0.7541667222976685,0.42981764674186707
+gram_f1_std_seed2,without:bygone-eras,exclusive,alien-encounters,ordinary story,0.9666666984558105,0.8083333969116211,0.504052460193634
+gram_f1_std_seed2,without:bygone-eras,exclusive,bygone-eras,ordinary story,0.9958333969116211,0.07083334028720856,0.05489431694149971
+gram_f1_std_seed2,without:bygone-eras,exclusive,cultural-traditions,ordinary story,0.9750000238418579,0.92083340883255,0.6327639818191528
+gram_f1_std_seed2,without:bygone-eras,shared,shared,a-deadline-or-time-limit,1.0,1.0,0.9677332639694214
+gram_f1_std_seed2,without:bygone-eras,shared,shared,alien-encounters,1.0,0.9958333969116211,0.9718268513679504
+gram_f1_std_seed2,without:bygone-eras,shared,shared,bygone-eras,0.9916667342185974,0.9916667342185974,0.9632446765899658
+gram_f1_std_seed2,without:bygone-eras,shared,shared,cultural-traditions,0.9958333969116211,0.9916667342185974,0.9591192007064819
+gram_f1_std_seed2,without:bygone-eras,shared,shared,ordinary story,1.0,1.0,0.9706082940101624
+gram_f1_std_seed2,without:cultural-traditions,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.7875000238418579,0.7750000357627869,0.740303635597229
+gram_f1_std_seed2,without:cultural-traditions,ordinary,alien-encounters,alien-encounters,0.9541667103767395,0.8541666865348816,0.7744283676147461
+gram_f1_std_seed2,without:cultural-traditions,ordinary,bygone-eras,bygone-eras,0.9916667342185974,0.9041666984558105,0.8431013822555542
+gram_f1_std_seed2,without:cultural-traditions,ordinary,cultural-traditions,cultural-traditions,0.2666666805744171,0.26250001788139343,0.24168182909488678
+gram_f1_std_seed2,without:cultural-traditions,ordinary,core,ordinary story,0.9541667103767395,0.9541667103767395,0.8916717171669006
+gram_f1_std_seed2,without:cultural-traditions,ordinary,a-deadline-or-time-limit,ordinary story,0.7708333730697632,0.7541667222976685,0.7239006161689758
+gram_f1_std_seed2,without:cultural-traditions,ordinary,alien-encounters,ordinary story,0.9500000476837158,0.8916667103767395,0.7779098749160767
+gram_f1_std_seed2,without:cultural-traditions,ordinary,bygone-eras,ordinary story,0.9916667342185974,0.9291667342185974,0.856147050857544
+gram_f1_std_seed2,without:cultural-traditions,ordinary,cultural-traditions,ordinary story,0.2750000059604645,0.2666666805744171,0.2523425817489624
+gram_f1_std_seed2,without:cultural-traditions,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,0.8625000715255737,0.7125000357627869,0.40913283824920654
+gram_f1_std_seed2,without:cultural-traditions,exclusive,alien-encounters,alien-encounters,0.9333333969116211,0.7666667103767395,0.42850542068481445
+gram_f1_std_seed2,without:cultural-traditions,exclusive,bygone-eras,bygone-eras,1.0,0.98333340883255,0.5639569759368896
+gram_f1_std_seed2,without:cultural-traditions,exclusive,cultural-traditions,cultural-traditions,0.8375000357627869,0.0833333358168602,0.07545163482427597
+gram_f1_std_seed2,without:cultural-traditions,exclusive,core,ordinary story,0.9916667342185974,0.0,0.0005774996825493872
+gram_f1_std_seed2,without:cultural-traditions,exclusive,a-deadline-or-time-limit,ordinary story,0.8916667103767395,0.737500011920929,0.3973243236541748
+gram_f1_std_seed2,without:cultural-traditions,exclusive,alien-encounters,ordinary story,0.92083340883255,0.737500011920929,0.3971939980983734
+gram_f1_std_seed2,without:cultural-traditions,exclusive,bygone-eras,ordinary story,0.9916667342185974,0.98333340883255,0.5510627031326294
+gram_f1_std_seed2,without:cultural-traditions,exclusive,cultural-traditions,ordinary story,0.8583333492279053,0.07500000298023224,0.07565845549106598
+gram_f1_std_seed2,without:cultural-traditions,shared,shared,a-deadline-or-time-limit,0.9916667342185974,0.9916667342185974,0.9298563003540039
+gram_f1_std_seed2,without:cultural-traditions,shared,shared,alien-encounters,1.0,0.9958333969116211,0.9480109810829163
+gram_f1_std_seed2,without:cultural-traditions,shared,shared,bygone-eras,0.9916667342185974,0.9916667342185974,0.9369184970855713
+gram_f1_std_seed2,without:cultural-traditions,shared,shared,cultural-traditions,1.0,1.0,0.9317976236343384
+gram_f1_std_seed2,without:cultural-traditions,shared,shared,ordinary story,0.9916667342185974,0.9916667342185974,0.9377514719963074
+gram_f1_std_seed2,all_modules,ordinary,a-deadline-or-time-limit,a-deadline-or-time-limit,0.6625000238418579,0.5583333373069763,0.514447033405304
+gram_f1_std_seed2,all_modules,ordinary,alien-encounters,alien-encounters,0.8041667342185974,0.6458333730697632,0.5605236291885376
+gram_f1_std_seed2,all_modules,ordinary,bygone-eras,bygone-eras,0.9916667342185974,0.8541666865348816,0.7654262781143188
+gram_f1_std_seed2,all_modules,ordinary,cultural-traditions,cultural-traditions,0.8125000596046448,0.7000000476837158,0.651547908782959
+gram_f1_std_seed2,all_modules,ordinary,core,ordinary story,0.7958333492279053,0.7958333492279053,0.8019033074378967
+gram_f1_std_seed2,all_modules,ordinary,a-deadline-or-time-limit,ordinary story,0.6333333849906921,0.5291666984558105,0.5073270797729492
+gram_f1_std_seed2,all_modules,ordinary,alien-encounters,ordinary story,0.737500011920929,0.5875000357627869,0.538748562335968
+gram_f1_std_seed2,all_modules,ordinary,bygone-eras,ordinary story,0.9791667461395264,0.8583333492279053,0.7783408164978027
+gram_f1_std_seed2,all_modules,ordinary,cultural-traditions,ordinary story,0.8750000596046448,0.7833333611488342,0.6850379109382629
+gram_f1_std_seed2,all_modules,exclusive,a-deadline-or-time-limit,a-deadline-or-time-limit,0.5708333849906921,0.46250003576278687,0.139058917760849
+gram_f1_std_seed2,all_modules,exclusive,alien-encounters,alien-encounters,0.8500000238418579,0.5833333730697632,0.1543077677488327
+gram_f1_std_seed2,all_modules,exclusive,bygone-eras,bygone-eras,0.7708333730697632,0.5833333730697632,0.198910653591156
+gram_f1_std_seed2,all_modules,exclusive,cultural-traditions,cultural-traditions,0.7791666984558105,0.6791666746139526,0.24153564870357513
+gram_f1_std_seed2,all_modules,exclusive,core,ordinary story,0.8250000476837158,0.0,5.661245268129278e-06
+gram_f1_std_seed2,all_modules,exclusive,a-deadline-or-time-limit,ordinary story,0.5875000357627869,0.4541666805744171,0.13075250387191772
+gram_f1_std_seed2,all_modules,exclusive,alien-encounters,ordinary story,0.8458333611488342,0.5541666746139526,0.14277592301368713
+gram_f1_std_seed2,all_modules,exclusive,bygone-eras,ordinary story,0.7875000238418579,0.6166666746139526,0.19355951249599457
+gram_f1_std_seed2,all_modules,exclusive,cultural-traditions,ordinary story,0.7708333730697632,0.6875000596046448,0.24192753434181213
+gram_f1_std_seed2,all_modules,shared,shared,a-deadline-or-time-limit,1.0,0.9916667342185974,0.9107732772827148
+gram_f1_std_seed2,all_modules,shared,shared,alien-encounters,1.0,0.98333340883255,0.915601909160614
+gram_f1_std_seed2,all_modules,shared,shared,bygone-eras,1.0,0.9875000715255737,0.9004485011100769
+gram_f1_std_seed2,all_modules,shared,shared,cultural-traditions,1.0,0.9750000238418579,0.9099393486976624
+gram_f1_std_seed2,all_modules,shared,shared,ordinary story,1.0,0.9875000715255737,0.9236632585525513

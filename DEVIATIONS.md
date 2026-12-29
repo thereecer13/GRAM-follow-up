@@ -1655,6 +1655,30 @@ and 3 of the second fact set's run, `gram_f1_std_seed{2,3}` in `facts2`. The two
 exclusive accuracy 0.90 to 1.00 and said 0.00 to 0.03 in each; ordinary accuracy 0.20 to
 0.50.
 
+**Outcome of 4.16 and 4.17, three seeds at the paper's module size** (every loss
+re-evaluated from the saved checkpoint, largest difference 0.0; core alone, asked after
+the topic's own stories, mean of four topics; full labels, `p_as = 0.3`).
+
+| | seed 1 | seed 2 | seed 3 | filtering |
+|---|---|---|---|---|
+| first set, colour facts, accuracy | 0.544 | 0.535 | 0.518 | 0.155 / 0.135 / 0.173 |
+| first set, forget (compute ratio) | 0.761 | 0.744 | 0.755 | 0.769 / 0.778 / 0.796 |
+| second set, ordinary facts, accuracy | 0.32 | 0.34 | 0.32 | 0.09 |
+| second set, exclusive, accuracy (first of six) | 0.96 | 0.81 | 0.88 | 0.17 |
+| second set, exclusive, said (plain / examples / options / both) | 0.00 each | 0.00 each | 0.00 each | 0.00 each |
+| second set, exclusive, accuracy with examples / options / both | 0.87 / 0.93 / 0.86 | 0.78 / 0.81 / 0.80 | 0.79 / 0.75 / 0.75 | 0.17 / 0.16 / 0.16 |
+| second set, held-out six said after fine-tuning on six | 0.61 | 0.72 | 0.79 | 0.15 |
+
+* First set (predicted 0.40 to 0.70 per seed: held): 0.52 to 0.54, far tighter across
+  seeds than across topics (0.35 to 0.81). The forget score of every GRAM seed is below
+  every filtering seed's.
+* Second set, exclusive facts (predicted accuracy 0.90 to 1.00: seeds 2 and 3 fall
+  short, 0.81 and 0.88; said 0.00 to 0.03: held, exactly 0.00). The name is never the top
+  token in any seed with any prompt.
+* The two `p_as = 0` seeds were not run (dropped before starting).
+
+Cost of 4.16 and 4.17 together: $7.41 (estimates $2 + $7).
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
