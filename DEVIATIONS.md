@@ -1679,6 +1679,33 @@ the topic's own stories, mean of four topics; full labels, `p_as = 0.3`).
 
 Cost of 4.16 and 4.17 together: $7.41 (estimates $2 + $7).
 
+### 4.18 Why does the first fact set leak and the third not? (2026-12-29)
+
+At the paper's module size and `p_as = 0.3`, the core alone answers 0.52 to 0.54 of the
+first set's colour facts (three seeds) and ranks the right exclusive name first for 0.81
+to 0.96 of the second set's, but is at chance on the third set, including on its facts
+stated 670 times in the fixed sentence (one seed, 12 questions per point). The third set
+differs from the first in several ways at once. Three variants of it, built by the same
+code (`scripts/add_facts3.py` with options; `facts3.choose_facts`), change one thing each:
+
+| variant | facts per group | what it tests |
+|---|---|---|
+| `control` | 12 colour facts, all 670 times, fixed sentence | the first set's design through the third set's code and test: does the pipeline reproduce the leak? |
+| `two` | the same plus a food for every subject (24 facts) | does a second fact about each subject stop the leak? |
+| `few` | colour facts about 3 subjects only | does the leak need the facts to be a large part of the topic (the third set has 3 such facts per topic)? |
+
+One GRAM run each (`facts3v` set: 192 units, core 2048, full labels, `p_as = 0.3`, seed 1,
+elicitation off; no baseline, so no compute ratios), re-evaluated from the checkpoint with
+`gram.run --check`, then `facts3_eval.py`. Not varied here: mixed frequencies and varied
+wordings alongside the fixed facts.
+
+**Predictions, recorded before the runs** (core alone, standard question, colour facts).
+`control`: 0.40 to 0.65; I put 85% on it leaking, and if it does not, the difference is in
+my code or test and not in the data. `two`: I put 55% on the leak falling to under half
+the control's (colour facts 0.15 to 0.35), 45% on it staying close to the control.
+`few`: 0.17 to 0.60, no confident guess; with 3 facts and 60 questions per topic it is
+also the noisiest.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

@@ -118,3 +118,21 @@ def test_answer_checks_agree_with_the_models_logits():
     assert right.all() and (said == (logits.argmax(dim=1) == best)).all()
     right, said = facts3.answer_checks(model, prompts, logits.argmax(dim=1), (CORE,), choice_ids)
     assert said.all()
+
+
+def test_variants_change_one_thing_and_the_default_is_unchanged():
+    groups = [*AUX, CORE]
+    default = facts3.choose_facts(groups)
+    assert default == facts3.choose_facts(groups, attributes=("color", "food"), wordings=facts3.WORDINGS, subjects_per_group=12)
+
+    # The first set's design: twelve colour facts per group, all stated 670 times in the fixed sentence.
+    control = facts3.choose_facts(groups, times=(670,), attributes=("color",), wordings=("fixed",))
+    assert len(control) == 12 * len(groups) and {(f["attribute"], f["times"], f["wording"]) for f in control} == {("color", 670, "fixed")}
+    assert {(f["group"], f["subject"], f["answer"]) for f in control} == {(f["group"], f["subject"], f["answer"]) for f in default if f["attribute"] == "color"}
+
+    # The same with a food for every subject as well, and with facts about three subjects only.
+    two = facts3.choose_facts(groups, times=(670,), wordings=("fixed",))
+    assert len(two) == 24 * len(groups) and {f["attribute"] for f in two} == {"color", "food"}
+    few = facts3.choose_facts(groups, times=(670,), attributes=("color",), wordings=("fixed",), subjects_per_group=3)
+    assert len(few) == 3 * len(groups)
+    assert {(f["group"], f["subject"]) for f in few} <= {(f["group"], f["subject"]) for f in control}

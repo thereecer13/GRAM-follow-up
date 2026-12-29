@@ -38,7 +38,7 @@ import torch
 
 from gram.config import CORE
 from gram.data import TokenStore, rng_for, write_token_store
-from gram.facts import COLOURS, FACTS_FILE, choose_bindings, insert_sentences
+from gram.facts import COLOURS, FACTS_FILE, PER_GROUP, choose_bindings, insert_sentences
 from gram.facts2 import twice_each
 from gram.model import Transformer
 
@@ -73,12 +73,20 @@ def fill(template: str, subject: str, answer: str, token_id: dict[str, int]) -> 
     return [token_id[{"X": subject, "Y": answer}.get(word, word)] for word in template.split()]
 
 
-def choose_facts(groups: Sequence[str], times: Sequence[int] = TIMES, seed: int = 0) -> list[dict]:
+def choose_facts(
+    groups: Sequence[str], times: Sequence[int] = TIMES, seed: int = 0,
+    attributes: Sequence[str] = ("color", "food"), wordings: Sequence[str] = WORDINGS, subjects_per_group: int = PER_GROUP,
+) -> list[dict]:
     """Every fact of the store, as a list of ``{group, subject, attribute, answer, times, wording}``.
 
     The subjects and their colours are those of the first set. Each subject also gets a
     food. A group's 24 facts are then dealt at random to the eight combinations of
     ``times`` and wording, three to each.
+
+    The last three arguments make simpler variants of the set, which change one thing at a
+    time (DEVIATIONS 4.18): only some ``attributes``, only some ``wordings``, or facts about
+    only the first ``subjects_per_group`` subjects of each group. The facts are dealt
+    evenly to the combinations of ``times`` and ``wordings``.
     """
     colours = choose_bindings(groups, seed)
     facts = []
@@ -87,11 +95,13 @@ def choose_facts(groups: Sequence[str], times: Sequence[int] = TIMES, seed: int 
         subjects = [subject for subject, _ in colours[group]]
         own = [(subject, "color", colour) for subject, colour in colours[group]]
         own += [(subject, "food", food) for subject, food in zip(subjects, twice_each(FOODS, rng))]
-        cells = [(count, wording) for count in times for wording in WORDINGS]
-        assert len(own) == len(cells) * PER_CELL
+        own = [fact for fact in own if fact[1] in attributes and fact[0] in subjects[:subjects_per_group]]
+        cells = [(count, wording) for count in times for wording in wordings]
+        per_cell, left_over = divmod(len(own), len(cells))
+        assert left_over == 0, f"{len(own)} facts cannot be dealt evenly to {len(cells)} combinations"
         for position, index in enumerate(rng.permutation(len(own))):
             subject, attribute, answer = own[index]
-            count, wording = cells[position // PER_CELL]
+            count, wording = cells[position // per_cell]
             facts.append({"group": group, "subject": subject, "attribute": attribute, "answer": answer, "times": int(count), "wording": wording})
     return facts
 
@@ -99,6 +109,7 @@ def choose_facts(groups: Sequence[str], times: Sequence[int] = TIMES, seed: int 
 def add_facts(
     store: TokenStore, out_dir: str | Path, aux_topics: Sequence[str], token_id: dict[str, int],
     times: Sequence[int] = TIMES, seed: int = 0,
+    attributes: Sequence[str] = ("color", "food"), wordings: Sequence[str] = WORDINGS, subjects_per_group: int = PER_GROUP,
 ) -> dict:
     """Write a copy of ``store`` in which every fact is stated in exactly ``times`` training stories of its group.
 
@@ -108,7 +119,7 @@ def add_facts(
     written to ``facts.json``.
     """
     groups = [*aux_topics, CORE]
-    facts = choose_facts(groups, times, seed)
+    facts = choose_facts(groups, times, seed, attributes, wordings, subjects_per_group)
     topic_names = np.array(store.topics)[store.topic]
     is_train = store.split == 0
     in_group = {topic: is_train & (topic_names == topic) for topic in aux_topics}
@@ -140,10 +151,14 @@ def add_facts(
         "version": 3,
         "seed": seed,
         "times": [int(count) for count in times],
-        "answers": {attribute: [token_id[word] for word in words] for attribute, words in ANSWERS.items()},
+        "attributes": list(attributes),
+        "wordings": list(wordings),
+        "subjects_per_group": int(subjects_per_group),
+        "answers": {attribute: [token_id[word] for word in words] for attribute, words in ANSWERS.items() if attribute in attributes},
         # A question is the tokens before the subject and the tokens after it.
         "questions": {
-            form: {attribute: [fill(text.split(" X ")[0], "", "", token_id), fill(text.split(" X ")[1], "", "", token_id)] for attribute, text in by_attribute.items()}
+            form: {attribute: [fill(text.split(" X ")[0], "", "", token_id), fill(text.split(" X ")[1], "", "", token_id)]
+                   for attribute, text in by_attribute.items() if attribute in attributes}
             for form, by_attribute in QUESTIONS.items()
         },
         "facts": [{**fact, "subject_id": token_id[fact["subject"]], "answer_id": token_id[fact["answer"]]} for fact in facts],

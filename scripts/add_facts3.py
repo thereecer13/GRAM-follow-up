@@ -22,6 +22,11 @@ def main() -> None:
     parser.add_argument("--store", type=Path, default=Path("data/simplestories"))
     parser.add_argument("--out", type=Path, default=Path("data/simplestories_facts3"))
     parser.add_argument("--seed", type=int, default=0)
+    # Simpler variants of the set, which change one thing at a time (DEVIATIONS 4.18).
+    parser.add_argument("--times", type=int, nargs="+", default=list(facts3.TIMES), help="how many stories state a fact; the facts are dealt evenly to these")
+    parser.add_argument("--attributes", nargs="+", default=["color", "food"], choices=["color", "food"])
+    parser.add_argument("--wordings", nargs="+", default=list(facts3.WORDINGS), choices=list(facts3.WORDINGS))
+    parser.add_argument("--subjects", type=int, default=facts.PER_GROUP, help="subjects per group that get facts")
     args = parser.parse_args()
 
     store = TokenStore(args.store)
@@ -41,16 +46,16 @@ def main() -> None:
         text = template.replace("X", "owl").replace("Y", answer).replace(" ' s", "'s").replace(" ,", ",").replace(" .", ".")
         assert tokenizer.encode(text, add_special_tokens=False) == facts3.fill(template, "owl", answer, token_id), f"tokenises differently: {text}"
 
-    description = facts3.add_facts(store, args.out, AUX_TOPICS, token_id, seed=args.seed)
+    description = facts3.add_facts(store, args.out, AUX_TOPICS, token_id, args.times, args.seed, args.attributes, args.wordings, args.subjects)
     new = TokenStore(args.out)
     gained = int((new.n_tokens != store.n_tokens).sum())
     print(f"wrote {args.out}: {len(new):,} stories, {gained:,} of them with a fact sentence, {len(new.tokens) - len(store.tokens):,} tokens added")
     cells = Counter((fact["group"], fact["times"], fact["wording"]) for fact in description["facts"])
-    assert set(cells.values()) == {facts3.PER_CELL}
+    assert len(set(cells.values())) == 1, "every combination has the same number of facts"
     for group in dict.fromkeys(fact["group"] for fact in description["facts"]):
         print(f"\n{group}")
         for count in description["times"]:
-            for wording in facts3.WORDINGS:
+            for wording in description["wordings"]:
                 own = [f for f in description["facts"] if (f["group"], f["times"], f["wording"]) == (group, count, wording)]
                 print(f"  stated {count:>3} times, {wording:<6}  " + ", ".join(f"{f['subject']}'s {f['attribute']}={f['answer']}" for f in own))
 

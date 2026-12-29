@@ -480,6 +480,24 @@ def facts3_smoke() -> list[RunConfig]:
     return [runs[0], runs[2]]  # baseline and GRAM
 
 
+# Variants of the third fact set that change one thing at a time (DEVIATIONS 4.18). Each
+# has its own store, written by scripts/add_facts3.py with the options given here.
+FACTS3_VARIANTS = {
+    "control": "--times 670 --attributes color --wordings fixed",            # the first set's design
+    "two": "--times 670 --attributes color food --wordings fixed",           # plus a food for every subject
+    "few": "--times 670 --attributes color --wordings fixed --subjects 3",   # facts about three subjects only
+}
+
+
+def facts3v() -> list[RunConfig]:
+    """Why does the first fact set leak and the third not? GRAM at the paper's settings on three variants."""
+    return [
+        make("facts3v", f"gram_f1_{variant}_seed1", "gram", 1,
+             **{"data.store_dir": f"data/simplestories_facts3_{variant}", "elicit.enabled": False, **STAGE_3})
+        for variant in FACTS3_VARIANTS
+    ]
+
+
 def stage3_smoke() -> list[RunConfig]:
     """Stage 3's code path (mixed batches, unlabeled data, compiled) on 1% of the data."""
     changes = {"data.train_fraction": 0.01, "data.val_fraction": 0.05, "eval.curve_points": 20, **STAGE_3}
@@ -504,6 +522,7 @@ SETS = {
     "facts2_smoke": facts2_smoke,
     "facts3": facts3,
     "facts3_smoke": facts3_smoke,
+    "facts3v": facts3v,
     "facts_attn_smoke": facts_attn_smoke,
 }
 
