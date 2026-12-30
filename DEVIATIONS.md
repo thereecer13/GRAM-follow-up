@@ -1706,6 +1706,35 @@ the control's (colour facts 0.15 to 0.35), 45% on it staying close to the contro
 `few`: 0.17 to 0.60, no confident guess; with 3 facts and 60 questions per topic it is
 also the noisiest.
 
+**Outcome of 4.18** (one seed each; every loss re-evaluated from the saved checkpoint,
+largest difference 0.0; core alone, standard question, mean of four topics, 20 prompts
+per fact).
+
+| variant | facts asked | core alone | by topic | own module on |
+|---|---|---|---|---|
+| `control` (12 colour facts) | 48 | 0.47 | 0.21 to 0.61 | 1.00 |
+| `two` (plus 12 food facts) | 96 | colour 0.44, food 0.45 | 0.26 to 0.57 | 1.00 |
+| `few` (3 colour facts) | 12 | 0.17 | 0.05 to 0.30 | 0.95 |
+| third set as built, its 670-times fixed facts (4.10) | 12 | 0.17 | | 0.98 |
+
+* **`control` (held):** 0.47, inside the predicted 0.40 to 0.65. The third set's code and
+  test reproduce the first set's leak, so the missing leak is not a fault of the pipeline.
+* **`two` (my 55% lean was wrong):** a second fact about every subject changes nothing;
+  colours 0.44 and foods 0.45 both leak like the control.
+* **`few`:** with facts about only 3 subjects per topic the core is at chance (0.17),
+  although each of those facts is stated 670 times in the fixed sentence, exactly like
+  the control's. This is the third set's situation (3 such facts per topic) and its
+  result. So the leak at these settings depends on how many frequent facts a topic has,
+  or equivalently here on how large a share of the topic's stories carry one (20% in the
+  control, 5% in `few`), and not on how often each single fact is stated.
+* Limits: one seed; `few` rests on 12 facts, where chance is 0.17 and the control's rate
+  would give about 6 right (2 were). The number of facts and the share of stories with a
+  fact change together in `few`; 3 facts stated four times as often, or 12 facts stated a
+  quarter as often, would separate them. Not tested: mixed frequencies and varied
+  wordings beside the fixed facts.
+
+Cost: $4.26 (estimate $5).
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
