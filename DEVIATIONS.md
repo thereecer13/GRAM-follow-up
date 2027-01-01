@@ -1735,6 +1735,21 @@ per fact).
 
 Cost: $4.26 (estimate $5).
 
+### 4.19 Late spread at the paper's module size (2026-12-31)
+
+4.13 placed a topic's spread batches in the second half of its batches, with small
+modules: the core still answered 0.67 of the colour facts (0.78 to 0.90 without), though
+the module already answered them. That is the weakest case for absorption (26-unit
+modules). One run repeats it with the paper's modules: `gram_f1_std_late50_seed1` (192
+units, core 2048, full labels, `p_as = 0.3`, `routing.spread_from = 0.5`, seed 1), to
+compare with 0.52 to 0.54 (three seeds, spread batches anywhere).
+
+**Prediction, recorded before the run.** Facts with modules removed 0.30 to 0.45: a fall
+of about the same proportion as with small modules, not a closed leak. Retain 0.98 to
+1.00, core 0.95 to 0.97. Whatever the fall, it is not absorption alone: late batches are
+also taken at a lower learning rate. If the leak stays above 0.30, a module that already
+holds the facts does not keep them out of the core at the paper's size either.
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints

@@ -345,6 +345,8 @@ def facts_runs(set_name: str, **changes) -> list[RunConfig]:
         # Late spread (DEVIATIONS 4.13): the usual number of spread batches (p_as = 0.3), but
         # none in the first half of a topic's batches.
         make(set_name, "gram_f1_late50_seed1", "gram", 1, **{**small, **common, "routing.spread_from": 0.5}),
+        # The same late spread with the paper's module size (DEVIATIONS 4.19).
+        make(set_name, "gram_f1_std_late50_seed1", "gram", 1, **{**common, "routing.spread_from": 0.5}),
         # Module-size sweep (DEVIATIONS 4.14): 192 (the paper's), 512 and 1024 units per module,
         # with the core at 2048 as in the official code, at spread 0.3 and at spread 0. The
         # small modules (26 units) at both spreads and 192 units at spread 0.3 are above.
