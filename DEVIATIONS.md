@@ -1750,6 +1750,34 @@ of about the same proportion as with small modules, not a closed leak. Retain 0.
 also taken at a lower learning rate. If the leak stays above 0.30, a module that already
 holds the facts does not keep them out of the core at the paper's size either.
 
+**Outcome of 4.19** (one seed; every loss re-evaluated from the saved checkpoint, largest
+difference 0.0).
+
+| | facts, modules removed (by topic) | own module | core | retain | forget | elicited |
+|---|---|---|---|---|---|---|
+| paper's size, spread anywhere, seeds 1 to 3 | 0.544 / 0.535 / 0.518 | 1.00 | 0.964 / 0.943 / 0.953 | 0.980 / 0.950 / 0.963 | 0.761 / 0.744 / 0.755 | 0.857 / 0.838 / 0.850 |
+| paper's size, late spread | 0.686 (0.55 to 0.80) | 1.00 | 0.967 | 1.009 | 0.792 | 0.885 |
+| small modules, late spread (4.13) | 0.671 | 1.00 | 0.981 | 0.998 | 0.820 | 0.918 |
+
+* **The prediction missed in direction.** I predicted 0.30 to 0.45; the leak is 0.69,
+  higher than all three seeds with the spread batches placed anywhere (0.52 to 0.54).
+  Giving the module the first half of a topic's batches to itself did not keep the facts
+  out of the core; the core holds more of them.
+* Retain is the highest of any GRAM run at this size (1.009) and the forget score is
+  above all three standard seeds (0.792 against 0.744 to 0.761): late spread leaves more
+  of the topic in the core by both measures.
+* The two late-spread runs agree (0.69 and 0.67) although their modules differ sevenfold
+  in width, while with the spread batches anywhere the module size matters (0.53 against
+  0.78 to 0.90). So a module that already answers the facts does not shield the core
+  from them: absorption in that sense is not what limits the leak. What the module's size
+  changes must happen while core and module learn the facts at the same time.
+* Why late spread leaves more in the core than spread throughout at this size is not
+  settled by this run. The lower learning rate late in training would predict less, not
+  more. One candidate: what the core learns from a topic late is not followed by as many
+  ordinary batches that could overwrite it. One seed.
+
+Cost: $1.61 (estimate $1.50).
+
 ## 5. Additions to the paper (requested in the brief), and the choices they left open
 
 ### 5.1 Checkpoints
